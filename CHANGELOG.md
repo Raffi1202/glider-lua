@@ -3,6 +3,11 @@
 The version number is in `src/glider/main.lua` (`local VERSION`). It is the same in the manual, the Suite package and here.
 The top section appears in the FrSky Suite as version note. From 0.4.0 on in English; older entries in German.
 
+## 0.8.1 (29 Nov 2026, pre-release)
+
+- Manual: test status corrected to 36 simulator runs (was 37). No change to the widget.
+- Deutsch: Anleitung, Stand der Erprobung auf 36 Abläufe berichtigt (vorher 37). Widget unverändert.
+
 ## 0.8.0 (29 Nov 2026, pre-release)
 
 - **Light and dark theme:** Glider follows the theme of the radio (light or dark) and switches within about one second.

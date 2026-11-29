@@ -4,6 +4,7 @@
 
 Full list: [CHANGELOG.md](../../CHANGELOG.md).
 
+- **0.8.1** – manual: test status corrected (36 simulator runs), widget unchanged.
 - **0.8.0** – light and dark theme: follows the radio, setting Display › Theme (Like radio / Light / Dark).
 - **0.7.x** – reverse throttle, two bands (2.4 / 900), one studio layout for all models.
 - **0.6.0** – Studio layout always found: search SD + radio, menu «Studio layout», scaling, note line, storage format 3.

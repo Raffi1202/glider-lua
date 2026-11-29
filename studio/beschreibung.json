@@ -1,6 +1,6 @@
 {
  "lua": "glider",
- "luaVersion": "0.8.0",
+ "luaVersion": "0.8.1",
  "beiMotorAus": true,
  "formate": [
   1

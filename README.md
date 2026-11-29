@@ -26,12 +26,12 @@ height and thermals and announces them, and it keeps a list of all flights. Disp
 - **0.4.0:** "Alarm also with motor off" per value (menu and Lua-Studio, on by default); a Lua-Studio limit
   without a numeric level never switches an alarm off; storage format 2 (0.3.x settings are kept).
 
-**Status:** public pre-release (public beta). 0.8.0 is tested in the Ethos simulator; the transmitter test on the X18RS
+**Status:** public pre-release (public beta). 0.8.1 is tested in the Ethos simulator; the transmitter test on the X18RS
 follows. Use at your own risk. License: GPL-3.0, see below.
 
 ## Quick start
 
-1. Download `Glider-0.8.0.zip` from the latest **release** (`Glider-0.8.0-share.zip` also contains the manuals).
+1. Download `Glider-0.8.1.zip` from the latest **release** (`Glider-0.8.1-share.zip` also contains the manuals).
 2. Connect the radio by USB, choose **Ethos Suite** on the radio and open the **FrSky Suite** on the computer.
 3. Suite › **Lua library** › **Install from local ZIP** › choose the ZIP. Then restart the radio.
 4. Model › Screens › **+** › layout **Full screen** (or one frame with bars) › tap the frame › widget **Glider**.

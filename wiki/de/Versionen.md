@@ -4,6 +4,7 @@
 
 Ganze Liste: [CHANGELOG.md](../../CHANGELOG.md) (ab 0.4.0 englisch).
 
+- **0.8.1** – Anleitung: Stand der Erprobung berichtigt (36 Abläufe), Widget unverändert.
 - **0.8.0** – Design hell und dunkel: folgt der Funke, Einstellung Anzeige › Design (Wie Funke / Hell / Dunkel).
 - **0.7.x** – Gas umkehren, zwei Bänder (2.4 / 900), ein Studio-Layout für alle Modelle.
 - **0.6.0** – Studio-Layout wird immer gefunden: Suche SD + Funke, Menü «Studio-Layout», Umrechnen, Hinweiszeile, Speicherformat 3.

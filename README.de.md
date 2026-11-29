@@ -27,12 +27,12 @@ Deutsch und Englisch.
 - **0.4.0:** «Alarm auch bei Motor aus» je Wert (Menü und Lua-Studio, ab Werk ein); eine Lua-Studio-Grenze
   ohne Zahl-Stufe schaltet nie ab; Speicherformat 2 (Einstellungen aus 0.3.x bleiben).
 
-**Stand:** öffentliche Vorabversion (Public Beta). 0.8.0 ist im Ethos-Simulator getestet; der Sendertest an der X18RS
+**Stand:** öffentliche Vorabversion (Public Beta). 0.8.1 ist im Ethos-Simulator getestet; der Sendertest an der X18RS
 folgt. Nutzung auf eigenes Risiko. Lizenz: GPL-3.0, siehe unten.
 
 ## Schnellstart
 
-1. Aus dem neusten **Release** `Glider-0.8.0.zip` laden (`Glider-0.8.0-share.zip` enthält zusätzlich die Anleitungen).
+1. Aus dem neusten **Release** `Glider-0.8.1.zip` laden (`Glider-0.8.1-share.zip` enthält zusätzlich die Anleitungen).
 2. Sender per USB anschliessen, am Sender **Ethos Suite** wählen und auf dem Computer die **FrSky Suite** öffnen.
 3. Suite › **Lua-Bibliothek** › **Von lokaler ZIP installieren** › ZIP wählen. Danach den Sender neu starten.
 4. Modell › Bildschirme › **+** › Layout **Vollbild** (oder ein Feld mit Leisten) › ins Feld tippen › Widget **Glider**.
