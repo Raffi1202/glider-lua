@@ -51,7 +51,7 @@ local function kachel(w, L, Z, typ, x, y, b, h)
     local bx, by, bh = x + 14 * s, y + 32 * s, h - 46 * s
     local sk = (w.cfg.skala or 5)
     local mitte = by + bh / 2
-    Z.feld(bx, by, bb, bh, 3, C.rand, C.dunkel, 1)
+    Z.feld(bx, by, bb, bh, 3, C.rand, C.leer, 1)
     if v.vs then
       local a = max(-1, min(1, v.vs / sk))
       local hh = abs(a) * (bh / 2 - 2)

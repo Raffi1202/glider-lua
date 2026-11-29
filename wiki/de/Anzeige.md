@@ -16,5 +16,9 @@ Seite 2 zeigt die Akkus (Elektrik), Seite 3 die Flüge mit Übersicht und Liste;
 
 Elektrik und Flüge gibt es nur im Vollbild. Einzelheiten: Anleitung Kapitel 5.
 
+**Design hell oder dunkel** (ab 0.8.0): Glider folgt dem Design der Funke (System › Allgemein › Design) und wechselt nach etwa einer Sekunde mit. Im Widget-Menü unter Anzeige › Design lässt sich fest «Hell» oder «Dunkel» wählen. Zu helle eigene Farben aus Lua-Studio (z. B. Weiss) werden im hellen Design abgedunkelt.
+
+![Seite 1 hell](../../docs/bilder-simulator/Glider%20-%20Sim%20800x480%2040%20Hell%20Seite%201.png)
+
 ---
 [← Start](../Home.md) | [← Zurück](Einrichten.md) | [Weiter →](Alarme.md)

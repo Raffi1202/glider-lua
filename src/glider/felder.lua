@@ -142,6 +142,8 @@ M.gruppen = {
   { { "Anzeige", "Display" }, {
     { "sprache", "w", "Sprache / Language", 0,
       { { { "wie der Sender", "as the radio" }, 0 }, { "Deutsch", 1 }, { "English", 2 } } },
+    { "design", "w", { "Design", "Theme" }, 0,
+      { { { "Wie Funke", "Like radio" }, 0 }, { { "Hell", "Light" }, 1 }, { { "Dunkel", "Dark" }, 2 } } },
     { "startSeite", "w", { "Startseite", "Start page" }, 1, { { "1", 1 }, { "2", 2 }, { "3", 3 } } },
     { "k1", "w", { "Kachel 1", "Tile 1" }, 1, KACHEL },
     { "k2", "w", { "Kachel 2", "Tile 2" }, 2, KACHEL },
@@ -179,6 +181,7 @@ M.folge = {
   "hMot", "pMot", "rMot", "z1Mot", "z2Mot", "z3Mot", "dMot",                     -- 0.4.0, Speicher-FORMAT 2
   "gasInv",                                                                         -- 0.7.1 (nur Datei, Speicher unverändert)
   "rssi2", "vfr", "vfr2", "rxvfr", "vfrW", "vfrA",   -- 0.7.2: Quellen ans Ende (Speicher-FORMAT 4), Schwellen in der Datei
+  "design",                                                                         -- 0.8.0 (nur Datei, Speicher unverändert)
 }
 
 -- Kennung des Speicherformats: erhöhen, wenn sich die Reihenfolge der Quellen in M.folge doch einmal ändert.

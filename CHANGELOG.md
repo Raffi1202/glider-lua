@@ -3,6 +3,15 @@
 The version number is in `src/glider/main.lua` (`local VERSION`). It is the same in the manual, the Suite package and here.
 The top section appears in the FrSky Suite as version note. From 0.4.0 on in English; older entries in German.
 
+## 0.8.0 (29 Nov 2026, pre-release)
+
+- **Light and dark theme:** Glider follows the theme of the radio (light or dark) and switches within about one second.
+  New setting Display › Theme: Like radio (default) / Light / Dark. The dark theme looks exactly as before.
+- Own Lua-Studio colours that are too light for the light theme (e.g. white) are darkened there; dark theme unchanged.
+- Lua-Studio: new setting `design` (0 = like radio, 1 = light, 2 = dark). Storage unchanged, all settings are kept on update.
+- Deutsch: Glider folgt dem Design der Funke (hell oder dunkel), neue Einstellung Anzeige › Design: Wie Funke / Hell /
+  Dunkel. Dunkel sieht aus wie bisher; zu helle Studio-Farben werden im hellen Design abgedunkelt.
+
 ## 0.7.4 (24 Nov 2026, pre-release)
 
 - Unit of the Lua-Studio values `rssi_24` and `rssi_900` is now dB, as in the other widgets. Deutsch: Einheit von

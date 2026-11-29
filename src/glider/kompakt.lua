@@ -56,7 +56,7 @@ local function leiste(w, L, Z, sb)
   -- Warnung oder Hinweis statt der Pillen
   local mt, mf, tf
   if (w.nAktiv or 0) > 0 then
-    mt, mf, tf = w.meldText, w.stufe == 2 and C.rot or C.orange, C.dunkel
+    mt, mf, tf = w.meldText, w.stufe == 2 and C.rot or C.orange, w.stufe == 2 and C.aufRot or C.dunkel
   elseif w.hinweis then
     mt, mf, tf = w.hinweis, C.blau, C.weiss
   end

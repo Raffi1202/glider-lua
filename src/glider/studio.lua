@@ -71,12 +71,26 @@ local function schluessel(k)
 end
 S.schluessel = schluessel
 
+-- Helles Design: Studio-Farbe lesbar machen (gemeinsame Regel aller Luas; im dunklen Design gilt die Farbe der Datei).
+-- Fast weiss oder grau wird Textfarbe, sonst helle Farben im gleichen Farbton auf Helligkeit 0,45 abgedunkelt.
+local function hellRGB(r, g, b)
+  local l = (0.299 * r + 0.587 * g + 0.114 * b) / 255
+  if l >= 0.85 and math.max(r, g, b) - math.min(r, g, b) <= 24 then return lcd.RGB(24, 29, 36) end
+  if l >= 0.6 then
+    local k = 0.45 / l
+    return lcd.RGB(floor(r * k + 0.5), floor(g * k + 0.5), floor(b * k + 0.5))
+  end
+  return lcd.RGB(r, g, b)
+end
+S.hellRGB = hellRGB
+
+-- Farbe der Datei prüfen: Farbe für dunkel und für hell (nil = ungültig)
 local function farbe(f)
   if type(f) ~= "table" or #f ~= 3 then return nil end
   for i = 1, 3 do
     if not ganz(f[i]) or f[i] < 0 or f[i] > 255 then return nil end
   end
-  return lcd.RGB(f[1], f[2], f[3])
+  return lcd.RGB(f[1], f[2], f[3]), hellRGB(f[1], f[2], f[3])
 end
 
 local function text(t, n)
@@ -177,7 +191,10 @@ local function anzeige(z, key, d)
     lauf = W and W.lauf or nil }
   if W and W.zst then
     r.zst = {}
-    for k, s in pairs(W.zst) do r.zst[k] = { s[sp], lcd.RGB(s[3][1], s[3][2], s[3][3]) } end
+    for k, s in pairs(W.zst) do
+      local f = s[3]
+      r.zst[k] = { s[sp], lcd.RGB(f[1], f[2], f[3]), hellRGB(f[1], f[2], f[3]) }
+    end
   end
   if d.art == "kanal" then r.einheit = "%" end
   if a then
@@ -224,7 +241,11 @@ local function platz(z, p, br, ho, wo, nKurven)
   end
   for _, n in ipairs({ "farbe", "farbeWarn", "farbeAlarm", "hintergrund" }) do
     if p[n] ~= nil then
-      q[n] = farbe(p[n])
+      q[n], q[n .. "H"] = farbe(p[n])
+      if n == "hintergrund" and q[n] then          -- dunkler eigener Hintergrund (L < 0,5): Platz zeichnet hell wie dunkel
+        local f = p[n]
+        q.hintergrundDunkel = (0.299 * f[1] + 0.587 * f[2] + 0.114 * f[3]) / 255 < 0.5
+      end
       if q[n] == nil then fehler(z, wo, n) end
     end
   end
@@ -241,10 +262,11 @@ local function platz(z, p, br, ho, wo, nKurven)
     if ok then
       local vor = -huge
       for i, s in ipairs(p.stufen) do
-        local c = type(s) == "table" and farbe(s.farbe)
+        local c, cH
+        if type(s) == "table" then c, cH = farbe(s.farbe) end
         if not (c and endlich(s.ab) and s.ab > vor) then ok = false break end
         vor = s.ab
-        l[i] = { s.ab, c }
+        l[i] = { s.ab, c, cH }
       end
     end
     if ok then q.stufen = l else fehler(z, wo, "stufen") end

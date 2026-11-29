@@ -7,13 +7,42 @@ Z.C = nil       -- Farben
 local SCHRIFT   -- vorhandene Schriften mit gemessener Höhe, klein nach gross
 
 -- Feste Farben: grün = gut, orange = Warnung, rot = Alarm, blau = Hinweis, grau = kein Wert.
-local function farben()
-  local R = lcd.RGB
-  Z.C = {
-    bg = R(14, 17, 22), panel = R(22, 27, 34), rand = R(48, 54, 61), text = R(230, 237, 243), dim = R(139, 148, 158),
-    grau = R(75, 85, 99), blau = R(59, 130, 246), gruen = R(34, 197, 94), orange = R(245, 158, 11), rot = R(239, 68, 68),
-    dunkel = R(11, 13, 16), hblau = R(96, 165, 250), weiss = R(255, 255, 255),
-  }
+-- Zwei Tabellen mit denselben Schlüsseln, nach Rolle: dunkel (wie bis 0.7.4) und hell (gemeinsame Werte aller Luas).
+-- dunkel = Schrift auf Orange/Gelb/Füllung (bleibt dunkel), weiss = Schrift auf farbiger Fläche (bleibt weiss),
+-- leer = leere Balken-, Spur- und Zeilenfläche, abdunkeln = Abdunkeln hinter Rückfrage und Detailfenster,
+-- aufRot = Schrift auf Rot (dunkel wie bisher, hell weiss: dunkle Schrift auf dem hellen Rot hätte zu wenig Kontrast).
+local TAB = {}
+-- Tabelle holen (einmal gebaut, dann gemerkt), ohne Z.C zu ändern
+function Z.tabelle(hell)
+  local k = hell and 2 or 1
+  local C = TAB[k]
+  if C == nil then
+    local R = lcd.RGB
+    if hell then
+      C = {
+        bg = R(236, 240, 244), panel = R(255, 255, 255), rand = R(203, 210, 218), text = R(24, 29, 36),
+        dim = R(84, 94, 108), grau = R(150, 160, 172), blau = R(29, 98, 216), gruen = R(22, 150, 70),
+        orange = R(214, 118, 0), rot = R(212, 36, 36), dunkel = R(11, 13, 16), hblau = R(29, 98, 216),
+        weiss = R(255, 255, 255), leer = R(228, 233, 239), abdunkeln = R(24, 29, 36, 0.35), aufRot = R(255, 255, 255),
+      }
+    else
+      C = {
+        bg = R(14, 17, 22), panel = R(22, 27, 34), rand = R(48, 54, 61), text = R(230, 237, 243), dim = R(139, 148, 158),
+        grau = R(75, 85, 99), blau = R(59, 130, 246), gruen = R(34, 197, 94), orange = R(245, 158, 11), rot = R(239, 68, 68),
+        dunkel = R(11, 13, 16), hblau = R(96, 165, 250), weiss = R(255, 255, 255),
+        leer = R(11, 13, 16), abdunkeln = R(0, 0, 0, 0.6), aufRot = R(11, 13, 16),
+      }
+    end
+    TAB[k] = C
+  end
+  return C
+end
+
+-- Tabelle für das Design wählen: Z.C und Z.hell setzen
+function Z.farben(hell)
+  local C = Z.tabelle(hell)
+  Z.C, Z.hell = C, hell and true or false
+  return C
 end
 
 local function schriften()
@@ -32,7 +61,7 @@ end
 
 -- Aufteilung für eine Fenstergrösse (wird im Kern je Grösse einmal gerechnet und gemerkt).
 function Z.layout(W, H)
-  if not Z.C then farben() end
+  if not Z.C then Z.farben(false) end
   if not SCHRIFT then schriften() end
   -- Kompaktansicht: Ethos-Layout mit Kopf- und Fussleiste (X18RS gemessen 784 x 316). Erkannt am Seitenverhältnis:
   -- Vollbild hat bei allen Sendern mindestens 0,56 (480 x 272), mit Leisten ist das Fenster flacher als 0,5.
@@ -152,7 +181,7 @@ function Z.pille(L, x, y, b, h, t, farbe, voll, gr)
   else
     Z.feld(x, y, b, h, h / 2, farbe, C.panel, max(1, floor(2 * L.s)))
   end
-  Z.text(L, x + b / 2, y + h / 2, t, gr, voll and C.dunkel or farbe, CENTERED, b - h * 0.3)
+  Z.text(L, x + b / 2, y + h / 2, t, gr, voll and (farbe == C.rot and C.aufRot or C.dunkel) or farbe, CENTERED, b - h * 0.3)
 end
 
 -- Kreisbogen; Winkel in Grad, 0 = oben, im Uhrzeigersinn. Geht auch über 360 hinaus.
@@ -279,7 +308,7 @@ function Z.kopf(w, L)
 
   local mt, mf, tf
   if w.nAktiv > 0 then
-    mt, mf, tf = w.meldText, w.stufe == 2 and C.rot or C.orange, C.dunkel
+    mt, mf, tf = w.meldText, w.stufe == 2 and C.rot or C.orange, w.stufe == 2 and C.aufRot or C.dunkel
   elseif w.hinweis then
     mt, mf, tf = w.hinweis, C.blau, C.weiss
   end
@@ -306,7 +335,7 @@ function Z.knopf(w, L, id, x, y, b, h, t, farbe, voll, gr)
   else
     Z.feld(x, y, b, h, 8 * L.s, farbe, C.panel, max(1, floor(2 * L.s)))
   end
-  Z.text(L, x + b / 2, y + h / 2, t, gr, voll and C.dunkel or farbe, CENTERED, b - 12 * L.s)
+  Z.text(L, x + b / 2, y + h / 2, t, gr, voll and (farbe == C.rot and C.aufRot or C.dunkel) or farbe, CENTERED, b - 12 * L.s)
   Z.ziel(w, id, x, y, b, h)
 end
 
@@ -315,7 +344,7 @@ function Z.dialog(w, L)
   local d = w.dlg
   if d == nil then return end
   local C, s, W, H, T = Z.C, L.s, L.W, L.H, w.T
-  lcd.color(lcd.RGB(0, 0, 0, 0.6))                   -- Seite abdunkeln
+  lcd.color(C.abdunkeln)                              -- Seite abdunkeln
   lcd.drawFilledRectangle(0, 0, W, H)
   local b, h = min(W - 16, max(460 * s, 400)), max(200 * s, 130)   -- auf kleinen Displays nicht schmaler als 400 Pixel
   local x, y = (W - b) / 2, (H - h) / 2
@@ -347,7 +376,7 @@ end
 -- Senkrechter Balken (Anteil 0..1) mit Rand.
 function Z.balken(x, y, b, h, anteil, farbe)
   local C = Z.C
-  Z.feld(x, y, b, h, 4, C.rand, C.dunkel, 1)
+  Z.feld(x, y, b, h, 4, C.rand, C.leer, 1)
   if anteil then
     anteil = max(0, min(1, anteil))
     local hh = (h - 4) * anteil
@@ -358,7 +387,7 @@ end
 -- Waagrechter Balken (Anteil 0..1) mit Rand.
 function Z.balkenQ(x, y, b, h, anteil, farbe)
   local C = Z.C
-  Z.feld(x, y, b, h, 3, C.rand, C.dunkel, 1)
+  Z.feld(x, y, b, h, 3, C.rand, C.leer, 1)
   if anteil then
     anteil = max(0, min(1, anteil))
     local bb = (b - 4) * anteil

@@ -33,15 +33,18 @@ local function text(Z, p, x)
 end
 
 -- Farbe nach 6.3: Grenze erreicht (Alarm/Warnung) vor Stufen vor Normalfarbe
+-- HELL: helles Design; Studio-Farben haben dann eine aufgehellte Fassung (…H, Stufen und Zustände an Stelle 3), beim Laden gerechnet
+local HELL = false
+local GRAU = 0     -- Farbe des Strichs «kein Wert» für den Platz, der gerade vorbereitet wird
 local function farbe(p, x, st, normal, C)
-  if st == 2 then return p.farbeAlarm or C.rot end
-  if st == 1 then return p.farbeWarn or C.orange end
+  if st == 2 then return (HELL and p.farbeAlarmH or p.farbeAlarm) or C.rot end
+  if st == 1 then return (HELL and p.farbeWarnH or p.farbeWarn) or C.orange end
   if p.stufen and x then
-    local c = nil
-    for _, s in ipairs(p.stufen) do if x >= s[1] then c = s[2] end end
+    local c, j = nil, HELL and 3 or 2
+    for _, s in ipairs(p.stufen) do if x >= s[1] then c = s[j] end end
     if c then return c end
   end
-  return p.farbe or normal
+  return (HELL and p.farbeH or p.farbe) or normal
 end
 
 local function titel(w, p)
@@ -66,7 +69,7 @@ local function tx(o, L, Z, x, ym, t, px, fb, ausr, maxB)
     local b = floor(px * 0.7)
     local d = max(2, floor(px * 0.09))
     if ausr == CENTERED then x = x - b / 2 elseif ausr == RIGHT then x = x - b end
-    o[#o + 1] = { "r", floor(x), floor(ym - d / 2), b, d, Z.C.grau }
+    o[#o + 1] = { "r", floor(x), floor(ym - d / 2), b, d, GRAU }
     return
   end
   local f, h = Z.waehle(L, t, gr(L, px), maxB)
@@ -115,7 +118,7 @@ function VORB.balken_w(o, w, L, Z, p, x, st, C)
   local by = p.y + tg + 6
   local bh = max(6, p.y + p.h - by - 6)
   rechteck(o, p.x + 6, by, p.b - 12, bh, C.rand)
-  rechteck(o, p.x + 7, by + 1, p.b - 14, bh - 2, C.dunkel)
+  rechteck(o, p.x + 7, by + 1, p.b - 14, bh - 2, C.leer)
   local a = anteil(p, x)
   if a > 0 then rechteck(o, p.x + 8, by + 2, (p.b - 16) * a, bh - 4, fb) end
 end
@@ -130,7 +133,7 @@ function VORB.balken_s(o, w, L, Z, p, x, st, C)
   local bb = min(p.b - 12, max(14, p.b * 0.4))
   local bx = p.x + (p.b - bb) / 2
   rechteck(o, bx, by, bb, bh, C.rand)
-  rechteck(o, bx + 1, by + 1, bb - 2, bh - 2, C.dunkel)
+  rechteck(o, bx + 1, by + 1, bb - 2, bh - 2, C.leer)
   local a = anteil(p, x)
   if a > 0 then rechteck(o, bx + 2, by + 2 + (bh - 4) * (1 - a), bb - 4, (bh - 4) * a, fb) end
   tx(o, L, Z, p.x + p.b / 2, p.y + p.h - vt * 0.6 - 2, text(Z, p, x), vt, st and fb or C.text, CENTERED, p.b - 6)
@@ -154,12 +157,12 @@ function VORB.status(o, w, L, Z, p, x, st, C)
   local zst = p.a.zst
   local z = zst and x and zst[floor(x + 0.5)]
   tx(o, L, Z, p.x + p.b / 2, p.y + tg + 4 + (p.h - tg - 4) / 2, z and z[1] or text(Z, p, x), min(40, (p.h - tg) * 0.55),
-    z and z[2] or (p.farbe or C.text), CENTERED, p.b - 10)
+    z and z[HELL and 3 or 2] or ((HELL and p.farbeH or p.farbe) or C.text), CENTERED, p.b - 10)
 end
 
 -- Im wakeup: n Plätze ab w.pVorb vorbereiten (reihum). L und Z wie beim Zeichnen.
 function P.vorbereiten(w, L, Z, A, n)
-  local C = Z.C
+  local C0, hell = Z.C, Z.hell
   local pl = A.plaetze
   if #pl == 0 then return end
   Z.punkt = w.sp == 2
@@ -168,6 +171,15 @@ function P.vorbereiten(w, L, Z, A, n)
     w.pVorb = i
     local p = pl[i]
     local o = {}
+    -- Helles Design: Studio-Farben nur auf Plätzen ohne eigenen Hintergrund umrechnen. Mit eigenem Hintergrund bleiben
+    -- die Schriftfarben der Datei; ist er dunkel, zeichnet der Platz mit der dunklen Tabelle (Titel, Nebentext, Werte).
+    local C = C0
+    HELL = hell
+    if hell and p.hintergrund then
+      HELL = false
+      if p.hintergrundDunkel then C = Z.tabelle(false) end
+    end
+    GRAU = C.grau
     rechteck(o, p.x, p.y, p.b, p.h, C.rand)
     rechteck(o, p.x + 1, p.y + 1, p.b - 2, p.h - 2, p.hintergrund or C.panel)
     if p.d.art ~= "leer" then

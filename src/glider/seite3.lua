@@ -106,7 +106,7 @@ function S.zeichne(w, L, Z)
     local r = zeilen[k]
     local f = r[2]
     local rx, rb = x2 + 10 * s, b2 - 20 * s
-    Z.feld(rx, y, rb, zh, 8 * s, r[4] and C.hblau or C.rand, C.dunkel, 1)
+    Z.feld(rx, y, rb, zh, 8 * s, r[4] and C.hblau or C.rand, C.leer, 1)
     Z.text(L, x2 + 20 * s, y + zh / 2, string.format(T.flugN, tostring(r[1])), fs, r[4] and C.hblau or C.text, LEFT,
       b2 * (kl and 0.42 or 0.36) - 24 * s)
     local tx = x2 + b2 * (kl and 0.42 or 0.36)
@@ -161,7 +161,7 @@ function S.detail(w, L, Z)
   local f = nil
   if nr == 0 then f = w.flug elseif type(nr) == "number" then f = w.liste and w.liste[nr] end
   local n = nr == 0 and (#(w.liste or {}) + 1) or nr
-  lcd.color(lcd.RGB(0, 0, 0, 0.6))                         -- Seite abdunkeln
+  lcd.color(C.abdunkeln)                                    -- Seite abdunkeln
   lcd.drawFilledRectangle(0, 0, W, H)
   local x, y = 16 * s, 46 * s
   local b, h = W - 32 * s, H - 46 * s - 8 * s

@@ -126,7 +126,7 @@ local function antrieb(w, L, Z, i, x, y, b, h)
       local oben = zt + 2 + (zh - 4) * (1 - an)            -- Oberkante der Füllung
       local tz = Z.zahl(a.summe, 1) .. " V"
       if an > 0.25 then
-        Z.text(L, gx + gb / 2, oben + 18 * s, tz, 20, C.dunkel, CENTERED, gb - 8 * s)
+        Z.text(L, gx + gb / 2, oben + 18 * s, tz, 20, fa == C.rot and C.aufRot or C.dunkel, CENTERED, gb - 8 * s)
       else
         Z.text(L, gx + gb / 2, oben - 14 * s, tz, 20, C.text, CENTERED, gb - 8 * s)
       end

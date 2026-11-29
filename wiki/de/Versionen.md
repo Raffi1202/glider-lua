@@ -4,6 +4,8 @@
 
 Ganze Liste: [CHANGELOG.md](../../CHANGELOG.md) (ab 0.4.0 englisch).
 
+- **0.8.0** – Design hell und dunkel: folgt der Funke, Einstellung Anzeige › Design (Wie Funke / Hell / Dunkel).
+- **0.7.x** – Gas umkehren, zwei Bänder (2.4 / 900), ein Studio-Layout für alle Modelle.
 - **0.6.0** – Studio-Layout wird immer gefunden: Suche SD + Funke, Menü «Studio-Layout», Umrechnen, Hinweiszeile, Speicherformat 3.
 - **0.5.0** – umbenannt von Segler in Glider (nicht rückwärts verträglich, siehe [Update von Segler](Installation.md#update-von-segler-040-und-älter)).
 - **0.4.0** – «Alarm auch bei Motor aus» je Wert, Lua-Studio-Grenzen ohne Stufe schalten nie ab, Speicherformat 2.

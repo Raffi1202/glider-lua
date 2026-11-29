@@ -132,6 +132,14 @@ Issue (siehe unten). Ein Fall dauert meist 2–5 Minuten. Alles zusammen dauert 
 - [ ] Die Studio-Datei `scripts/studio/<Kennung>.glider.lua` wieder löschen und das Modell neu laden.
 - **Erwartet:** Glider sieht aus wie vorher.
 
+### 12. Design hell und dunkel (ab 0.8.0)
+- [ ] Am Sender **System › Allgemein › Design** auf **Hell** stellen und zurück zum Bildschirm mit Glider.
+- **Erwartet:** Glider wird nach etwa einer Sekunde hell. Alle Zahlen und Texte sind gut lesbar, nichts ist weiss auf weiss.
+- [ ] Im Widget-Menü unter **Anzeige › Design** «Dunkel» wählen.
+- **Erwartet:** Glider bleibt dunkel, auch wenn der Sender auf Hell steht. Mit «Wie Funke» folgt Glider wieder dem Sender.
+- [ ] Den Sender wieder auf **Dunkel** stellen.
+- **Erwartet:** Glider sieht genau aus wie vor dem Update.
+
 ## Fehler melden
 
 Bitte ein **Issue** in diesem Repo anlegen: **Issues › New issue › Fehler melden**. Die Vorlage fragt alles ab:

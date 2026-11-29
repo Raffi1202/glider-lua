@@ -48,7 +48,7 @@
 <body>
 
 <h1>Glider</h1>
-<div class="unter">Flug-Anzeige für Segler und E-Segler · Anleitung · Version 0.7.4 · Stand 24.11.2026</div>
+<div class="unter">Flug-Anzeige für Segler und E-Segler · Anleitung · Version 0.8.0 · Stand 29.11.2026</div>
 
 <div class="bild schmal">
   <img src="../bilder-simulator/Glider - Sim 800x480 04 Normal.png" alt="Glider auf dem Sender">
@@ -59,9 +59,10 @@ Bildschirm Vario, Höhe, Flugzeit, Akkus und Empfang, erkennt Start, Ausklinkhö
 kommt in eine Liste mit Übersicht, und du wirst gewarnt, wenn Höhe, Akku oder Empfang eine eingestellte Grenze verlassen.</p>
 
 <div class="kasten">
-  <b>Stand der Erprobung (Version 0.7.4):</b> Zufallstest und 37 Abläufe im Ethos-Simulator (X18RS, Ethos 26.2.0)
+  <b>Stand der Erprobung (Version 0.8.0):</b> Zufallstest und 37 Abläufe im Ethos-Simulator (X18RS, Ethos 26.2.0)
   fehlerfrei, auch Einstellungen und Flugliste nach einem Update. Vollbild 800 × 480 direkt getestet, 640 × 360, 480 × 320
   und 480 × 272 nachgestellt; Kompaktansicht 784 × 316 direkt, 630 × 258 und 472 × 210 nachgestellt.
+  Design hell und dunkel (0.8.0) auf allen Grössen und beim Umschalten der Funke im Simulator geprüft.
   Am echten Sender (X18RS, Ethos 26.2.0): Start, drei Seiten und Ansagen (0.1.1), Sensorsuche mit 48 Sensoren und
   Neuladen (0.1.3/0.1.4). <span id="sendertest">0.4.0 («Alarm auch bei Motor aus», Studio-Grenzen im Kreis) und 0.3.1 (Stumm, Antriebsakku, Sensorliste, Stücke, Speicher) bisher nur im Simulator. Lua-Studio (0.3.0) am Sender: Beispiel-Datei, kaputte Datei, Feldfehler, 10 Modellwechsel. Nur im Simulator: Änderungen im Menü (.funke.lua) und die volle Datei mit 16 Plätzen. 0.2.0: Kompaktansicht mit Live-Telemetrie, Update von 0.1.4 und die geänderte Suche. Der Thermik-Gewinn ist nur im Simulator getestet (er braucht einen erkannten Flug).</span>
   <b>Noch nicht geprüft:</b> echter Flug, andere Sender als die X18RS (nur Simulator).
@@ -73,7 +74,7 @@ kommt in eine Liste mit Übersicht, und du wirst gewarnt, wenn Höhe, Akku oder 
   <li>Ein Modell, bei dem die Telemetrie läuft und die Sensoren schon gesucht sind (Modell › Telemetrie › Sensoren suchen).</li>
   <li>Ein Vario mit Höhe und Steigen. Ohne Vario fehlen Flug, Ausklinkhöhe und Thermik.</li>
   <li>Einen Computer mit der FrSky Suite und ein USB-Kabel.</li>
-  <li>Die Datei <code>Glider-0.7.4.zip</code>. Sie liegt neben dieser Anleitung in <code>Glider-0.7.4-share.zip</code>. Entpacke nur die äussere ZIP, die innere nicht.</li>
+  <li>Die Datei <code>Glider-0.8.0.zip</code>. Sie liegt neben dieser Anleitung in <code>Glider-0.8.0-share.zip</code>. Entpacke nur die äussere ZIP, die innere nicht.</li>
 </ul>
 
 <h2>2. Installieren</h2>
@@ -82,7 +83,7 @@ kommt in eine Liste mit Übersicht, und du wirst gewarnt, wenn Höhe, Akku oder 
   <li>Am Sender erscheint eine Auswahl. Wähle <b>Ethos Suite</b>.</li>
   <li>Öffne am Computer die <b>FrSky Suite</b>. Der Sender wird oben angezeigt.</li>
   <li>Klicke auf <b>Lua-Bibliothek</b>, dann auf <b>Von lokaler ZIP installieren</b>.</li>
-  <li>Wähle die Datei <code>Glider-0.7.4.zip</code>. Die Suite kopiert alles in den Ordner <code>scripts/glider/</code> auf dem Sender.</li>
+  <li>Wähle die Datei <code>Glider-0.8.0.zip</code>. Die Suite kopiert alles in den Ordner <code>scripts/glider/</code> auf dem Sender.</li>
   <li>Ziehe das Kabel ab und starte den Sender neu.</li>
 </ol>
 <p class="klein">Ohne Suite: Sender als «USB-Speicher» anschliessen und den Ordner <code>glider</code> aus der ZIP in den
@@ -188,6 +189,14 @@ Ein blauer Balken unter der Kopfzeile meldet ein Ereignis, z. B. «THERMIK +2,4 
   <tr><td>8 Felder</td><td>Flugphase mit Zeit, Ausklinkhöhe, höchste Höhe, Ø Steigen 20 s, Geschwindigkeit, Strom, Verbrauch und Thermik-Gewinn (Kapitel 7).</td></tr>
 </table>
 <p>Die Seiten Elektrik und Flüge gibt es nur im Vollbild. Alle Warnungen und Ansagen arbeiten in beiden Ansichten gleich.</p>
+<h3>Design: hell oder dunkel</h3>
+<div class="bild schmal"><img src="../bilder-simulator/Glider - Sim 800x480 40 Hell Seite 1.png" alt="Seite 1 hell"></div>
+<p>Glider folgt ab Werk dem Design der Funke (System › Allgemein › Design: Hell oder Dunkel). Stellst du die Funke um,
+wechselt Glider nach etwa einer Sekunde mit. Im Widget-Menü unter <b>Anzeige › Design</b> kannst du statt «Wie Funke»
+fest «Hell» oder «Dunkel» wählen. Die Farben bedeuten in beiden Designs dasselbe: grün gut, orange Warnung, rot Alarm,
+blau Hinweis, grau kein Wert. Eigene Farben aus Lua-Studio, die im hellen Design zu hell wären (z. B. Weiss), dunkelt
+Glider dort ab, damit sie lesbar bleiben.</p>
+
 <h3>Seite 2: Elektrik</h3>
 <div class="bild schmal"><img src="../bilder-simulator/Glider - Sim 800x480 14 Elektrik.png" alt="Elektrik"></div>
 <p>Links der Antriebsakku: Akku-% gross, daneben die Gesamtspannung, darunter ein Balken je Zelle mit der Zellspannung in V
@@ -363,7 +372,8 @@ für dieses Modell gespeichert. «–» bei «Ab Werk» heisst: leer, wird gesuc
   <tr><td>Akku 2 Zelle</td><td>ein</td></tr>
   <tr><td>Akku 3 Zelle</td><td>ein</td></tr>
   <tr><td>Zellenunterschied</td><td>ein</td></tr>
-  <tr><td rowspan="11">Anzeige</td><td>Sprache / Language</td><td>wie der Sender</td><td>wie der Sender, Deutsch, English. Gilt für Anzeige, Menü und Ansagen; das Menü wechselt beim nächsten Öffnen.</td></tr>
+  <tr><td rowspan="12">Anzeige</td><td>Sprache / Language</td><td>wie der Sender</td><td>wie der Sender, Deutsch, English. Gilt für Anzeige, Menü und Ansagen; das Menü wechselt beim nächsten Öffnen.</td></tr>
+  <tr><td>Design</td><td>Wie Funke</td><td>Wie Funke, Hell, Dunkel. «Wie Funke» folgt dem Design der Funke (Kapitel 5).</td></tr>
   <tr><td>Startseite</td><td>1</td><td>1, 2 oder 3.</td></tr>
   <tr><td>Kachel 1</td><td>Vario</td><td rowspan="3">Vario, Höhe, Flugzeit, Antriebsakku, Empfängerakku, Empfang, Geschwindigkeit, Thermik-Gewinn.</td></tr>
   <tr><td>Kachel 2</td><td>Höhe</td></tr>
@@ -456,7 +466,7 @@ Glider zeigt dann die Standardanzeige. Datei neu übertragen, Ansicht ergänzen 
 <h3>Ein Layout für alle Modelle</h3>
 <p>Ein Layout für alle Modelle: Legt man <code>Standard.glider.lua</code> in <code>scripts/studio/</code>, nutzt jedes Modell ohne eigene Datei «Kennung.glider.lua» (Kennung = Modellname) und ohne Wahl im Menü dieses Layout. Reihenfolge: Wahl im Menü, Datei des Modells, <code>Standard.glider.lua</code>, eingebaute Anzeige. Änderungen am Sender bleiben je Modell. Ein Modell namens «Standard» nimmt seine eigene Datei. Im Menü «Studio-Layout» heisst der Eintrag «Standard (alle Modelle)».</p>
 
-<p class="klein">Glider Version 0.7.4 · 22.11.2026</p>
+<p class="klein">Glider Version 0.8.0 · 29.11.2026</p>
 
 </body>
 </html>

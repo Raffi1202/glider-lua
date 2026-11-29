@@ -1178,6 +1178,17 @@ function K.wecke(w)
   if now - w.tB >= DT_BILD then
     w.tB = now
     if Z == nil then Z = lade("zeichnen.lua") end
+    if now - (w.tDesign or -9) >= 0.8 then        -- Design etwa einmal je Sekunde prüfen (Funke Hell/Dunkel), Wechsel nach ≤ 1 s
+      w.tDesign = now
+      local d, hell = w.cfg.design or 0, false
+      if d == 1 then hell = true
+      elseif d == 0 then
+        local ok, dk = pcall(lcd.darkMode)         -- fehlt die Funktion: dunkel
+        hell = ok and dk == false
+      end
+      if hell ~= (w.hell or false) then w.hell = hell w.pVorb = 0 end
+    end
+    Z.farben(w.hell)                              -- je Widget eigene Tabelle (mehrere Glider mit anderem Design)
     local neuGewaehlt = false                     -- Umrechnen (R3) und Vorbereiten nie im selben Aufruf (Befehlsgrenze)
     if w.fW and w.aGr ~= w.fW .. "x" .. w.fH and not w.sdAuf then ansichtWaehlen(w, now) neuGewaehlt = true
     elseif w.infoNeu and w.aGr and not w.sdAuf then infoNach(w) end
@@ -1280,10 +1291,10 @@ local function studioBand(w, L)
       local sb = floor(36 * s)
       local x0, x1 = W * 0.22, W * 0.76                 -- zwischen Zustand und Empfang
       local ph = max(18, floor(sb - 10 * s))
-      Z.rund(x0, floor((sb - ph) / 2), x1 - x0, ph, ph / 2, C.dunkel)
+      Z.rund(x0, floor((sb - ph) / 2), x1 - x0, ph, ph / 2, C.leer)
       Z.text(L, (x0 + x1) / 2, sb / 2, t, 15, C.orange, CENTERED, x1 - x0 - 12 * s)
     else
-      Z.rund(L.gp, L.top, W - 2 * L.gp, L.mh, 8 * s, C.dunkel)
+      Z.rund(L.gp, L.top, W - 2 * L.gp, L.mh, 8 * s, C.leer)
       Z.text(L, W / 2, L.top + L.mh / 2, t, 15, C.orange, CENTERED, W - 2 * L.gp - 16 * s)
     end
   elseif (t or (w.sdHinweis and not w.sdNurBand)) then
@@ -1303,6 +1314,7 @@ function K.zeichne(w)
     w.fW, w.fH = W, H                            -- Ansicht wählt und rechnet der wakeup (R3, einmal je Grösse)
   end
   Z.punkt = w.sp == 2            -- Englisch: Dezimalpunkt, Tausender mit Komma
+  Z.farben(w.hell)
   Z.grund(L)
   w.nZiele = 0
   local A = PLATZ and w.A
