@@ -4,13 +4,17 @@ local Z = {}
 local floor, max, min = math.floor, math.max, math.min
 
 Z.C = nil       -- Farben
+local SF = {}   -- Flächenfarbe -> Schriftfarbe des gewählten Designs (Z.text)
 local SCHRIFT   -- vorhandene Schriften mit gemessener Höhe, klein nach gross
 
--- Feste Farben: grün = gut, orange = Warnung, rot = Alarm, blau = Hinweis, grau = kein Wert.
--- Zwei Tabellen mit denselben Schlüsseln, nach Rolle: dunkel (wie bis 0.7.4) und hell (gemeinsame Werte aller Luas).
--- dunkel = Schrift auf Orange/Gelb/Füllung (bleibt dunkel), weiss = Schrift auf farbiger Fläche (bleibt weiss),
--- leer = leere Balken-, Spur- und Zeilenfläche, abdunkeln = Abdunkeln hinter Rückfrage und Detailfenster,
--- aufRot = Schrift auf Rot (dunkel wie bisher, hell weiss: dunkle Schrift auf dem hellen Rot hätte zu wenig Kontrast).
+-- Feste Farben nach Ethos 26.2 (gemessen 30.11.2026, «Ethos 26.2 Themefarben»), gleich in allen Luas.
+-- Zwei Tabellen mit denselben Schlüsseln, nach Rolle: dunkel und hell.
+-- blau/hblau = Akzent (Fläche, Rand, Balken; Ethos hat kein Info-Blau), dim = Nebentext, grau = inaktiv/kein Wert,
+-- dunkel = Schrift auf Grün/Orange/Akzent/Grau (schwarz), aufRot = Schrift auf Rot (dunkel schwarz, hell weiss, je 4,6:1),
+-- leer = leere Balken-, Spur- und Zeilenfläche, abdunkeln = Abdunkeln hinter Rückfrage und Detailfenster.
+-- sGruen/sOrange/sRot = farbige SCHRIFT: im Hellen dunklere Töne (auf der Kachel 213: 4,9 / 5,0 / 5,7 zu 1),
+-- im Dunkeln die Flächenfarben. Z.text setzt sie selbst ein, Aufrufer geben weiter die Flächenfarbe.
+-- Akzent und Orange sind im Hellen gleich (238,93,0): Schrift auf beiden schwarz (6,2:1; weiss wäre 3,4:1).
 local TAB = {}
 -- Tabelle holen (einmal gebaut, dann gemerkt), ohne Z.C zu ändern
 function Z.tabelle(hell)
@@ -18,22 +22,28 @@ function Z.tabelle(hell)
   local C = TAB[k]
   if C == nil then
     local R = lcd.RGB
+    local gruen, orange, rot = R(139, 194, 24), R(238, 93, 0), R(230, 32, 24)
     if hell then
+      local akzent = R(238, 93, 0)
       C = {
-        bg = R(236, 240, 244), panel = R(255, 255, 255), rand = R(203, 210, 218), text = R(24, 29, 36),
-        dim = R(84, 94, 108), grau = R(150, 160, 172), blau = R(29, 98, 216), gruen = R(22, 150, 70),
-        orange = R(214, 118, 0), rot = R(212, 36, 36), dunkel = R(11, 13, 16), hblau = R(29, 98, 216),
-        weiss = R(255, 255, 255), leer = R(228, 233, 239), abdunkeln = R(24, 29, 36, 0.35), aufRot = R(255, 255, 255),
+        bg = R(238, 238, 246), panel = R(213, 214, 213), rand = R(164, 161, 164), text = R(90, 85, 90),
+        dim = R(115, 117, 115), grau = R(148, 145, 148), blau = akzent, hblau = akzent, gruen = gruen,
+        orange = orange, rot = rot, dunkel = R(0, 0, 0), weiss = R(255, 255, 255),
+        leer = R(205, 202, 205), abdunkeln = R(90, 85, 90, 0.35), aufRot = R(255, 255, 255),
+        sGruen = R(22, 101, 52), sOrange = R(154, 52, 18), sRot = R(153, 27, 27),
       }
     else
+      local akzent = R(255, 178, 57)
       C = {
-        bg = R(14, 17, 22), panel = R(22, 27, 34), rand = R(48, 54, 61), text = R(230, 237, 243), dim = R(139, 148, 158),
-        grau = R(75, 85, 99), blau = R(59, 130, 246), gruen = R(34, 197, 94), orange = R(245, 158, 11), rot = R(239, 68, 68),
-        dunkel = R(11, 13, 16), hblau = R(96, 165, 250), weiss = R(255, 255, 255),
-        leer = R(11, 13, 16), abdunkeln = R(0, 0, 0, 0.6), aufRot = R(11, 13, 16),
+        bg = R(16, 16, 16), panel = R(24, 32, 41), rand = R(65, 76, 82), text = R(255, 255, 255),
+        dim = R(180, 178, 180), grau = R(148, 145, 148), blau = akzent, hblau = akzent, gruen = gruen,
+        orange = orange, rot = rot, dunkel = R(0, 0, 0), weiss = R(255, 255, 255),
+        leer = R(41, 48, 57), abdunkeln = R(0, 0, 0, 0.6), aufRot = R(0, 0, 0),
+        sGruen = gruen, sOrange = orange, sRot = rot,
       }
     end
     TAB[k] = C
+    C.sf = { [C.gruen] = C.sGruen, [C.orange] = C.sOrange, [C.rot] = C.sRot }
   end
   return C
 end
@@ -42,6 +52,7 @@ end
 function Z.farben(hell)
   local C = Z.tabelle(hell)
   Z.C, Z.hell = C, hell and true or false
+  SF = C.sf          -- Flächenfarbe -> Schriftfarbe
   return C
 end
 
@@ -98,8 +109,9 @@ end
 -- Rückgabe: Textbreite.
 function Z.text(L, x, ym, t, gr, farbe, ausr, maxB)
   local f, h, b = Z.waehle(L, t, gr, maxB)
-  lcd.color(farbe)
-  lcd.drawText(floor(x), floor(ym - h / 2), t, ausr or LEFT)
+  local l = lcd
+  l.color(SF[farbe] or farbe)
+  l.drawText(floor(x), floor(ym - h / 2), t, ausr or LEFT)
   return b
 end
 
@@ -174,14 +186,14 @@ function Z.kasten(L, x, y, b, h, titel, farbe, rand)
 end
 
 -- Pille mit Text; voll = gefüllt, sonst nur Rand.
-function Z.pille(L, x, y, b, h, t, farbe, voll, gr)
+function Z.pille(L, x, y, b, h, t, farbe, voll, gr, tf)
   local C = Z.C
   if voll then
     Z.rund(x, y, b, h, h / 2, farbe)
   else
     Z.feld(x, y, b, h, h / 2, farbe, C.panel, max(1, floor(2 * L.s)))
   end
-  Z.text(L, x + b / 2, y + h / 2, t, gr, voll and (farbe == C.rot and C.aufRot or C.dunkel) or farbe, CENTERED, b - h * 0.3)
+  Z.text(L, x + b / 2, y + h / 2, t, gr, voll and (farbe == C.rot and C.aufRot or C.dunkel) or tf or farbe, CENTERED, b - h * 0.3)
 end
 
 -- Kreisbogen; Winkel in Grad, 0 = oben, im Uhrzeigersinn. Geht auch über 360 hinaus.
@@ -216,8 +228,9 @@ function Z.tausend(x)
   local n = floor(x + 0.5)
   local v = n < 0 and "-" or ""
   if n < 0 then n = -n end
-  if n < 1000 then return v .. string.format("%.0f", n) end
-  return v .. string.format("%.0f", floor(n / 1000)) .. (Z.punkt and "," or "'") .. string.format("%03.0f", n % 1000)
+  -- Tausendertrennung erst ab 10 000 und nur deutsch mit Apostroph (98'400), englisch ohne (gleich in allen Luas)
+  if n < 10000 or Z.punkt then return v .. string.format("%.0f", n) end
+  return v .. string.format("%.0f", floor(n / 1000)) .. "'" .. string.format("%03.0f", n % 1000)
 end
 
 -- Sekunden als m:ss oder h:mm:ss.
@@ -269,16 +282,16 @@ function Z.kopf(w, L)
   local gr = ph * 0.92 / (1.25 * s)
   local ab = max(4, floor(6 * s))
   local x = 8 * s
-  local function pille(t, farbe, voll, mind, hoechst)
+  local function pille(t, farbe, voll, mind, hoechst, tf)
     local b = max(mind or 0, Z.breite(L, t, gr) + ph * 0.8)
     if hoechst and b > hoechst then b = hoechst end   -- langer Phasenname: Schrift wird kleiner
-    Z.pille(L, x, py, b, ph, t, farbe, voll, gr)
+    Z.pille(L, x, py, b, ph, t, farbe, voll, gr, tf)
     x = x + b + ab
   end
   local zf = C[ZUSTAND_FARBE[w.zustand] or "grau"]
   local voll = not (w.stufe == 2 and w.blink)        -- Alarm blinkt: gefüllt / nur Rand
   pille(T[w.zustand] or "", zf, voll, 112 * s)
-  if w.phaseAnz then pille(L.klasse ~= "L" and Z.kurz(w.phaseAnz, 10) or w.phaseAnz, C.hblau, false, nil, W * (L.klein and 0.3 or 0.24)) end
+  if w.phaseAnz then pille(L.klasse ~= "L" and Z.kurz(w.phaseAnz, 10) or w.phaseAnz, C.hblau, false, nil, W * (L.klein and 0.3 or 0.24), C.text) end
   if v.motor then
     local k = L.klein and "K" or ""
     if v.motor == "laeuft" then pille(T["motorLaeuft" .. k], C.blau, true)
@@ -310,7 +323,7 @@ function Z.kopf(w, L)
   if w.nAktiv > 0 then
     mt, mf, tf = w.meldText, w.stufe == 2 and C.rot or C.orange, w.stufe == 2 and C.aufRot or C.dunkel
   elseif w.hinweis then
-    mt, mf, tf = w.hinweis, C.blau, C.weiss
+    mt, mf, tf = w.hinweis, C.blau, C.dunkel
   end
   if mt then
     Z.rund(L.gp, L.top, W - 2 * L.gp, L.mh, 8 * s, mf)
@@ -370,7 +383,7 @@ end
 function Z.zeile(L, x, ym, b, label, wert, farbe)
   local s = L.s
   local lb = Z.text(L, x + 12 * s, ym, label, 15, Z.C.dim, LEFT, b * 0.6)
-  Z.wert(L, x + b - 12 * s, ym, wert, 17, farbe or Z.C.hblau, RIGHT, max(20, b - lb - 30 * s))
+  Z.wert(L, x + b - 12 * s, ym, wert, 17, farbe or Z.C.dim, RIGHT, max(20, b - lb - 30 * s))
 end
 
 -- Senkrechter Balken (Anteil 0..1) mit Rand.

@@ -66,11 +66,11 @@ local function leiste(w, L, Z, sb)
     return
   end
   local ab = max(4, floor(6 * s))
-  local function pille(t, fb, voll, mind)
+  local function pille(t, fb, voll, mind, tf)
     local b = max(mind or 0, Z.breite(L, t, gr) + ph * 0.8)
     if x + b > rest then b = rest - x end
     if b < ph * 1.5 then return end
-    Z.pille(L, x, py, b, ph, t, fb, voll, gr)
+    Z.pille(L, x, py, b, ph, t, fb, voll, gr, tf)
     x = x + b + ab
   end
   local zf = ({ ok = C.gruen, warnung = C.orange, alarm = C.rot })[w.zustand] or C.grau
@@ -82,7 +82,7 @@ local function leiste(w, L, Z, sb)
     else pille(T["motorEin" .. k], C.orange, false) end
   end
   local pn = w.phaseAnz or w.phaseName
-  if pn then pille(Z.kurz(pn, L.klasse == "L" and 18 or 10), C.hblau, false) end
+  if pn then pille(Z.kurz(pn, L.klasse == "L" and 18 or 10), C.hblau, false, nil, C.text) end
 end
 
 -- Ring: Titel oben, Bogen von 225° bis 135° (unten offen), Wert in der Mitte, zweite Zeile darunter.

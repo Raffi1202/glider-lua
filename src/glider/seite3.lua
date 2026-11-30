@@ -107,7 +107,7 @@ function S.zeichne(w, L, Z)
     local f = r[2]
     local rx, rb = x2 + 10 * s, b2 - 20 * s
     Z.feld(rx, y, rb, zh, 8 * s, r[4] and C.hblau or C.rand, C.leer, 1)
-    Z.text(L, x2 + 20 * s, y + zh / 2, string.format(T.flugN, tostring(r[1])), fs, r[4] and C.hblau or C.text, LEFT,
+    Z.text(L, x2 + 20 * s, y + zh / 2, string.format(T.flugN, tostring(r[1])), fs, C.text, LEFT,
       b2 * (kl and 0.42 or 0.36) - 24 * s)
     local tx = x2 + b2 * (kl and 0.42 or 0.36)
     Z.wert(L, tx, y + zh / 2, Z.zeit(f.t), fs, C.text, LEFT, b2 * 0.24)
@@ -123,7 +123,7 @@ function S.zeichne(w, L, Z)
     else
       rechts = akT
     end
-    Z.wert(L, x2 + b2 - 34 * s, y + zh / 2, rechts, fs, C.hblau, RIGHT, max(20, x2 + b2 - 40 * s - tx - b2 * 0.2))
+    Z.wert(L, x2 + b2 - 34 * s, y + zh / 2, rechts, fs, C.dim, RIGHT, max(20, x2 + b2 - 40 * s - tx - b2 * 0.2))
     Z.text(L, x2 + b2 - 20 * s, y + zh / 2, ">", fs, C.dim, RIGHT)
     Z.ziel(w, r[3], rx, y, rb, zh)
     y = y + zh + za
@@ -140,7 +140,7 @@ function S.zeichne(w, L, Z)
     pb = 2 * pb + 12 * s
   end
   if da then
-    Z.text(L, x2 + 12 * s, fy + fuss / 2, string.format(T.proFlug, Z.zeit(zeit / anz)), 16, C.hblau, LEFT,
+    Z.text(L, x2 + 12 * s, fy + fuss / 2, string.format(T.proFlug, Z.zeit(zeit / anz)), 16, C.dim, LEFT,
       b2 - 24 * s - pb)
   else
     Z.text(L, x2 + b2 / 2, y0 + h * 0.45, T.keineFluege, 18, C.dim, CENTERED, b2 - 24 * s)
@@ -203,7 +203,7 @@ function S.detail(w, L, Z)
   -- rechts: Zeit je Flugphase (bis 5 Phasen wie links, mehr als 5 je eine Zeile)
   local px = x + b / 2 + 8 * s
   local pbr = b / 2 - 26 * s
-  Z.text(L, px, y + 48 * s, T.dPhasen, 14, C.hblau, LEFT, pbr)
+  Z.text(L, px, y + 48 * s, T.dPhasen, 14, C.dim, LEFT, pbr)
   local ph = f.ph or {}
   local np = #ph
   local function name(p)

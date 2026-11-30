@@ -52,7 +52,7 @@ local function empfang(w, L, Z, x, y, b, hh)
   local by = y + hh * 0.45 - bh / 2
   local bb = b - 100 * s
   Z.balkenQ(x + 12 * s, by, bb, bh, v.rssi and v.rssi / 100, stufeF(C, st, C.blau))
-  Z.wert(L, x + b - 12 * s, by + bh / 2, v.rssi and (Z.zahl(v.rssi, 0) .. " %"), 26, stufeF(C, st, C.hblau), RIGHT,
+  Z.wert(L, x + b - 12 * s, by + bh / 2, v.rssi and (Z.zahl(v.rssi, 0) .. " %"), 26, stufeF(C, st, C.text), RIGHT,
     88 * s)
   Z.zeile(L, x, y + hh - 20 * s, b, T.tiefst, w.rssiMin and (Z.zahl(w.rssiMin, 0) .. " %"))
 end
@@ -139,10 +139,10 @@ local function antrieb(w, L, Z, i, x, y, b, h)
       if not L.klein then
         t = t .. "  (" .. Z.zahl(a.summe, 2) .. " V / " .. string.format("%.0f", a.S) .. ")"
       end
-      Z.text(L, x + b / 2, ty, t, 15, C.hblau, CENTERED, b - 24 * s)
+      Z.text(L, x + b / 2, ty, t, 15, C.dim, CENTERED, b - 24 * s)
     else
       Z.text(L, x + b / 2 - 4 * s, ty, T.zelleMittel, 15, C.dim, RIGHT, b * 0.4)
-      Z.wert(L, x + b / 2 + 4 * s, ty, nil, 15, C.hblau, LEFT)
+      Z.wert(L, x + b / 2 + 4 * s, ty, nil, 15, C.dim, LEFT)
     end
   end
   Z.zeile(L, x, y + h - 46 * s, b, T.verbrauch, v.mah and (Z.tausend(v.mah) .. " mAh"))

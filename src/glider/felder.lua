@@ -28,9 +28,8 @@ for i, k in ipairs(KACHEL) do LEISTE[i + 1] = k end
 M.ART_GRENZE = { { 350, 330, 330, 420 }, { 310, 290, 280, 360 }, { 115, 105, 100, 145 } }
 
 M.gruppen = {
-  { { "Modell", "Model" }, {
-    { "modell", "w", { "Modellart", "Model type" }, 1, { { { "Segler", "Glider" }, 1 }, { { "E-Segler", "E-glider" }, 2 } } },
-  } },
+  -- Gruppenfolge wie in allen Luas (30.11.2026): Sensoren › eigene › Grenzwerte › Warnungen › Alarm auch bei … aus ›
+  -- Schalter › Ansagen › Anzeige. Nur die Menüfolge; die Speicherfolge steht in M.folge und bleibt.
   { { "Sensoren", "Sensors" }, {
     { "hoehe", "q", { "Höhe", "Altitude" } },
     { "vario", "q", "Vario" },
@@ -40,6 +39,9 @@ M.gruppen = {
     { "vfr2", "q", { "VFR 900 (2. Band)", "VFR 900 (2nd band)" } },
     { "rxvfr", "q", "RX VFR" },
     { "speed", "q", { "Geschwindigkeit", "Speed" } },
+  } },
+  { { "Modell", "Model" }, {
+    { "modell", "w", { "Modellart", "Model type" }, 1, { { { "Segler", "Glider" }, 1 }, { { "E-Segler", "E-glider" }, 2 } } },
   } },
   { { "Akkus", "Batteries" }, {
     { "a1", "q", { "Akku 1 Sensor", "Battery 1 sensor" } },
@@ -69,16 +71,6 @@ M.gruppen = {
     { "aStrom", "q", { "Antrieb: Strom", "Motor: current" } },
     { "kap", "z", { "Antrieb: Kapazität", "Motor: capacity" }, 0, 0, 20000, 0, " mAh", 50 },
   } },
-  { { "Grenzwerte (0 = aus)", "Limits (0 = off)" }, {
-    { "hWarn", "z", { "Höhe Warnung über", "Altitude warning above" }, 0, 0, 2000, 0, " m", 10 },
-    { "hAlarm", "z", { "Höhe Alarm über", "Altitude alarm above" }, 0, 0, 2000, 0, " m", 10 },
-    { "pWarn", "z", { "Antrieb % Warn. unter", "Motor % warning below" }, 30, 0, 100, 0, " %" },
-    { "pAlarm", "z", { "Antrieb % Alarm unter", "Motor % alarm below" }, 20, 0, 100, 0, " %" },
-    { "rssiWarn", "z", { "Empfang Warnung unter", "Link warning below" }, 0, 0, 100, 0 },
-    { "rssiAlarm", "z", { "Empfang Alarm unter", "Link alarm below" }, 0, 0, 100, 0 },
-    { "vfrW", "z", { "VFR Warnung unter (je Band)", "VFR warning below (per band)" }, 70, 0, 100, 0, " %" },
-    { "vfrA", "z", { "RX VFR Alarm unter", "RX VFR alarm below" }, 50, 0, 100, 0, " %" },
-  } },
   { { "Startart und Ausklinkhöhe", "Launch and release height" }, {
     { "akQuelle", "w", { "Ausklinkhöhe aus", "Release height from" }, 1,
       { { { "automatisch", "automatic" }, 1 }, { { "Schleppkupplung", "Tow release" }, 2 },
@@ -103,20 +95,15 @@ M.gruppen = {
     { "thS", "z", { "während", "for" }, 3, 1, 10, 0, " s" },
     { "thRuhe", "z", { "danach Ruhe", "then quiet for" }, 30, 10, 300, 0, " s", 5 },
   } },
-  { { "Schalter in der Statusleiste", "Switches in status bar" }, {
-    { "sw1", "q", { "Schalter 1", "Switch 1" } },
-    { "sw1Name", "t", { "Schalter 1 Name", "Switch 1 name" }, "" },
-    { "sw1Inv", "b", { "Schalter 1 umkehren", "Switch 1 invert" }, false },
-    { "sw2", "q", { "Schalter 2", "Switch 2" } },
-    { "sw2Name", "t", { "Schalter 2 Name", "Switch 2 name" }, "" },
-    { "sw2Inv", "b", { "Schalter 2 umkehren", "Switch 2 invert" }, false },
-  } },
-  { { "Ansagen", "Announcements" }, {
-    { "ansAk", "b", { "Ausklinkhöhe ansagen", "Announce release height" }, true },
-    { "ansTh", "b", { "Thermik ansagen", "Announce thermal" }, true },
-    { "swHoehe", "q", { "Höhe ansagen (Schalter)", "Announce alt. (switch)" } },
-    { "hoeheAlle", "z", { "Höhe ansagen alle", "Announce alt. every" }, 0, 0, 600, 0, " s", 10 },
-    { "zeitAlle", "z", { "Flugzeit ansagen alle", "Announce time every" }, 0, 0, 30, 0, " min" },
+  { { "Grenzwerte (0 = aus)", "Limits (0 = off)" }, {
+    { "hWarn", "z", { "Höhe Warnung über", "Altitude warning above" }, 0, 0, 2000, 0, " m", 10 },
+    { "hAlarm", "z", { "Höhe Alarm über", "Altitude alarm above" }, 0, 0, 2000, 0, " m", 10 },
+    { "pWarn", "z", { "Antrieb % Warn. unter", "Motor % warning below" }, 30, 0, 100, 0, " %" },
+    { "pAlarm", "z", { "Antrieb % Alarm unter", "Motor % alarm below" }, 20, 0, 100, 0, " %" },
+    { "rssiWarn", "z", { "Empfang Warnung unter", "Link warning below" }, 0, 0, 100, 0 },
+    { "rssiAlarm", "z", { "Empfang Alarm unter", "Link alarm below" }, 0, 0, 100, 0 },
+    { "vfrW", "z", { "VFR Warnung unter (je Band)", "VFR warning below (per band)" }, 70, 0, 100, 0, " %" },
+    { "vfrA", "z", { "RX VFR Alarm unter", "RX VFR alarm below" }, 50, 0, 100, 0, " %" },
   } },
   { { "Warnungen", "Warnings" }, {
     { "ansage", "b", { "Ton und Ansage bei Alarm", "Sound and voice on alarm" }, true },
@@ -138,6 +125,21 @@ M.gruppen = {
     { "z2Mot", "b", { "Akku 2 Zelle", "Battery 2 cell" }, true },
     { "z3Mot", "b", { "Akku 3 Zelle", "Battery 3 cell" }, true },
     { "dMot", "b", { "Zellenunterschied", "Cell difference" }, true },
+  } },
+  { { "Schalter in der Statusleiste", "Switches in status bar" }, {
+    { "sw1", "q", { "Schalter 1", "Switch 1" } },
+    { "sw1Name", "t", { "Schalter 1 Name", "Switch 1 name" }, "" },
+    { "sw1Inv", "b", { "Schalter 1 umkehren", "Switch 1 invert" }, false },
+    { "sw2", "q", { "Schalter 2", "Switch 2" } },
+    { "sw2Name", "t", { "Schalter 2 Name", "Switch 2 name" }, "" },
+    { "sw2Inv", "b", { "Schalter 2 umkehren", "Switch 2 invert" }, false },
+  } },
+  { { "Ansagen", "Announcements" }, {
+    { "ansAk", "b", { "Ausklinkhöhe ansagen", "Announce release height" }, true },
+    { "ansTh", "b", { "Thermik ansagen", "Announce thermal" }, true },
+    { "swHoehe", "q", { "Höhe ansagen (Schalter)", "Announce alt. (switch)" } },
+    { "hoeheAlle", "z", { "Höhe ansagen alle", "Announce alt. every" }, 0, 0, 600, 0, " s", 10 },
+    { "zeitAlle", "z", { "Flugzeit ansagen alle", "Announce time every" }, 0, 0, 30, 0, " min" },
   } },
   { { "Anzeige", "Display" }, {
     { "sprache", "w", "Sprache / Language", 0,

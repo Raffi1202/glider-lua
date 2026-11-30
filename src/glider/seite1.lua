@@ -69,7 +69,8 @@ local function kachel(w, L, Z, typ, x, y, b, h)
   elseif typ == 2 then                                     -- Höhe
     Z.kasten(L, x, y, b, h, T.hoehe, nil, st.h == 2 and C.rot or nil)
     local e = " " .. einh(w.eh.h, "m")
-    Z.wert(L, cx, cy, v.h and (Z.tausend(v.h) .. e), gross, farbe(Z, st.h), CENTERED, b - 24 * s)
+    -- grosse Schrift: das Leerzeichen ist dort kaum sichtbar, darum zwei (Regel «Wert und Einheit mit Leerzeichen»)
+    Z.wert(L, cx, cy, v.h and (Z.tausend(v.h) .. " " .. e), gross, farbe(Z, st.h), CENTERED, b - 24 * s)
     Z.zeile(L, x, z1, b, T.hoechst, f and f.hmax and (Z.tausend(f.hmax) .. e))
     Z.zeile(L, x, z2, b, kl and T.ausklinkK or T.ausklink, f and f.ak and (Z.tausend(f.ak) .. e))
   elseif typ == 3 then                                     -- Flugzeit
@@ -115,7 +116,7 @@ local function kachel(w, L, Z, typ, x, y, b, h)
   else                                                     -- Geschwindigkeit
     Z.kasten(L, x, y, b, h, T.speed)
     local e = " " .. einh(w.eh.speed, "km/h")
-    Z.wert(L, cx, cy, v.speed and (Z.tausend(v.speed) .. e), gross, C.text, CENTERED, b - 24 * s)
+    Z.wert(L, cx, cy, v.speed and (Z.tausend(v.speed) .. " " .. e), gross, C.text, CENTERED, b - 24 * s)
     Z.zeile(L, x, z2, b, T.hoechst, w.speedMax and (Z.tausend(w.speedMax) .. e))
   end
 end

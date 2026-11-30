@@ -35,6 +35,7 @@ end
 -- Farbe nach 6.3: Grenze erreicht (Alarm/Warnung) vor Stufen vor Normalfarbe
 -- HELL: helles Design; Studio-Farben haben dann eine aufgehellte Fassung (…H, Stufen und Zustände an Stelle 3), beim Laden gerechnet
 local HELL = false
+local SF = {}      -- Flächenfarbe -> Schriftfarbe der Tabelle, mit der der Platz gerade zeichnet
 local GRAU = 0     -- Farbe des Strichs «kein Wert» für den Platz, der gerade vorbereitet wird
 local function farbe(p, x, st, normal, C)
   if st == 2 then return (HELL and p.farbeAlarmH or p.farbeAlarm) or C.rot end
@@ -73,7 +74,7 @@ local function tx(o, L, Z, x, ym, t, px, fb, ausr, maxB)
     return
   end
   local f, h = Z.waehle(L, t, gr(L, px), maxB)
-  o[#o + 1] = { "t", f, fb, floor(x), floor(ym - h / 2), t, ausr or LEFT }
+  o[#o + 1] = { "t", f, SF[fb] or fb, floor(x), floor(ym - h / 2), t, ausr or LEFT }
 end
 
 local function rechteck(o, x, y, b, h, fb)
@@ -179,7 +180,7 @@ function P.vorbereiten(w, L, Z, A, n)
       HELL = false
       if p.hintergrundDunkel then C = Z.tabelle(false) end
     end
-    GRAU = C.grau
+    GRAU, SF = C.grau, C.sf
     rechteck(o, p.x, p.y, p.b, p.h, C.rand)
     rechteck(o, p.x + 1, p.y + 1, p.b - 2, p.h - 2, p.hintergrund or C.panel)
     if p.d.art ~= "leer" then

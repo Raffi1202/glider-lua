@@ -5,7 +5,7 @@
 return {
   vario = { "Vario", "Vario", "m/s", 1, -5, 5, { zahl = true, ring = true, balken_w = true, balken_s = true, kurve = true }, nil, false },
   hoehe = { "Höhe", "Altitude", "m", 0, 0, 500, { zahl = true, ring = true, balken_w = true, balken_s = true, kurve = true }, "ueber", false },
-  hoehe_max = { "Höchste Höhe", "Max altitude", "m", 0, 0, 500, { zahl = true }, nil, false },
+  hoehe_max = { "Max Höhe", "Max altitude", "m", 0, 0, 500, { zahl = true }, nil, false },
   ausklinkhoehe = { "Ausklinkhöhe", "Release height", "m", 0, 0, 500, { zahl = true }, nil, false },
   vario_mittel = { "Ø Steigen 20 s", "Avg climb 20 s", "m/s", 1, -5, 5, { zahl = true, balken_s = true, kurve = true }, nil, false },
   thermik_gewinn = { "Thermik-Gewinn", "Thermal gain", "m", 0, 0, 300, { zahl = true, balken_w = true, balken_s = true }, nil, false },

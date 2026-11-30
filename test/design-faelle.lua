@@ -15,14 +15,19 @@ local n = 0
 for k in pairs(D) do n = n + 1 pruefe(H[k] ~= nil, "Schlüssel " .. k .. " auch hell") end
 for k in pairs(H) do pruefe(D[k] ~= nil, "Schlüssel " .. k .. " auch dunkel") end
 -- dunkel genau wie bis 0.7.4
-local ALT = { bg = { 14, 17, 22 }, panel = { 22, 27, 34 }, rand = { 48, 54, 61 }, text = { 230, 237, 243 }, dim = { 139, 148, 158 },
-  grau = { 75, 85, 99 }, blau = { 59, 130, 246 }, gruen = { 34, 197, 94 }, orange = { 245, 158, 11 }, rot = { 239, 68, 68 },
-  dunkel = { 11, 13, 16 }, hblau = { 96, 165, 250 }, weiss = { 255, 255, 255 }, leer = { 11, 13, 16 } }
-for k, v in pairs(ALT) do pruefe(gleich(D[k], v[1], v[2], v[3]), "dunkel " .. k .. " unverändert") end
-pruefe(gleich(D.abdunkeln, 0, 0, 0, 0.6) and gleich(H.abdunkeln, 24, 29, 36, 0.35), "abdunkeln dunkel 0,6 / hell 0,35")
-pruefe(gleich(H.bg, 236, 240, 244) and gleich(H.panel, 255, 255, 255) and gleich(H.text, 24, 29, 36), "hell bg/panel/text")
-pruefe(gleich(D.aufRot, 11, 13, 16) and gleich(H.aufRot, 255, 255, 255), "aufRot dunkel wie bisher, hell weiss")
-pruefe(gleich(H.leer, 228, 233, 239) and gleich(H.weiss, 255, 255, 255) and gleich(H.dunkel, 11, 13, 16), "hell leer/weiss/dunkel")
+-- Ethos 26.2 (Auftrag Einheitliches Erscheinungsbild, 30.11.2026): beide Tabellen fest nach Rolle
+local DT = { bg = { 16, 16, 16 }, panel = { 24, 32, 41 }, leer = { 41, 48, 57 }, rand = { 65, 76, 82 }, text = { 255, 255, 255 },
+  dim = { 180, 178, 180 }, grau = { 148, 145, 148 }, blau = { 255, 178, 57 }, hblau = { 255, 178, 57 }, gruen = { 139, 194, 24 },
+  orange = { 238, 93, 0 }, rot = { 230, 32, 24 }, dunkel = { 0, 0, 0 }, aufRot = { 0, 0, 0 }, weiss = { 255, 255, 255 },
+  sGruen = { 139, 194, 24 }, sOrange = { 238, 93, 0 }, sRot = { 230, 32, 24 } }
+local HT = { bg = { 238, 238, 246 }, panel = { 213, 214, 213 }, leer = { 205, 202, 205 }, rand = { 164, 161, 164 }, text = { 90, 85, 90 },
+  dim = { 115, 117, 115 }, grau = { 148, 145, 148 }, blau = { 238, 93, 0 }, hblau = { 238, 93, 0 }, gruen = { 139, 194, 24 },
+  orange = { 238, 93, 0 }, rot = { 230, 32, 24 }, dunkel = { 0, 0, 0 }, aufRot = { 255, 255, 255 }, weiss = { 255, 255, 255 },
+  sGruen = { 22, 101, 52 }, sOrange = { 154, 52, 18 }, sRot = { 153, 27, 27 } }
+for k, v in pairs(DT) do pruefe(gleich(D[k], v[1], v[2], v[3]), "dunkel " .. k .. " wie Ethos 26.2") end
+for k, v in pairs(HT) do pruefe(gleich(H[k], v[1], v[2], v[3]), "hell " .. k .. " wie Ethos 26.2") end
+pruefe(gleich(D.abdunkeln, 0, 0, 0, 0.6) and gleich(H.abdunkeln, 90, 85, 90, 0.35), "abdunkeln dunkel 0,6 / hell 0,35")
+pruefe(D.sf[D.orange] == D.sOrange and H.sf[H.gruen] == H.sGruen and H.sf[H.rot] == H.sRot, "Schriftfarbe zur Flächenfarbe")
 
 -- Studio-Farben im hellen Design (gemeinsame Regel)
 local S = assert(loadfile("studio.lua"))()

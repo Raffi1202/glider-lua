@@ -3,6 +3,16 @@
 The version number is in `src/glider/main.lua` (`local VERSION`). It is the same in the manual, the Suite package and here.
 The top section appears in the FrSky Suite as version note. From 0.4.0 on in English; older entries in German.
 
+## 0.9.0 (30 Nov 2026, pilot for the common look, not released yet)
+
+- **Colours like Ethos 26.2** in light and dark (same table in all widgets). No more blue: accent colour (orange/amber)
+  for marks and bars, secondary text grey. Coloured text in the light theme uses darker green/orange/red (contrast ≥ 4.5:1).
+- Text on filled areas: black on green, orange, accent and grey; on red black (dark) or white (light).
+- "Max"/"Min" instead of "Höchst…/Tiefst…" (German). Thousands separator only from 10 000, German with apostrophe, English none.
+- Menu groups in the common order: Sensors › own groups › Limits › Warnings › Alarm also with motor off › Switches ›
+  Announcements › Display. Storage order unchanged, all settings are kept on update.
+- Deutsch: Farben wie Ethos 26.2 (hell und dunkel), kein Blau mehr, «Max/Min», Tausender ab 10'000, Menüfolge wie alle Luas.
+
 ## 0.8.1 (29 Nov 2026, pre-release)
 
 - Manual: test status corrected to 36 simulator runs (was 37). No change to the widget.
