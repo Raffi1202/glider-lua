@@ -20,8 +20,8 @@
   ],
   [
    "scripts/glider/kern.lua",
-   "  Z.kopf(w, L)\n",
-   "  Z.kopf(w, L)\n  NPAINT=(NPAINT or 0)+1 if NPAINT==10 then collectgarbage() print(\"SPEICHER nach 10 Bildern frei\", system.getMemoryUsage().luaRamAvailable) end\n"
+   "  KOPF.meldung(w, L, Z)\n",
+   "  KOPF.meldung(w, L, Z)\n  NPAINT=(NPAINT or 0)+1 if NPAINT==10 then collectgarbage() print(\"SPEICHER nach 10 Bildern frei\", system.getMemoryUsage().luaRamAvailable) end\n"
   ],
   [
    "scripts/glider/kern.lua",

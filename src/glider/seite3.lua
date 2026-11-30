@@ -35,18 +35,16 @@ local function pfeil(w, L, Z, id, x, y, b, h, hoch, aktiv)
   end
 end
 
-function S.zeichne(w, L, Z)
-  local C, W, H, gp, s, T, kl = Z.C, L.W, L.H, L.gp, L.s, w.T, L.klein
-  local liste, lf = w.liste or {}, w.flug
-  local y0 = L.y0
-  local kh = max(40 * s, L.tipp)
-  local h = H - y0 - kh - 2 * gp
-  local bl = (W - 3 * gp) * 0.55
-  local x2, b2 = 2 * gp + bl, W - 3 * gp - bl
-
-  -- Gesamtwerte aus allen Flügen (gespeicherte und laufender)
+-- Summe der gespeicherten Flüge für GESAMT (ohne den laufenden). Rechnet nur neu, wenn sich die Liste geändert hat
+-- (Anzahl, erster oder letzter Flug). Aufruf im wakeup, solange die Seite sichtbar ist (rund 1'700 Befehle bei 40 Flügen).
+function S.summe(w)
+  local liste = w.liste or {}
+  local n = #liste
+  local m = w.s3Summe
+  if m and m[1] == liste and m[2] == n and m[3] == liste[1] and m[4] == liste[n] then return m end
   local anz, zeit, hmax, akmax, steig, sink, lang, mot = 0, 0, nil, nil, nil, nil, nil, 0
-  local function dazu(f)
+  for i = 1, n do
+    local f = liste[i]
     anz = anz + 1
     zeit = zeit + (f.t or 0)
     mot = mot + (f.mot or 0)
@@ -56,8 +54,35 @@ function S.zeichne(w, L, Z)
     if f.vmin and (sink == nil or f.vmin < sink) then sink = f.vmin end
     if f.t and (lang == nil or f.t > lang) then lang = f.t end
   end
-  for _, f in ipairs(liste) do dazu(f) end
-  if lf then dazu(lf) end
+  m = { liste, n, liste[1], liste[n], anz, zeit, hmax, akmax, steig, sink, lang, mot }
+  w.s3Summe = m
+  return m
+end
+
+function S.zeichne(w, L, Z)
+  local C, W, H, gp, s, T, kl = Z.C, L.W, L.H, L.gp, L.s, w.T, L.klein
+  local liste, lf = w.liste or {}, w.flug
+  local y0 = L.y0
+  local kh = max(40 * s, L.tipp)
+  local h = H - y0 - kh - 2 * gp
+  local bl = (W - 3 * gp) * 0.55
+  local x2, b2 = 2 * gp + bl, W - 3 * gp - bl
+
+  -- Gesamtwerte: Summe der gespeicherten Flüge rechnet der wakeup (S.summe, Befehlsgrenze 0.10.0), hier kommt nur der
+  -- laufende Flug dazu. Fehlt die Summe noch (erstes Bild), wird sie hier einmal gerechnet.
+  local m = w.s3Summe or S.summe(w)
+  local anz, zeit, hmax, akmax, steig, sink, lang, mot = m[5], m[6], m[7], m[8], m[9], m[10], m[11], m[12]
+  if lf then
+    local f = lf
+    anz = anz + 1
+    zeit = zeit + (f.t or 0)
+    mot = mot + (f.mot or 0)
+    if f.hmax and (hmax == nil or f.hmax > hmax) then hmax = f.hmax end
+    if f.ak and (akmax == nil or f.ak > akmax) then akmax = f.ak end
+    if f.vmax and (steig == nil or f.vmax > steig) then steig = f.vmax end
+    if f.vmin and (sink == nil or f.vmin < sink) then sink = f.vmin end
+    if f.t and (lang == nil or f.t > lang) then lang = f.t end
+  end
   local da = anz > 0
 
   -- links: GESAMT (zwei Spalten, vier Reihen)

@@ -144,6 +144,7 @@ return function(w, F, A)
     end })
   end
 
+  local WAHL = {}
   for _, g in ipairs(F.gruppen) do
     local panel = form.addExpansionPanel(tx(g[1]))
     pcall(panel.open, panel, false)
@@ -180,8 +181,14 @@ return function(w, F, A)
       elseif art == "t" then
         if form.addTextField then form.addTextField(line, nil, get, set) end
       elseif art == "w" then
-        local wahl = {}
-        for i, a in ipairs(f[5]) do wahl[i] = { tx(a[1]), a[2] } end
+        -- gleiche Auswahlliste (Kacheln, Leiste, Kopfleiste) nur einmal übersetzen (Befehlsgrenze configure, 0.10.0)
+        local l5 = f[5]
+        local wahl = WAHL[l5]
+        if not wahl then
+          wahl = {}
+          for i, a in ipairs(l5) do wahl[i] = { tx(a[1]), a[2] } end
+          WAHL[l5] = wahl
+        end
         form.addChoiceField(line, nil, wahl, get, set)
       elseif art == "z" then
         local fe = form.addNumberField(line, nil, f[5], f[6], get, set)

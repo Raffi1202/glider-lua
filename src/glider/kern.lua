@@ -4,6 +4,7 @@
 -- Absturzsicher: jeder Wert wird geprüft (nil, Text, NaN, unendlich, riesig), jede Ethos-Abfrage läuft in pcall.
 local K = {}
 local Z = nil          -- zeichnen.lua
+local KOPF = nil       -- kopf.lua (gemeinsame Kopfleiste aller Luas, 0.10.0)
 local SEITE = {}       -- geladene Seite (immer nur die sichtbare)
 local SEITEN = 3       -- 1 Flug, 2 Elektrik, 3 Flüge
 local KOMPAKT = nil    -- kompakt.lua (nur im Layout mit Kopf- und Fussleiste geladen)
@@ -346,6 +347,10 @@ function K.neu()
     local ok, q = pcall(system.getSource, { category = CATEGORY_SYSTEM_EVENT, member = SYSTEM_EVENT_TELEMETRY_ACTIVE })
     if ok then w.qTele = q end
   end
+  if CATEGORY_SYSTEM and MAIN_VOLTAGE then       -- Senderakku für die Kopfleiste (Feld «Senderakku»)
+    local ok, q = pcall(system.getSource, { category = CATEGORY_SYSTEM, member = MAIN_VOLTAGE })
+    if ok then w.qSender = q end
+  end
   if CATEGORY_FLIGHT then                         -- aktive Flugphase des Modells
     local m = FLIGHT_CURRENT_MODE or CURRENT_FLIGHT_MODE
     if m ~= nil then
@@ -528,6 +533,13 @@ local function lesen(w)
     v.laeuft, v.motor = false, nil
   end
   if v.tele then w.teleWar = true end
+  -- Kopfleiste (Datenvertrag in kopf.lua): VFR = der Wert, auf den auch der Alarm schaut; Empfängerakku = Rolle Empfänger
+  v.vfr = v.vfrAlarm
+  v.rx = v.empf and w.ak[v.empf].summe or nil
+  v.sender = w.qSender and zahl(w.qSender) or nil
+  w.kopfZeit = w.flug and w.flug.t or 0
+  w.kopfNr = #w.liste + #(w.listeRoh or {}) + (w.flug and 1 or 0)
+  if w.kopfNr == 0 then w.kopfNr = nil end
 end
 
 -- Einheiten und Kommastellen der Sensoren, Modellname, Flugphase (alle 0,5 s bzw. 2 s).
@@ -1189,6 +1201,17 @@ function K.wecke(w)
   if now - w.tB >= DT_BILD then
     w.tB = now
     if Z == nil then Z = lade("zeichnen.lua") end
+    if KOPF == nil then
+      KOPF = lade("kopf.lua")
+      -- Glider-eigene Pillen: Schalter 1 und 2 aus «Schalter in der Statusleiste» (Codes 10, 11)
+      for i = 1, 2 do
+        KOPF.eigen[9 + i] = function(w, T, C, L)
+          local n, a = w.cfg["sw" .. i .. "Name"], w.v["sw" .. i]
+          if L.klein or not w.cfg["sw" .. i] or type(n) ~= "string" or n == "" or a == nil then return nil end
+          return n, a and C.blau or C.grau, a
+        end
+      end
+    end
     if now - (w.tDesign or -9) >= 0.8 then        -- Design etwa einmal je Sekunde prüfen (Funke Hell/Dunkel), Wechsel nach ≤ 1 s
       w.tDesign = now
       local d, hell = w.cfg.design or 0, false
@@ -1218,6 +1241,8 @@ function K.wecke(w)
       collectgarbage()
       SEITE[w.seite] = lade("seite" .. w.seite .. ".lua")
     end
+    -- Seite Flüge: Summe GESAMT hier rechnen, nicht im paint (Befehlsgrenze, 0.10.0)
+    if w.seite == 3 and SEITE[3] and SEITE[3].summe then SEITE[3].summe(w) end
     w.blink = floor(now * 2) % 2 == 0
     w.seiten = SEITEN
     lcd.invalidate()
@@ -1315,7 +1340,7 @@ local function studioBand(w, L)
 end
 
 function K.zeichne(w)
-  if Z == nil then return end
+  if Z == nil or KOPF == nil then return end
   local W, H = lcd.getWindowSize()
   local L = w.L
   if L == nil or L.W ~= W or L.H ~= H then
@@ -1350,7 +1375,8 @@ function K.zeichne(w)
   local S = SEITE[w.seite]
   if A and w.seite == 1 then PLATZ.zeichne(w, L, Z, A)     -- Vollbild: die Ansicht ersetzt nur Seite 1
   elseif S then S.zeichne(w, L, Z) end
-  Z.kopf(w, L)
+  KOPF.zeichne(w, L, Z)
+  KOPF.meldung(w, L, Z)
   studioBand(w, L)
   if w.dialog then
     w.zielAb = w.nZiele + 1      -- bei offener Rückfrage zählen nur ihre eigenen Knöpfe

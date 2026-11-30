@@ -116,6 +116,66 @@ for sp, name in ipairs({ "DE", "EN" }) do
   end)
 end
 
+-- 8 Ganzes Widget (0.10.0): paint jeder Seite MIT Kopfleiste (kopf.lua) und Meldezeile, beide Designs, mehrere
+-- Kopfleisten-Einstellungen (Werk und die teuersten gemessenen), dazu jeder wakeup, während die Flugliste auf der
+-- sichtbaren Seite Flüge in Häppchen gelesen wird (Summe GESAMT rechnet der wakeup, nicht der paint).
+form = nil
+local uhr = 100
+local echteUhr = os.clock
+os.clock = function() return uhr end
+rawset(lcd, "getWindowSize", function() return 800, 480 end)
+rawset(lcd, "isVisible", function() return true end)
+CATEGORY_SYSTEM, MAIN_VOLTAGE = 5, 1
+local function q(x) return { value = function() return x end, physId = function() return 7 end, appId = function() return 256 end,
+  subId = function() return 0 end, name = function() return "S" end, unit = function() return 1 end,
+  decimals = function() return 1 end, category = function() return 2 end, state = function() return true end } end
+system.getSource = function() return q(7.9) end
+system.listFiles = function() return {} end
+system.playFile, system.playNumber, system.playHaptic = nichts, nichts, nichts
+local K = assert(loadfile("kern.lua"))()
+K.VERSION, K.NAME = "x", "Last"
+local KOPF_FALL = {
+  { "Werk", { 1, 2, 3 }, { 1, 7, 0 } },
+  { "Zustand+Schalter 1+2 | RSSI LQ VFR", { 1, 10, 11 }, { 2, 3, 1 } },
+  { "Phase Motor Zustand | Senderakku Balken Modell", { 2, 3, 1 }, { 5, 6, 9 } },
+  { "Werk | Empfängerakku Uhrzeit Flugnummer", { 1, 2, 3 }, { 4, 8, 10 } },
+}
+for _, fall in ipairs(KOPF_FALL) do
+  local k = K.neu()
+  local c = k.cfg
+  c.hoehe, c.vario, c.rssi, c.speed, c.a1, c.a2, c.vfr, c.rxvfr = q(312), q(1.4), q(88), q(54), q(4.95), q(23.1), q(97), q(95)
+  c.a1Rolle, c.a2Rolle, c.modell = 1, 2, 2
+  c.sw1, c.sw2, c.sw1Name, c.sw2Name = q(1024), q(1024), "Klappen", "Butterfly"
+  for i = 1, 3 do c["kp" .. i], c["kf" .. i] = fall[2][i], fall[3][i] end
+  k.sdAuf = false
+  for i = 1, 40 do k.liste[i] = r.liste[i] end
+  for _, hell in ipairs({ false, true }) do
+    c.design = hell and 1 or 2
+    for s = 1, 3 do
+      k.seite = s
+      for _ = 1, 12 do uhr = uhr + 0.21 K.wecke(k) end
+      k.flug = k.flug or { t = 3725, art = 1, ph = { { "THERMIK SEHR LANG", 50 } } }
+      k.phaseAnz = "THERMIK SEHR LANG"
+      k.nAktiv, k.meldText, k.stufe, k.zustand = 1, "Empfang schwach 35 %", 2, "alarm"
+      K.zeichne(k)
+      uhr = uhr + 0.21 K.wecke(k)
+      zaehle("paint Seite " .. s .. " + Kopf " .. (hell and "hell " or "dunkel ") .. fall[1], 10000, K.zeichne, k)
+    end
+  end
+end
+-- wakeup: Seite Flüge sichtbar, 40 Flüge werden in Häppchen gelesen
+local k = K.neu()
+k.sdAuf, k.seite = false, 3
+local roh = {}
+for i = 1, 40 do roh[i] = F.flugText(r.liste[i]) end
+k.listeRoh, k.liste = roh, {}
+for i = 1, 16 do
+  uhr = uhr + 0.21
+  zaehle("wakeup " .. i .. (k.listeRoh and " (Häppchen, Seite Flüge)" or " (Seite Flüge)"), 10000, K.wecke, k)
+end
+assert(#k.liste == 40 and k.s3Summe and k.s3Summe[5] == 40, "Summe GESAMT nach dem Lesen nicht 40 Flüge")
+os.clock = echteUhr
+
 F.datei = ALT
 os.execute('rm -rf "' .. TMP .. '"')
 print(fehler == 0 and "ERGEBNIS: kein Fehler" or ("ERGEBNIS: " .. fehler .. " Fehler"))

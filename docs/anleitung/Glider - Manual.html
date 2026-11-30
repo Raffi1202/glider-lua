@@ -47,12 +47,12 @@
 </head>
 <body>
 <h1>Glider</h1>
-<div class="unter">Flight display for gliders and electric gliders · Manual · Version 0.9.2 · 30 Nov 2026</div>
+<div class="unter">Flight display for gliders and electric gliders · Manual · Version 0.10.0 · 30 Nov 2026</div>
 <div class="bild schmal"><img src="../bilder-simulator/Glider - Sim 800x480 12 Englisch.png" alt="Glider on the radio"></div>
 <p><b>Glider</b> is a display (a “widget”) for FrSky radios with Ethos and a colour screen. On a full screen it shows vario,
 altitude, flight time, batteries and link, detects launch, release height and thermals and announces them. Every flight
 goes into a list with a summary, and you are warned when altitude, battery or link leave a limit you set.</p>
-<div class="kasten"><b>Test status (version 0.9.2):</b> Random test and 35 test runs in the Ethos simulator (X18RS, Ethos 26.2.0)
+<div class="kasten"><b>Test status (version 0.10.0):</b> Random test and 35 test runs in the Ethos simulator (X18RS, Ethos 26.2.0)
 passed, including settings and flight list after an update. Full screen 800 × 480 tested directly, 640 × 360, 480 × 320 and
 480 × 272 simulated; compact view 784 × 316 directly, 630 × 258 and 472 × 210 simulated. Light and dark theme (0.8.0) checked on all sizes and when the radio switches, in the simulator. On a real radio (X18RS, Ethos
 26.2.0): start, three pages and announcements (0.1.1), sensor search with 48 sensors and reload (0.1.3/0.1.4).
@@ -65,7 +65,7 @@ passed, including settings and flight list after an update. Full screen 800 × 4
 <li>A model with working telemetry and sensors already discovered (Model › Telemetry › Discover new sensors).</li>
 <li>A vario with altitude and climb. Without a vario there is no flight detection, release height or thermal.</li>
 <li>A computer with FrSky Suite and a USB cable.</li>
-<li>The file <code>Glider-0.9.2.zip</code>. It is inside <code>Glider-0.9.2-share.zip</code> next to this manual. Unpack only the outer ZIP, not the inner one.</li>
+<li>The file <code>Glider-0.10.0.zip</code>. It is inside <code>Glider-0.10.0-share.zip</code> next to this manual. Unpack only the outer ZIP, not the inner one.</li>
 </ul>
 
 <h2>2. Install</h2>
@@ -74,7 +74,7 @@ passed, including settings and flight list after an update. Full screen 800 × 4
 <li>The radio shows a choice. Select <b>Ethos Suite</b>.</li>
 <li>Open <b>FrSky Suite</b> on the computer. The radio appears at the top.</li>
 <li>Click <b>Lua-Bibliothek</b> (Lua library), then <b>Von lokaler ZIP installieren</b> (install from local ZIP).</li>
-<li>Select <code>Glider-0.9.2.zip</code>. The Suite copies everything into the folder <code>scripts/glider/</code> on the radio.</li>
+<li>Select <code>Glider-0.10.0.zip</code>. The Suite copies everything into the folder <code>scripts/glider/</code> on the radio.</li>
 <li>Unplug the cable and restart the radio.</li>
 </ol>
 <p class="klein">Without the Suite: connect the radio as “USB storage” and copy the folder <code>glider</code> from the ZIP into the
@@ -150,7 +150,7 @@ change page. “Start page” sets which page comes first.</p>
 <tr><td><span class="n">1</span></td><td>State</td><td><span class="gruen">OK</span> = all fine. <span class="orange">WARNING</span> = a value has passed the first limit. <span class="rot">ALARM</span> = a value has passed the second limit. Grey “NO DATA” = no telemetry. The bar below names the cause, here “ALTITUDE 152 m | MOTOR BATTERY 9 %”.</td></tr>
 <tr><td><span class="n">2</span></td><td>Flight mode</td><td>Name of the active flight mode of the model. Time per flight mode is in the flight list.</td></tr>
 <tr><td><span class="n">3</span></td><td>Motor</td><td>Only with model type “E-glider”. “MOTOR OFF” = switch “Motor off” is active. “MOTOR ON” = enabled, throttle below the threshold. “MOTOR RUN” = enabled and throttle at or above “Motor runs from throttle” (default 10 %).</td></tr>
-<tr><td><span class="n">4</span></td><td>Model, link, page</td><td>Model name (when there is room), link quality in % and the page, e.g. “Flight 1/3”.</td></tr>
+<tr><td><span class="n">4</span></td><td>Fields on the right, page</td><td>Up to three selectable fields, default VFR (link quality in %) and flight time. On the far right always the page, e.g. “1/3”. Choose what is shown top left and right in the menu under Display › Header bar.</td></tr>
 <tr><td><span class="n">5</span></td><td>Tile 1 (default VARIO)</td><td>Climb in m/s (green) or sink (red), bar on the left up to “Vario scale ±”. Below “Avg 20 s” and “Max”.</td></tr>
 <tr><td><span class="n">6</span></td><td>Tile 2 (default ALTITUDE)</td><td>Altitude from the vario in m. Below “Max” of this flight and “Release height” (chapter 7).</td></tr>
 <tr><td><span class="n">7</span></td><td>Tile 3 (default FLIGHT TIME)</td><td>Time since the detected launch in minutes:seconds, below the time in the current flight mode and the motor run time.</td></tr>
@@ -357,6 +357,8 @@ widget menu; each button opens the same question as above:</p>
 <tr><td>Bottom bar field 2</td><td>Motor battery</td><td>empty or as for the tiles.</td></tr>
 <tr><td>Bottom bar field 3</td><td>Link</td><td>empty or as for the tiles.</td></tr>
 <tr><td>Vario scale ±</td><td>5 m/s</td><td>2 to 10 m/s. End value of the vario bar.</td></tr>
+<tr><td>Header pill 1 / 2 / 3</td><td>State / Flight mode / Motor</td><td>Pills top left: off, State, Flight mode, Motor (e-glider), Switch 1, Switch 2 (from “Switches in status bar”).</td></tr>
+<tr><td>Header field 1 / 2 / 3</td><td>VFR / Flight time / off</td><td>Fields top right: off, VFR, RSSI, LQ, Receiver battery, Radio battery (icon), Signal bars (icon), Flight time, Clock, Model name, Flight number. Field 3 is next to the page number. A dash means no value.</td></tr>
 </table>
 <h2>9. Troubleshooting</h2>
 <table><tr><th>What you see</th><th>Cause</th><th>What to do</th></tr>
@@ -427,6 +429,6 @@ radio, window sizes and the sensor list.</li>
 <h3>One layout for all models</h3>
 <p>One layout for all models: put <code>Standard.glider.lua</code> into <code>scripts/studio/</code> and every model without its own file “id.glider.lua” (id = model name) and without a menu choice uses it. Order: menu choice, model file, <code>Standard.glider.lua</code>, built-in display. Changes on the radio stay per model. A model named “Standard” uses its own file. The menu entry is “Default (all models)”.</p>
 
-<p class="klein">Glider version 0.9.2 · 30 Nov 2026</p>
+<p class="klein">Glider version 0.10.0 · 30 Nov 2026</p>
 </body>
 </html>

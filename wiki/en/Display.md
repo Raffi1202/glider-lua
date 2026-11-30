@@ -14,7 +14,7 @@ Page 2 shows the batteries (power), page 3 the flights with a summary and a list
 
 ![Compact view, English](../../docs/bilder-simulator/Glider%20-%20Sim%20472x210%2022%20Kompakt%20Englisch.png)
 
-Status bar: alarm state, flight phase, motor state (E-glider: MOTOR OFF / MOTOR ON / MOTOR RUNNING), link and flight number.
+Header bar (from 0.10.0, Display › Header bar): up to three pills on the left (default state, flight mode, motor state for e-gliders: MOTOR OFF / MOTOR ON / MOTOR RUNNING) and up to three fields on the right (default VFR and flight time), the page number always on the far right. The compact view keeps its own top bar.
 The pages Power and Flights exist in full screen only. Details: manual chapter 5.
 
 **Light or dark theme** (from 0.8.0): Glider follows the theme of the radio (System › General › Theme: Light or Dark) and switches within about one second. In the widget menu under Display › Theme you can choose a fixed «Light» or «Dark». Own Lua-Studio colours that are too light (e.g. white) are darkened in the light theme.

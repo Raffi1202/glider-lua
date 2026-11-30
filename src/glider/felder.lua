@@ -22,6 +22,15 @@ local KACHEL = { { "Vario", 1 }, { { "Höhe", "Altitude" }, 2 }, { { "Flugzeit",
   { { "Thermik-Gewinn", "Thermal gain" }, 8 } }
 local LEISTE = { { { "leer", "empty" }, 0 } }
 for i, k in ipairs(KACHEL) do LEISTE[i + 1] = k end
+-- Kopfleiste (0.10.0): Codes wie in kopf.lua, in allen Luas gleich und nie umnummeriert. Glider hat keinen Turbinen-/
+-- Governor-Status (Code 4); eigene Pillen 10/11 = Schalter 1/2 aus «Schalter in der Statusleiste».
+local KOPF_P = { { { "aus", "off" }, 0 }, { { "Zustand", "State" }, 1 }, { { "Flugphase", "Flight mode" }, 2 },
+  { { "Motor (E-Segler)", "Motor (e-glider)" }, 3 }, { { "Schalter 1", "Switch 1" }, 10 },
+  { { "Schalter 2", "Switch 2" }, 11 } }
+local KOPF_F = { { { "aus", "off" }, 0 }, { "VFR", 1 }, { "RSSI", 2 }, { "LQ", 3 },
+  { { "Empfängerakku", "Receiver battery" }, 4 }, { { "Senderakku", "Radio battery" }, 5 },
+  { { "Empfangsbalken", "Signal bars" }, 6 }, { { "Flugzeit", "Flight time" }, 7 }, { { "Uhrzeit", "Clock" }, 8 },
+  { { "Modellname", "Model name" }, 9 }, { { "Flugnummer", "Flight number" }, 10 } }
 
 -- Akkuart: Zelle Warnung, Alarm, Balken leer, Balken voll (in 0,01 V). Wechselt man im Menü die Art, setzt das Menü
 -- die Grenzen dieses Akkus auf die Werte der Art.
@@ -158,6 +167,13 @@ M.gruppen = {
     { "l2", "w", { "Leiste unten Feld 2", "Bottom bar field 2" }, 4, LEISTE },
     { "l3", "w", { "Leiste unten Feld 3", "Bottom bar field 3" }, 6, LEISTE },
     { "skala", "z", { "Vario-Skala ±", "Vario scale ±" }, 5, 2, 10, 0, " m/s" },
+    -- Kopfleiste (0.10.0): links bis 3 Pillen, rechts bis 3 Felder, Seitenzähler immer (kopf.lua)
+    { "kp1", "w", { "Kopfleiste Pille 1", "Header pill 1" }, 1, KOPF_P },
+    { "kp2", "w", { "Kopfleiste Pille 2", "Header pill 2" }, 2, KOPF_P },
+    { "kp3", "w", { "Kopfleiste Pille 3", "Header pill 3" }, 3, KOPF_P },
+    { "kf1", "w", { "Kopfleiste Feld 1", "Header field 1" }, 1, KOPF_F },
+    { "kf2", "w", { "Kopfleiste Feld 2", "Header field 2" }, 7, KOPF_F },
+    { "kf3", "w", { "Kopfleiste Feld 3", "Header field 3" }, 0, KOPF_F },
   } },
 }
 
@@ -184,6 +200,7 @@ M.folge = {
   "gasInv",                                                                         -- 0.7.1 (nur Datei, Speicher unverändert)
   "rssi2", "vfr", "vfr2", "rxvfr", "vfrW", "vfrA",   -- 0.7.2: Quellen ans Ende (Speicher-FORMAT 4), Schwellen in der Datei
   "design",                                                                         -- 0.8.0 (nur Datei, Speicher unverändert)
+  "kp1", "kp2", "kp3", "kf1", "kf2", "kf3",                                         -- 0.10.0 Kopfleiste (nur Datei)
 }
 
 -- Kennung des Speicherformats: erhöhen, wenn sich die Reihenfolge der Quellen in M.folge doch einmal ändert.

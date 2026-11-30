@@ -3,6 +3,16 @@
 The version number is in `src/glider/main.lua` (`local VERSION`). It is the same in the manual, the Suite package and here.
 The top section appears in the FrSky Suite as version note. From 0.4.0 on in English; older entries in German.
 
+## 0.10.0 (30 Nov 2026, pre-release)
+
+- **Selectable header bar** (same layout in all widgets): up to three pills on the left (state, flight mode, motor,
+  switch 1, switch 2) and up to three fields on the right (VFR, RSSI, LQ, receiver battery, radio battery icon,
+  signal bars, flight time, clock, model name, flight number); the page number is always on the far right.
+  Menu: Display › Header bar. Default: state · flight mode · motor | VFR · flight time.
+- All existing settings are kept on update; the new header settings start with the default.
+- Flights page: the summary is calculated in the background, not while drawing (fewer instructions per frame).
+- Deutsch: Kopfleiste wählbar (Anzeige › Kopfleiste), ab Werk Zustand · Flugphase · Motor | VFR · Flugzeit.
+
 ## 0.9.2 (30 Nov 2026, pre-release)
 
 - Less work per call with a full flight list (40 flights): flights are read in small portions over several cycles,
