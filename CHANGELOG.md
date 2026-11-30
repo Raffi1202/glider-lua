@@ -3,6 +3,12 @@
 The version number is in `src/glider/main.lua` (`local VERSION`). It is the same in the manual, the Suite package and here.
 The top section appears in the FrSky Suite as version note. From 0.4.0 on in English; older entries in German.
 
+## 0.10.1 (30 Nov 2026, pre-release)
+
+- Header bar pills always use the same font size. A text that does not fit is shortened to its first word
+  (e.g. "STANDARD" instead of "STANDARD-FLIGHT MODE"), otherwise cut with a dot. Prepared once per text, not every frame.
+- Deutsch: Pillentexte in der Kopfleiste nie kleiner, sondern am Wortende gekürzt («STANDARD» statt «STANDARD-FLUGPHASE»).
+
 ## 0.10.0 (30 Nov 2026, pre-release)
 
 - **Selectable header bar** (same layout in all widgets): up to three pills on the left (state, flight mode, motor,

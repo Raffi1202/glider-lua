@@ -1,6 +1,8 @@
 -- Gemeinsame Kopfleiste aller Luas (Vorlage Glider, 30.11.2026). Andere Luas übernehmen diese Datei WÖRTLICH und
 -- melden nur ihre eigenen Pillen an (M.eigen). Aufbau: links bis 3 Pillen, rechts bis 3 Felder, ganz rechts immer der
 -- Seitenzähler; darunter die Alarm-/Hinweiszeile. Farben aus der Tabelle in zeichnen.lua (Z.C), Schrift über Z.text.
+-- Pillentexte immer in gleicher Schrift, nie kleiner: passt ein Text nicht, erst das erste Wort («STANDARD» statt
+-- «STANDARD-FLUGPHASE»), sonst abgeschnitten mit Punkt (0.10.1, Entscheid User). Siehe kuerze().
 --
 -- Einstellungen (Widget-Menü › Anzeige › Kopfleiste, Lua-Studio): kp1..kp3 = Pillen-Code, kf1..kf3 = Feld-Code.
 -- Die Codes sind in allen Luas gleich und werden nie umnummeriert (Speicher und Lua-Studio hängen daran).
@@ -81,6 +83,35 @@ local function balken(Z, L, v, x, mitte)
   return x + 2 * s
 end
 
+-- Pillentext kürzen (Entscheid User 30.11.2026): nie kleinere Schrift. Passt der Text nicht, gilt das erste Wort vor
+-- Bindestrich oder Leerzeichen («STANDARD» statt «STANDARD-FLUGPHASE»); passt auch das nicht, wird abgeschnitten und
+-- ein Punkt angehängt (die Ethos-Schrift kennt «…» nicht). Ergebnis je Text und Platz gemerkt: die Breiten werden nur
+-- bei einer Textänderung gesucht, nicht in jedem Bild (Befehlsgrenze).
+local KURZ_T, KURZ_N = {}, 0
+local function kuerze(Z, L, t, gr, platz)
+  local k = t .. "|" .. platz .. "|" .. gr .. "|" .. L.s
+  local e = KURZ_T[k]
+  if e then return e end
+  e = t
+  if Z.breite(L, t, gr) > platz then
+    local wort = t:match("^[^%s%-]+")
+    if wort and wort ~= t and Z.breite(L, wort, gr) <= platz then
+      e = wort
+    else
+      e = wort or t
+      while #e > 1 and Z.breite(L, e .. ".", gr) > platz do
+        local i = #e                                   -- letztes Zeichen weg, UTF-8 (Umlaute) nie zerteilen
+        while i > 1 and e:byte(i) >= 128 and e:byte(i) < 192 do i = i - 1 end
+        e = e:sub(1, i - 1)
+      end
+      e = e .. "."
+    end
+  end
+  if KURZ_N > 40 then KURZ_T, KURZ_N = {}, 0 end
+  KURZ_T[k], KURZ_N = e, KURZ_N + 1
+  return e
+end
+
 -- Kopfleiste zeichnen. Gibt nichts zurück; die Alarmzeile zeichnet M.meldung (gleich darunter).
 function M.zeichne(w, L, Z)
   local C, s, W, T, v, c = Z.C, L.s, L.W, w.T, w.v, w.cfg
@@ -122,10 +153,13 @@ function M.zeichne(w, L, Z)
   local rest = x - 8 * s
   local function pille(t, farbe, voll, mind, tf, hoechst)
     if not t or t == "" then return end
+    -- Schrift immer gleich gross; passt der Text nicht in den Platz, wird er gekürzt (einmal je Text und Platz, KURZ)
+    local platz = rest - px
+    if hoechst and hoechst < platz then platz = hoechst end
+    if platz < ph * 1.5 then return end
+    t = kuerze(Z, L, t, gr, floor(platz - ph * 0.8))
     local b = max(mind or 0, Z.breite(L, t, gr) + ph * 0.8)
-    if hoechst and b > hoechst then b = hoechst end   -- langer Text: Schrift wird kleiner
-    if px + b > rest then b = rest - px end
-    if b < ph * 1.5 then return end
+    if b > platz then b = platz end
     Z.pille(L, px, py, b, ph, t, farbe, voll, gr, tf)
     px = px + b + ab
   end
@@ -135,8 +169,7 @@ function M.zeichne(w, L, Z)
       local zf = C[ZUSTAND_FARBE[w.zustand] or "grau"]
       pille(T[w.zustand] or "", zf, not (w.stufe == 2 and w.blink), 112 * s)
     elseif code == 2 then
-      if w.phaseAnz then pille(L.klasse ~= "L" and Z.kurz(w.phaseAnz, 10) or w.phaseAnz, C.hblau, false, nil, C.text,
-        W * (L.klein and 0.3 or 0.24)) end
+      if w.phaseAnz then pille(w.phaseAnz, C.hblau, false, nil, C.text, W * (L.klein and 0.3 or 0.24)) end
     elseif code == 3 then
       if v.motor then
         local k = L.klein and "K" or ""

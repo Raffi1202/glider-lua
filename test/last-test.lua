@@ -157,7 +157,8 @@ for _, fall in ipairs(KOPF_FALL) do
       k.flug = k.flug or { t = 3725, art = 1, ph = { { "THERMIK SEHR LANG", 50 } } }
       k.phaseAnz = "THERMIK SEHR LANG"
       k.nAktiv, k.meldText, k.stufe, k.zustand = 1, "Empfang schwach 35 %", 2, "alarm"
-      K.zeichne(k)
+      -- erstes Bild: Pillentexte noch nicht gekürzt gemerkt (kopf.lua sucht die Breiten einmal, 0.10.1)
+      zaehle("paint Seite " .. s .. " + Kopf erstes Bild " .. (hell and "hell " or "dunkel ") .. fall[1], 10000, K.zeichne, k)
       uhr = uhr + 0.21 K.wecke(k)
       zaehle("paint Seite " .. s .. " + Kopf " .. (hell and "hell " or "dunkel ") .. fall[1], 10000, K.zeichne, k)
     end

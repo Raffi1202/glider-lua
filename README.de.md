@@ -29,12 +29,12 @@ Deutsch und Englisch.
 - **0.4.0:** «Alarm auch bei Motor aus» je Wert (Menü und Lua-Studio, ab Werk ein); eine Lua-Studio-Grenze
   ohne Zahl-Stufe schaltet nie ab; Speicherformat 2 (Einstellungen aus 0.3.x bleiben).
 
-**Stand:** öffentliche Vorabversion (Public Beta). 0.10.0 ist im Ethos-Simulator getestet; der Sendertest an der X18RS
+**Stand:** öffentliche Vorabversion (Public Beta). 0.10.1 ist im Ethos-Simulator getestet; der Sendertest an der X18RS
 folgt. Nutzung auf eigenes Risiko. Lizenz: GPL-3.0, siehe unten.
 
 ## Schnellstart
 
-1. Aus dem neusten **Release** `Glider-0.10.0.zip` laden (`Glider-0.10.0-share.zip` enthält zusätzlich die Anleitungen).
+1. Aus dem neusten **Release** `Glider-0.10.1.zip` laden (`Glider-0.10.1-share.zip` enthält zusätzlich die Anleitungen).
 2. Sender per USB anschliessen, am Sender **Ethos Suite** wählen und auf dem Computer die **FrSky Suite** öffnen.
 3. Suite › **Lua-Bibliothek** › **Von lokaler ZIP installieren** › ZIP wählen. Danach den Sender neu starten.
 4. Modell › Bildschirme › **+** › Layout **Vollbild** (oder ein Feld mit Leisten) › ins Feld tippen › Widget **Glider**.
@@ -74,7 +74,7 @@ Ein Layout für alle Modelle: Legt man `Standard.glider.lua` in `scripts/studio/
 
 Am echten X18RS getestet bis 0.3.0: Start, Seiten und Ansagen, Sensorsuche mit 48 Sensoren, Kompaktansicht mit
 Live-Telemetrie, Update von 0.1.4, die Lua-Studio-Datei (Beispiel, kaputte Datei, 10 Modellwechsel). Am Sender noch
-nicht getestet: alles Neue von 0.3.1 bis 0.10.0, ein echter Flug, alle Sender ausser der X18RS. Elektrik und Flüge gibt
+nicht getestet: alles Neue von 0.3.1 bis 0.10.1, ein echter Flug, alle Sender ausser der X18RS. Elektrik und Flüge gibt
 es nur im Vollbild. Der Gasgeber wird als «S1» gesucht; bei manchen Sendern im Menü von Hand wählen.
 
 ## Wo liegt was
