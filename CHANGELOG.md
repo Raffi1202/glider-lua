@@ -3,6 +3,17 @@
 The version number is in `src/glider/main.lua` (`local VERSION`). It is the same in the manual, the Suite package and here.
 The top section appears in the FrSky Suite as version note. From 0.4.0 on in English; older entries in German.
 
+## 0.9.2 (30 Nov 2026, pre-release)
+
+- Less work per call with a full flight list (40 flights): flights are read in small portions over several cycles,
+  the text of finished flights is kept, so reading and saving stay far below the radio's instruction limit.
+- Safe saving: the file is written to `.neu` first and then renamed; a red error line disappears after the next
+  successful save (other errors after 10 s). Compact view: hint bar text now black on the accent colour.
+- Includes 0.9.0/0.9.1 (if you update from 0.8.x): colours like Ethos 26.2, "Max/Min", common menu order,
+  history as a continuous line.
+- Deutsch: Flugliste in Häppchen lesen, sicheres Speichern, Fehlerzeile verschwindet wieder; enthält auch 0.9.0/0.9.1
+  (Farben wie Ethos, Menüfolge, Verlauf als Linie).
+
 ## 0.9.1 (30 Nov 2026, pre-release)
 
 - Vario and altitude history drawn as a continuous line (2 px) instead of columns: climb green, sink in the accent colour,

@@ -3,7 +3,7 @@
 -- Für ein neues Lua ändern sich hier nur die vier Zeilen NAME, KEY, VERSION und INFO.
 local NAME = "Glider"     -- Anzeigename in Ethos und Vorsatz aller Meldungen
 local KEY = "glider"       -- Schlüssel des Widgets: kurz, klein, eindeutig; nach der ersten Abgabe nie mehr ändern
-local VERSION = "0.9.1"    -- die Versionsnummer steht nur hier (x.y.z); das Suite-Paket liest sie von hier
+local VERSION = "0.9.2"    -- die Versionsnummer steht nur hier (x.y.z); das Suite-Paket liest sie von hier
 local INFO = "Glider: vario, altitude, flight time, release height, thermal hint, batteries and flight list for gliders and electric gliders."   -- ein Satz für die FrSky Suite
 local gemeldet = {}
 
@@ -36,7 +36,7 @@ local function ruf(name, w, ...)
     gemeldet[name] = true
     print(NAME .. ": Fehler in " .. name .. ": " .. tostring(a))
   end
-  if type(w) == "table" then w.fehler = name .. ": " .. tostring(a) end
+  if type(w) == "table" then w.fehler, w.fehlerBis = name .. ": " .. tostring(a), os.clock() + 10 end
   return nil
 end
 
@@ -59,6 +59,8 @@ local function bereit(w) return type(w) == "table" and w.cfg ~= nil end
 local function paint(w)
   if type(w) ~= "table" then return end
   if w.cfg then ruf("zeichne", w) end
+  -- Lua-Fehler 10 s nach dem letzten Auftreten wieder ausblenden (0.9.2); «Datei schreiben» löscht der Kern selbst
+  if w.fehlerBis and os.clock() > w.fehlerBis then w.fehler, w.fehlerBis = nil, nil end
   if w.fehler then                             -- Fehler klein und sichtbar über dem Bild, unten links
     -- feste Farben mit Absicht nicht aus der Farbtabelle: die Zeile muss auch ohne geladenes zeichnen.lua erscheinen
     pcall(function()

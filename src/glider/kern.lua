@@ -23,6 +23,7 @@ local AUS_S = 3.0      -- s: so lange muss sie weg sein, bis die Warnung geht
 local MON_JE = 12      -- Studio-Grenzen (sd.mon) je Durchlauf neu lesen (Befehlsgrenze, 0.4.0)
 local MON_HEISS = 16   -- höchstens so viele Studio-Grenzen gleichzeitig gemeldet (Befehlsgrenze, 0.4.0)
 local ANSAGE_ABSTAND = 3.0
+local FLUG_HAPPEN = 4  -- so viele Flüge je wakeup aus der Datei zerlegen (Befehlsgrenze, 0.9.2)
 local DAUER_S = 60     -- s: laufenden Flug höchstens so oft in die Datei schreiben
 local MAX_FLUEGE = 40
 local MAX_PHASEN = 8
@@ -555,6 +556,8 @@ local function flugEnde(w, now)
   if w.th then w.th.an = false end
   if (f.t or 0) >= (w.cfg.minS or 0) then
     f.offen, f.peak, f.sinkT, f.ruhig, f.akFest, f.motorLief = nil, nil, nil, nil, nil, nil
+    -- Liste noch nicht ganz zerlegt (kurz nach dem Laden): erst fertig zerlegen, sonst stimmt die Reihenfolge nicht
+    if w.listeRoh then lade("felder.lua").flugHappen(w, 40) end
     local L = w.liste
     L[#L + 1] = f
     while #L > MAX_FLUEGE do table.remove(L, 1) end
@@ -978,16 +981,18 @@ local function loesche(w, nr, now)
     end
   elseif w.liste[nr] then
     table.remove(w.liste, nr)
+  elseif w.listeRoh and w.listeRoh[nr - #w.liste] then
+    table.remove(w.listeRoh, nr - #w.liste)        -- noch nicht zerlegter Flug (Häppchen-Lesen läuft, 0.9.2)
   else
     return
   end
-  hinweis(w, string.format(w.T.flugGeloescht, tostring(nr == 0 and (#w.liste + 1) or nr)), now)
+  hinweis(w, string.format(w.T.flugGeloescht, tostring(nr == 0 and (#w.liste + #(w.listeRoh or {}) + 1) or nr)), now)
   w.dateiOffen, w.dateiJetzt = true, true
 end
 
 -- «JA, ZURÜCKSETZEN»: einzige Stelle, an der Übersicht und Flugliste gelöscht werden.
 local function zurueck(w, now)
-  w.liste, w.dauer = {}, {}
+  w.liste, w.dauer, w.listeRoh = {}, {}, nil
   w.akMin, w.rssiMin, w.speedMax = {}, nil, nil
   if w.flug then
     w.flug = { t = w.flug.t, art = w.flug.art, ak = w.flug.ak, akFest = w.flug.akFest, mot = w.flug.mot,
@@ -1058,7 +1063,10 @@ local function schreibeDatei(w, now)
   if not (okS and erfolg) then
     if not w.dateiFehler then print(tostring(w.name) .. ": Fehler: Datei konnte nicht geschrieben werden") end
     w.dateiFehler = true
-    w.fehler = "Datei schreiben"
+    w.fehler, w.fehlerBis = "Datei schreiben", nil  -- bleibt, bis wieder gespeichert wurde
+  elseif w.dateiFehler then
+    w.dateiFehler = nil                            -- wieder gespeichert: rote Fehlerzeile weg (0.9.2)
+    if w.fehler == "Datei schreiben" then w.fehler = nil end
   end
 end
 
@@ -1121,7 +1129,10 @@ function K.wecke(w)
     if w.hinweis and now >= w.hinweisBis then w.hinweis = nil end
     -- laufenden Flug höchstens alle DAUER_S Sekunden sichern
     if w.flug and now - (w.tDauer or now) >= DAUER_S then w.dateiOffen = true end
-    if w.schreibS then
+    if w.listeRoh then
+      -- Flugliste nach dem Lesen in Häppchen zerlegen (0.9.2); Schreiben wartet, bis alles zerlegt ist
+      if not (w.sdAuf or w.sucheAktiv) then lade("felder.lua").flugHappen(w, FLUG_HAPPEN) end
+    elseif w.schreibS then
       if not (w.sdAuf or w.sucheAktiv) then schreibeDatei(w, now) end   -- nie im selben Aufruf wie Studio/Suche
     elseif w.dateiOffen and (w.dateiJetzt or now - (w.tDatei or -100) >= 2) and not (w.sdAuf or w.sucheAktiv) then
       w.tDauer = now
@@ -1507,9 +1518,9 @@ function K.menue(w)
         for _, f in ipairs(g[2]) do if f[2] == "q" then werk[f[1]] = w.cfg[f[1]] end end
       end
       w.cfg, w.cfgEigen = werk, nil
-      local flug, liste, dauer = w.flug, w.liste, w.dauer   -- laufender Flug, Flüge und Zähler bleiben unverändert
+      local flug, liste, dauer, roh = w.flug, w.liste, w.dauer, w.listeRoh   -- Flüge und Zähler bleiben unverändert
       pcall(F.lies, w, true)
-      w.flug, w.liste, w.dauer = flug, liste, dauer
+      w.flug, w.liste, w.dauer, w.listeRoh = flug, liste, dauer, roh
       grenzen(w)
       for k in pairs(w.meld) do if k:match("^s[AW]%d") then w.meld[k] = nil end end
       w.gst, w.zs, w.A, w.pVorb, w.aGr, w.L = {}, {}, nil, nil, nil, nil

@@ -265,12 +265,15 @@ end
 
 -- Speicher (gemessen 26.1.2): der Widget-Speicher fasst rund 256 Byte und arbeitet nach Reihenfolge. Darum nur die
 -- Quellen dorthin (mit Rahmen fmt/ende), alles andere in die Datei daten/<Modell>.txt nach Namen.
+local QUELLEN   -- einmal gebaut (M.folge ändert sich nie), spart je Lesen/Schreiben rund 1'000 Befehle (0.9.2)
 local function quellen()
+  if QUELLEN then return QUELLEN end
   local r = {}
   for _, name in ipairs(M.folge) do
     local f = M.feld(name)
     if f and f[2] == "q" then r[#r + 1] = name end
   end
+  QUELLEN = r
   return r
 end
 
@@ -374,29 +377,40 @@ function M.lies(w, nurDatei)
       end
     end
   end
-  local text = liesDatei(M.datei())
+  -- .neu: Rest eines Speicherns, das zwischen Löschen und Umbenennen abbrach (sicheres Speichern, 0.9.2)
+  local text = liesDatei(M.datei()) or liesDatei(M.datei() .. ".neu")
   if text then
     gefunden = true
-    w.dauer, w.liste, w.flug = {}, {}, nil           -- ein zweites Lesen darf nichts doppelt anhängen
+    -- ein zweites Lesen darf nichts doppelt anhängen. Flüge nur als Rohtext merken; der Kern zerlegt sie in
+    -- Häppchen über mehrere wakeup (M.flugHappen, Befehlsgrenze 0.9.2)
+    w.dauer, w.liste, w.flug, w.listeRoh = {}, {}, nil, {}
+    local roh, dauer, floor = w.listeRoh, w.dauer, math.floor
+    local IX = INDEX or (M.feld("modell") and INDEX)
+    -- Einstellungen zuerst und ohne Umweg über M.feld/pruefe (häufigste Zeilen; Befehlsgrenze read < 5'000, 0.9.2)
     for zeile in text:gmatch("[^\r\n]+") do
       local k, v = zeile:match("^%s*([%w_]+)%s*=%s*(.-)%s*$")
-      if k == "f" then
-        local fl = M.flugLies(v)
-        if fl and #w.liste < 40 then w.liste[#w.liste + 1] = fl end
-      elseif k == "o" then
-        w.flug = M.flugLies(v)
-        if w.flug then w.flug.offen = true end
-      elseif k and k:sub(1, 2) == "d_" then
-        local x = tonumber(v)
-        if x and x == x and x > -1e7 and x < 1e7 then w.dauer[k:sub(3)] = x end
-      elseif k then
-        local f = M.feld(k)
-        if f and f[2] == "b" then
-          c[k] = pruefe(f, v == "1")
-        elseif f and f[2] == "t" then
-          c[k] = pruefe(f, v)
-        elseif f and (f[2] == "z" or f[2] == "w") then
-          c[k] = pruefe(f, tonumber(v))
+      if k then
+        local f = IX[k]
+        if f then
+          local art = f[2]
+          if art == "z" then
+            local x = tonumber(v)
+            if x and x == x and x >= f[5] and x <= f[6] then c[k] = floor(x) else c[k] = f[4] end
+          elseif art == "b" then
+            c[k] = v == "1"
+          elseif art == "t" then
+            c[k] = pruefe(f, v)
+          elseif art == "w" then
+            c[k] = pruefe(f, tonumber(v))
+          end
+        elseif k == "f" then
+          if #roh < 40 then roh[#roh + 1] = v end
+        elseif k == "o" then
+          w.flug = M.flugLies(v)
+          if w.flug then w.flug.offen = true end
+        elseif k:sub(1, 2) == "d_" then
+          local x = tonumber(v)
+          if x and x == x and x > -1e7 and x < 1e7 then dauer[k:sub(3)] = x end
         end
       end
     end
@@ -429,18 +443,24 @@ function M.zeilen(w, teil, z)
   if teil == 1 then bis = n // 3 elseif teil == 2 then von, bis = n // 3 + 1, 2 * n // 3
   elseif teil == 5 then von = 2 * n // 3 + 1 end
   if teil ~= 2 and teil ~= 5 then z = { "# " .. tostring(w.name) .. ": Einstellungen, Flugliste und laufender Flug dieses Modells" } end
+  local e = w.cfgEigen                              -- mit Studio-Datei: eigene Werte statt der Studio-Werte
+  local folge, IX, n, floor = M.folge, INDEX or (M.feld("modell") and INDEX), #z, math.floor
   for i = von, bis do
-    local name = M.folge[i]
-    local f = M.feld(name)
-    local v = c[name]
-    local e = w.cfgEigen                              -- mit Studio-Datei: eigene Werte statt der Studio-Werte
-    if e and e[name] ~= nil then v = e[name] end
-    if f and f[2] == "b" then
-      z[#z + 1] = name .. "=" .. (v and "1" or "0")
-    elseif f and f[2] == "t" then
-      z[#z + 1] = name .. "=" .. M.textWert(v)
-    elseif f and f[2] ~= "q" and type(v) == "number" then
-      z[#z + 1] = name .. "=" .. string.format("%d", math.floor(v))
+    local name = folge[i]
+    local f = IX[name]
+    if f then
+      local art = f[2]
+      if art ~= "q" then
+        local v = c[name]
+        if e then local x = e[name]; if x ~= nil then v = x end end
+        if art == "b" then
+          n = n + 1; z[n] = name .. (v and "=1" or "=0")
+        elseif art == "t" then
+          n = n + 1; z[n] = name .. "=" .. M.textWert(v)
+        elseif type(v) == "number" then
+          n = n + 1; z[n] = name .. "=" .. string.format("%d", floor(v))
+        end
+      end
     end
   end
   if teil then return z end
@@ -454,19 +474,52 @@ function M.zeilen2(w, z)
   end
   table.sort(namen)
   for _, k in ipairs(namen) do z[#z + 1] = "d_" .. k .. "=" .. string.format("%.2f", w.dauer[k]) end
-  for _, fl in ipairs(w.liste or {}) do z[#z + 1] = "f=" .. M.flugText(fl) end
+  -- fertige Flüge ändern sich nicht mehr: Text einmal bauen und am Flug merken (fl.txt, Befehlsgrenze 0.9.2)
+  for _, fl in ipairs(w.liste or {}) do
+    local t = fl.txt
+    if not t then t = M.flugText(fl); fl.txt = t end
+    z[#z + 1] = "f=" .. t
+  end
+  for _, s in ipairs(w.listeRoh or {}) do z[#z + 1] = "f=" .. s end   -- noch nicht zerlegte Flüge unverändert
   if w.flug then z[#z + 1] = "o=" .. M.flugText(w.flug) end
   return table.concat(z, "\n") .. "\n"
 end
 
--- Fertigen Text in die Datei des Modells schreiben. Gibt true zurück, wenn geschrieben.
+-- Bis zu n Flüge aus dem Rohtext zerlegen (je wakeup ein Häppchen). Gibt true zurück, wenn alle zerlegt sind.
+function M.flugHappen(w, n)
+  local roh, L = w.listeRoh, w.liste
+  if not roh then return true end
+  local i = 0
+  while i < n and #roh > 0 do
+    local s = table.remove(roh, 1)
+    local fl = M.flugLies(s)
+    if fl and #L < 40 then fl.txt = s; L[#L + 1] = fl end
+    i = i + 1
+  end
+  if #roh == 0 then w.listeRoh = nil return true end
+  return false
+end
+
+-- Fertigen Text sicher in die Datei des Modells schreiben (0.9.2): erst <datei>.neu, dann altes löschen und
+-- umbenennen (am X18RS überschreibt os.rename nicht). Gibt true zurück, wenn geschrieben.
 function M.schreibeText(text)
   if os and os.mkdir then pcall(os.mkdir, "daten") end
-  local ok, f = pcall(io.open, M.datei(), "w")
+  local ziel = M.datei()
+  local neu = ziel .. ".neu"
+  local ok, f = pcall(io.open, neu, "w")
   if not ok or not f then return false end
   local okw = pcall(f.write, f, text)
-  pcall(f.close, f)
-  return okw
+  local okc = pcall(f.close, f)
+  if not (okw and okc) then pcall(os.remove, neu) return false end
+  -- nur löschen, was da ist: Ethos schreibt sonst «f_unlink … failed» ins Log (erstes Speichern)
+  local okz, g0 = pcall(io.open, ziel, "r")
+  if okz and g0 then pcall(g0.close, g0); pcall(os.remove, ziel) end
+  pcall(os.rename, neu, ziel)
+  -- Rückgabewert von os.rename ist je Ethos-Version anders: Erfolg daran erkennen, dass die Zieldatei da ist
+  local oko, g = pcall(io.open, ziel, "r")
+  if not (oko and g) then return false end
+  pcall(g.close, g)
+  return true
 end
 
 -- in einem Aufruf (Mac-Tests und Rückfall); der Kern nimmt die drei Schritte

@@ -120,14 +120,17 @@ return function(w, F, A)
   if form.addButton then
     -- Flug löschen: Nummer wählen, dann Rückfrage
     local nr = 1
+    -- Anzahl mit den noch nicht zerlegten Flügen (configure kann vor dem Ende des Häppchen-Lesens kommen, 0.9.2):
+    -- sonst fehlt die Zahl, das Menü sieht anders aus und Nummern stimmen nicht
+    local function anzahl() return #(w.liste or {}) + #(w.listeRoh or {}) end
     local zeile = form.addLine(T.mLoeschen)
-    local n = #(w.liste or {})
+    local n = anzahl()
     if n > 0 and form.addNumberField then
-      form.addNumberField(zeile, nil, 1, n, function() return math.min(nr, #(w.liste or {})) end,
+      form.addNumberField(zeile, nil, 1, n, function() return math.min(nr, anzahl()) end,
         function(v) nr = v end)
     end
     form.addButton(zeile, nil, { text = T.mLoeschenKnopf, press = function()
-      local m = #(w.liste or {})
+      local m = anzahl()
       if m == 0 then return end
       local k = math.max(1, math.min(nr, m))
       frage(string.format(T.loeschTitel, k), string.format(T.loeschZeile, k), T.loeschJa,

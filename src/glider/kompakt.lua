@@ -58,7 +58,7 @@ local function leiste(w, L, Z, sb)
   if (w.nAktiv or 0) > 0 then
     mt, mf, tf = w.meldText, w.stufe == 2 and C.rot or C.orange, w.stufe == 2 and C.aufRot or C.dunkel
   elseif w.hinweis then
-    mt, mf, tf = w.hinweis, C.blau, C.weiss
+    mt, mf, tf = w.hinweis, C.blau, C.dunkel   -- schwarz auf Akzent wie im Vollbild (Prüfbefund F2, 0.9.2)
   end
   if mt and rest - x > 40 then
     Z.rund(x, py, rest - x, ph, ph / 2, mf)
