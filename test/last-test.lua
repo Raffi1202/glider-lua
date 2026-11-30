@@ -102,6 +102,20 @@ for _, hell in ipairs({ false, true }) do
   zaehle("paint Detail Flug 40 " .. (hell and "hell" or "dunkel"), 10000, S3.detail, r, L, Z)
 end
 
+-- 7 configure (Ethos baut das Widget-Menü): volle Liste, DE und EN. Jedes form-Feld ist eine Attrappe.
+local feld = setmetatable({}, { __index = function() return nichts end })
+form = setmetatable({}, { __index = function() return function() return feld end end })
+local A = setmetatable({}, { __index = function() return nichts end })
+for sp, name in ipairs({ "DE", "EN" }) do
+  r.sp, r.T = sp, assert(loadfile("texte.lua"))()(sp)
+  -- wie K.menue: felder.lua und menue.lua werden dabei frisch geladen, das zählt mit
+  zaehle("configure Menü " .. name .. " (40 Flüge)", 10000, function()
+    local F2 = assert(loadfile("felder.lua"))()
+    F2.datei = F.datei
+    return assert(loadfile("menue.lua"))()(r, F2, A)
+  end)
+end
+
 F.datei = ALT
 os.execute('rm -rf "' .. TMP .. '"')
 print(fehler == 0 and "ERGEBNIS: kein Fehler" or ("ERGEBNIS: " .. fehler .. " Fehler"))
