@@ -47,12 +47,12 @@
 </head>
 <body>
 <h1>Glider</h1>
-<div class="unter">Flight display for gliders and electric gliders · Manual · Version 0.8.1 · 29 Nov 2026</div>
+<div class="unter">Flight display for gliders and electric gliders · Manual · Version 0.9.0 · 30 Nov 2026</div>
 <div class="bild schmal"><img src="../bilder-simulator/Glider - Sim 800x480 12 Englisch.png" alt="Glider on the radio"></div>
 <p><b>Glider</b> is a display (a “widget”) for FrSky radios with Ethos and a colour screen. On a full screen it shows vario,
 altitude, flight time, batteries and link, detects launch, release height and thermals and announces them. Every flight
 goes into a list with a summary, and you are warned when altitude, battery or link leave a limit you set.</p>
-<div class="kasten"><b>Test status (version 0.8.1):</b> Random test and 36 test runs in the Ethos simulator (X18RS, Ethos 26.2.0)
+<div class="kasten"><b>Test status (version 0.9.0):</b> Random test and 35 test runs in the Ethos simulator (X18RS, Ethos 26.2.0)
 passed, including settings and flight list after an update. Full screen 800 × 480 tested directly, 640 × 360, 480 × 320 and
 480 × 272 simulated; compact view 784 × 316 directly, 630 × 258 and 472 × 210 simulated. Light and dark theme (0.8.0) checked on all sizes and when the radio switches, in the simulator. On a real radio (X18RS, Ethos
 26.2.0): start, three pages and announcements (0.1.1), sensor search with 48 sensors and reload (0.1.3/0.1.4).
@@ -65,7 +65,7 @@ passed, including settings and flight list after an update. Full screen 800 × 4
 <li>A model with working telemetry and sensors already discovered (Model › Telemetry › Discover new sensors).</li>
 <li>A vario with altitude and climb. Without a vario there is no flight detection, release height or thermal.</li>
 <li>A computer with FrSky Suite and a USB cable.</li>
-<li>The file <code>Glider-0.8.1.zip</code>. It is inside <code>Glider-0.8.1-share.zip</code> next to this manual. Unpack only the outer ZIP, not the inner one.</li>
+<li>The file <code>Glider-0.9.0.zip</code>. It is inside <code>Glider-0.9.0-share.zip</code> next to this manual. Unpack only the outer ZIP, not the inner one.</li>
 </ul>
 
 <h2>2. Install</h2>
@@ -74,7 +74,7 @@ passed, including settings and flight list after an update. Full screen 800 × 4
 <li>The radio shows a choice. Select <b>Ethos Suite</b>.</li>
 <li>Open <b>FrSky Suite</b> on the computer. The radio appears at the top.</li>
 <li>Click <b>Lua-Bibliothek</b> (Lua library), then <b>Von lokaler ZIP installieren</b> (install from local ZIP).</li>
-<li>Select <code>Glider-0.8.1.zip</code>. The Suite copies everything into the folder <code>scripts/glider/</code> on the radio.</li>
+<li>Select <code>Glider-0.9.0.zip</code>. The Suite copies everything into the folder <code>scripts/glider/</code> on the radio.</li>
 <li>Unplug the cable and restart the radio.</li>
 </ol>
 <p class="klein">Without the Suite: connect the radio as “USB storage” and copy the folder <code>glider</code> from the ZIP into the
@@ -102,11 +102,11 @@ model name and radio battery at the top (chapter 5, “Compact view”).</li>
 <p>You open the widget menu (all settings) at any time via Model › Screens › select screen › tap the widget.</p>
 
 <h2>4. Assign sensors</h2>
-<p>On first start the widget looks for the sensors itself as soon as telemetry is present. The blue bar at the top shows for 3 s
+<p>On first start the widget looks for the sensors itself as soon as telemetry is present. The orange bar at the top shows for 3 s
 “… sensors assigned automatically”. Check every line anyway:</p>
 <ol>
 <li>Power up the model so telemetry is running.</li>
-<li>Open the widget menu. At <b>Find sensors (empty only)</b> tap <b>Search</b>. The search runs within a few seconds after you close the menu; the result then appears in blue at the top of the display. Only empty lines are searched.</li>
+<li>Open the widget menu. At <b>Find sensors (empty only)</b> tap <b>Search</b>. The search runs within a few seconds after you close the menu; the result then appears in the orange bar at the top of the display. Only empty lines are searched.</li>
   <li>Below every sensor found you see <b>ID</b> (Physical ID) and <b>AppID</b>, so sensors with the same name can be told apart. If it says “n sensors match, chosen: … - please check”, the Lua picked one of several matching sensors (first one with a value, otherwise the lowest number). Check that it is the right one.</li>
 <li>Open the groups <b>Sensors</b>, <b>Batteries</b> and <b>Launch and release height</b> and check every line. Select anything empty or wrong by hand.</li>
 </ol>
@@ -157,7 +157,7 @@ change page. “Start page” sets which page comes first.</p>
 <tr><td><span class="n">8</span></td><td>History</td><td>“VARIO HISTORY 2 MIN”: climb and sink of the last 2 minutes as columns. The dashed line is the “thermal threshold”. “History” selects vario, altitude or off.</td></tr>
 <tr><td><span class="n">9</span></td><td>Bottom bar</td><td>Three selectable fields, default Receiver (voltage), Motor batt. (% / voltage) and Link (%).</td></tr>
 </table>
-<p>A short grey dash instead of a number means: this value is not arriving or no sensor is assigned. A blue bar below the
+<p>A short grey dash instead of a number means: this value is not arriving or no sensor is assigned. An orange bar below the
 header reports an event, e.g. “THERMAL +2.4 m/s” or “RELEASE HEIGHT 285 m”.</p>
 <h3>Compact view (layout with top and bottom bar)</h3>
 <div class="bild schmal" style="width:70%"><img src="../bilder-simulator/Glider - Sim 472x210 22 Kompakt Englisch.png" alt="compact view">
@@ -165,7 +165,7 @@ header reports an event, e.g. “THERMAL +2.4 m/s” or “RELEASE HEIGHT 285 m�
 <table>
 <tr><th style="width:34mm">Part</th><th>What it shows</th></tr>
 <tr><td>Top bar</td><td>Flight time, state (OK / WARNING / ALARM), motor (electric glider only), flight mode and the link on the right. A warning or note (e.g. “THERMAL +2.4 m/s”) replaces these.</td></tr>
-<tr><td>Ring vario</td><td>Climb green to the right, sink blue to the left, full at “Vario scale ±”.</td></tr>
+<tr><td>Ring vario</td><td>Climb green to the right, sink orange to the left, full at “Vario scale ±”.</td></tr>
 <tr><td>Ring altitude</td><td>Altitude; the ring is full at the altitude alarm, without one at the next hundred above the highest altitude.</td></tr>
 <tr><td>Ring motor battery</td><td>Battery in % and the voltage below. On a pure glider without motor battery it shows the link.</td></tr>
 <tr><td>Ring receiver battery</td><td>Voltage and % below.</td></tr>
@@ -176,8 +176,8 @@ header reports an event, e.g. “THERMAL +2.4 m/s” or “RELEASE HEIGHT 285 m�
 <div class="bild schmal"><img src="../bilder-simulator/Glider - Sim 800x480 40 Hell Seite 1.png" alt="Page 1 light"></div>
 <p>By default Glider follows the theme of the radio (System › General › Theme: Light or Dark). When you switch the radio,
 Glider follows after about one second. In the widget menu under <b>Display › Theme</b> you can choose a fixed «Light» or
-«Dark» instead of «Like radio». The colours mean the same in both themes: green good, orange warning, red alarm, blue
-note, grey no value. Own colours from Lua-Studio that would be too light in the light theme (e.g. white) are darkened
+«Dark» instead of «Like radio». The colours mean the same in both themes: green good, orange warning, red alarm, orange
+also note and mark, grey no value. The colours are those of Ethos 26.2. Own colours from Lua-Studio that would be too light in the light theme (e.g. white) are darkened
 there so they stay readable.</p>
 
 <h3>Page 2: Power</h3>
@@ -234,7 +234,7 @@ also sounds with the motor off (menu group “Alarm also with motor off”, on b
 <h3>Flight, release height and thermal</h3>
 <p><b>Start:</b> A flight begins when altitude rises above “Flight starts above” (10 m) or the motor runs.
 <b>End:</b> It ends when altitude is below “Flight ends below” (5 m), the vario is calm (less than 0.5 m/s) and the motor
-is stopped, for “and calm for” (10 s). Then the blue bar at the top shows “Flight 3 saved” and the radio says “Flight saved”.
+is stopped, for “and calm for” (10 s). Then the orange bar at the top shows “Flight 3 saved” and the radio says “Flight saved”.
 Flights shorter than “Skip flights shorter” (30 s) do not go into the list.</p>
 <p><b>Release height:</b> With “Release height from” = “automatic” it is per launch type:</p>
 <table><tr><th>Launch type</th><th>Release height is the altitude …</th></tr>
@@ -242,7 +242,7 @@ Flights shorter than “Skip flights shorter” (30 s) do not go into the list.<
 <tr><td>E-launch (E-glider only)</td><td>when the motor stops running (switch “Motor off” or throttle below the threshold).</td></tr>
 <tr><td>Hand/winch</td><td>at the highest point, when the model then sinks for “Highest point after sink” (3 s) and was higher than 10 m.</td></tr>
 </table>
-<p>With “Tow release”, “Motor off” or “highest point” only that one type counts. The height shows in the blue bar, in the
+<p>With “Tow release”, “Motor off” or “highest point” only that one type counts. The height shows in the orange bar, in the
 ALTITUDE tile and in the flight list; the radio says “Release height” and the number.</p>
 <p><b>Thermal:</b> When the model climbs at least “Announce from climb” (1.0 m/s) “for” (3 s) with the motor not running,
 “THERMAL +1.4 m/s” appears and the radio says “Thermal”. Then it stays quiet for “then quiet for” (30 s).</p>
@@ -265,7 +265,7 @@ number. With “Announce alt. every” or “Announce time every” the call com
 <h3>Reset summary</h3>
 <ol>
 <li>On the page Flights tap <b>RESET SUMMARY</b>. “Reset summary?” and “Totals and all flights will be deleted.” appear.</li>
-<li>Tap <b>YES, RESET</b>. The blue bar at the top shows “Summary reset”. With <b>CANCEL</b> nothing changes.</li>
+<li>Tap <b>YES, RESET</b>. The orange bar at the top shows “Summary reset”. With <b>CANCEL</b> nothing changes.</li>
 </ol>
 <div class="bild schmal"><img src="../bilder-simulator/Glider - Sim 800x480 13 Englisch Rueckfrage.png" alt="question"></div>
 <h3>Without touch (X14, X10, X12) and via the menu</h3>
@@ -427,6 +427,6 @@ radio, window sizes and the sensor list.</li>
 <h3>One layout for all models</h3>
 <p>One layout for all models: put <code>Standard.glider.lua</code> into <code>scripts/studio/</code> and every model without its own file “id.glider.lua” (id = model name) and without a menu choice uses it. Order: menu choice, model file, <code>Standard.glider.lua</code>, built-in display. Changes on the radio stay per model. A model named “Standard” uses its own file. The menu entry is “Default (all models)”.</p>
 
-<p class="klein">Glider version 0.8.1 · 29 Nov 2026</p>
+<p class="klein">Glider version 0.9.0 · 30 Nov 2026</p>
 </body>
 </html>

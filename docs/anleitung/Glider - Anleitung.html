@@ -48,7 +48,7 @@
 <body>
 
 <h1>Glider</h1>
-<div class="unter">Flug-Anzeige für Segler und E-Segler · Anleitung · Version 0.8.1 · Stand 29.11.2026</div>
+<div class="unter">Flug-Anzeige für Segler und E-Segler · Anleitung · Version 0.9.0 · Stand 30.11.2026</div>
 
 <div class="bild schmal">
   <img src="../bilder-simulator/Glider - Sim 800x480 04 Normal.png" alt="Glider auf dem Sender">
@@ -59,7 +59,7 @@ Bildschirm Vario, Höhe, Flugzeit, Akkus und Empfang, erkennt Start, Ausklinkhö
 kommt in eine Liste mit Übersicht, und du wirst gewarnt, wenn Höhe, Akku oder Empfang eine eingestellte Grenze verlassen.</p>
 
 <div class="kasten">
-  <b>Stand der Erprobung (Version 0.8.1):</b> Zufallstest und 36 Abläufe im Ethos-Simulator (X18RS, Ethos 26.2.0)
+  <b>Stand der Erprobung (Version 0.9.0):</b> Zufallstest und 35 Abläufe im Ethos-Simulator (X18RS, Ethos 26.2.0)
   fehlerfrei, auch Einstellungen und Flugliste nach einem Update. Vollbild 800 × 480 direkt getestet, 640 × 360, 480 × 320
   und 480 × 272 nachgestellt; Kompaktansicht 784 × 316 direkt, 630 × 258 und 472 × 210 nachgestellt.
   Design hell und dunkel (0.8.0) auf allen Grössen und beim Umschalten der Funke im Simulator geprüft.
@@ -74,7 +74,7 @@ kommt in eine Liste mit Übersicht, und du wirst gewarnt, wenn Höhe, Akku oder 
   <li>Ein Modell, bei dem die Telemetrie läuft und die Sensoren schon gesucht sind (Modell › Telemetrie › Sensoren suchen).</li>
   <li>Ein Vario mit Höhe und Steigen. Ohne Vario fehlen Flug, Ausklinkhöhe und Thermik.</li>
   <li>Einen Computer mit der FrSky Suite und ein USB-Kabel.</li>
-  <li>Die Datei <code>Glider-0.8.1.zip</code>. Sie liegt neben dieser Anleitung in <code>Glider-0.8.1-share.zip</code>. Entpacke nur die äussere ZIP, die innere nicht.</li>
+  <li>Die Datei <code>Glider-0.9.0.zip</code>. Sie liegt neben dieser Anleitung in <code>Glider-0.9.0-share.zip</code>. Entpacke nur die äussere ZIP, die innere nicht.</li>
 </ul>
 
 <h2>2. Installieren</h2>
@@ -83,7 +83,7 @@ kommt in eine Liste mit Übersicht, und du wirst gewarnt, wenn Höhe, Akku oder 
   <li>Am Sender erscheint eine Auswahl. Wähle <b>Ethos Suite</b>.</li>
   <li>Öffne am Computer die <b>FrSky Suite</b>. Der Sender wird oben angezeigt.</li>
   <li>Klicke auf <b>Lua-Bibliothek</b>, dann auf <b>Von lokaler ZIP installieren</b>.</li>
-  <li>Wähle die Datei <code>Glider-0.8.1.zip</code>. Die Suite kopiert alles in den Ordner <code>scripts/glider/</code> auf dem Sender.</li>
+  <li>Wähle die Datei <code>Glider-0.9.0.zip</code>. Die Suite kopiert alles in den Ordner <code>scripts/glider/</code> auf dem Sender.</li>
   <li>Ziehe das Kabel ab und starte den Sender neu.</li>
 </ol>
 <p class="klein">Ohne Suite: Sender als «USB-Speicher» anschliessen und den Ordner <code>glider</code> aus der ZIP in den
@@ -111,11 +111,11 @@ Ordner <code>scripts</code> des Senders kopieren. Einen vorhandenen Ordner über
 <p>Das Menü des Widgets (alle Einstellungen) öffnest du später jederzeit über Modell › Bildschirme › Bildschirm wählen › Widget antippen.</p>
 
 <h2>4. Sensoren zuweisen</h2>
-<p>Beim ersten Start sucht das Widget die Sensoren selbst, sobald Telemetrie da ist. Oben im blauen Balken erscheint für 3 s
+<p>Beim ersten Start sucht das Widget die Sensoren selbst, sobald Telemetrie da ist. Oben im orangen Balken erscheint für 3 s
 «… Sensoren automatisch zugewiesen». Kontrolliere trotzdem jede Zeile:</p>
 <ol>
   <li>Schalte das Modell ein, damit die Telemetrie läuft.</li>
-  <li>Öffne das Menü des Widgets. Tippe bei <b>Sensoren suchen (nur leere)</b> auf <b>Suchen</b>. Die Suche läuft nach dem Schliessen des Menüs in wenigen Sekunden; das Ergebnis steht dann blau oben auf der Anzeige. Gesucht werden nur Zeilen, die noch leer sind.</li>
+  <li>Öffne das Menü des Widgets. Tippe bei <b>Sensoren suchen (nur leere)</b> auf <b>Suchen</b>. Die Suche läuft nach dem Schliessen des Menüs in wenigen Sekunden; das Ergebnis steht dann im orangen Balken oben auf der Anzeige. Gesucht werden nur Zeilen, die noch leer sind.</li>
   <li>Unter jedem gefundenen Sensor steht <b>ID</b> (Physical ID) und <b>AppID</b>. So unterscheidest du Sensoren mit gleichem Namen. Steht dort «n Sensoren passen, gewählt: … – bitte prüfen», hat das Lua von mehreren passenden Sensoren einen gewählt (zuerst einen mit Wert, sonst den mit der kleinsten Nummer). Prüfe dann, ob es der richtige ist.</li>
   <li>Öffne die Gruppen <b>Sensoren</b>, <b>Akkus</b> und <b>Startart und Ausklinkhöhe</b> und kontrolliere jede Zeile. Was leer oder falsch ist, wählst du von Hand.</li>
 </ol>
@@ -167,14 +167,14 @@ rechts oder mit dem Drehrad. Welche Seite beim Start kommt, stellst du bei «Sta
   <tr><td><span class="n">2</span></td><td>Flugphase</td><td>Name der aktiven Flugphase aus dem Modell. Die Zeit je Phase steht in der Flugliste.</td></tr>
   <tr><td><span class="n">3</span></td><td>Motor</td><td>Nur bei Modellart «E-Segler». «MOTOR AUS» = Schalter «Motor aus» ist aktiv. «MOTOR EIN» = freigegeben, Gas unter der Schwelle. «MOTOR LÄUFT» = freigegeben und Gas ab «Motor läuft ab Gas» (ab Werk 10 %).</td></tr>
   <tr><td><span class="n">4</span></td><td>Empfang, Seite</td><td>Empfangsqualität in % und die Seite, z. B. «Flug 1/3».</td></tr>
-  <tr><td><span class="n">5</span></td><td>Kachel 1 (ab Werk VARIO)</td><td>Steigen in m/s (grün) oder Sinken (rot), Balken links bis zur «Vario-Skala ±». Darunter «Mittel 20 s» und «Höchst».</td></tr>
-  <tr><td><span class="n">6</span></td><td>Kachel 2 (ab Werk HÖHE)</td><td>Höhe vom Vario in m. Darunter «Höchst» dieses Flugs und die «Ausklinkhöhe» (Kapitel 7).</td></tr>
+  <tr><td><span class="n">5</span></td><td>Kachel 1 (ab Werk VARIO)</td><td>Steigen in m/s (grün) oder Sinken (rot), Balken links bis zur «Vario-Skala ±». Darunter «Mittel 20 s» und «Max».</td></tr>
+  <tr><td><span class="n">6</span></td><td>Kachel 2 (ab Werk HÖHE)</td><td>Höhe vom Vario in m. Darunter «Max» dieses Flugs und die «Ausklinkhöhe» (Kapitel 7).</td></tr>
   <tr><td><span class="n">7</span></td><td>Kachel 3 (ab Werk FLUGZEIT)</td><td>Zeit seit dem erkannten Start in Minuten:Sekunden, darunter die Zeit in der aktuellen Phase und die Motorlaufzeit.</td></tr>
   <tr><td><span class="n">8</span></td><td>Verlauf</td><td>«VARIO-VERLAUF 2 MIN»: Steigen und Sinken der letzten 2 Minuten als Säulen. Die gestrichelte Linie ist die «Thermik-Schwelle». Mit «Verlauf» stellst du Vario, Höhe oder aus ein.</td></tr>
   <tr><td><span class="n">9</span></td><td>Leiste unten</td><td>Drei frei wählbare Felder, ab Werk Empfänger (Spannung), Antrieb (% / Spannung) und Empfang (%).</td></tr>
 </table>
 <p>Ein kurzer grauer Strich statt einer Zahl heisst: Dieser Wert kommt gerade nicht an oder ist keinem Sensor zugewiesen.
-Ein blauer Balken unter der Kopfzeile meldet ein Ereignis, z. B. «THERMIK +2,4 m/s» oder «AUSKLINKHÖHE 285 m».</p>
+Ein oranger Balken unter der Kopfzeile meldet ein Ereignis, z. B. «THERMIK +2,4 m/s» oder «AUSKLINKHÖHE 285 m».</p>
 
 <h3>Kompaktansicht (Layout mit Kopf- und Fussleiste)</h3>
 <div class="bild schmal" style="width:70%"><img src="../bilder-simulator/Glider - Sim 784x316 20 Kompakt E-Segler.png" alt="Kompaktansicht">
@@ -182,7 +182,7 @@ Ein blauer Balken unter der Kopfzeile meldet ein Ereignis, z. B. «THERMIK +2,4 
 <table>
   <tr><th style="width:34mm">Teil</th><th>Was es zeigt</th></tr>
   <tr><td>Leiste oben</td><td>Flugzeit, Zustand (OK / WARNUNG / ALARM), Motor (nur E-Segler), Flugphase und rechts der Empfang. Bei einer Warnung oder einem Hinweis (z. B. «THERMIK +2,4 m/s») steht dort die Meldung.</td></tr>
-  <tr><td>Ring Vario</td><td>Steigen grün nach rechts, Sinken blau nach links, voll bei der «Vario-Skala ±».</td></tr>
+  <tr><td>Ring Vario</td><td>Steigen grün nach rechts, Sinken orange nach links, voll bei der «Vario-Skala ±».</td></tr>
   <tr><td>Ring Höhe</td><td>Höhe; der Ring ist voll beim Höhenalarm, ohne Höhenalarm beim nächsten Hunderter über der höchsten Höhe.</td></tr>
   <tr><td>Ring Antriebsakku</td><td>Akku in % und darunter die Spannung. Beim reinen Segler ohne Antriebsakku steht hier der Empfang.</td></tr>
   <tr><td>Ring Empfängerakku</td><td>Spannung und darunter %.</td></tr>
@@ -194,19 +194,19 @@ Ein blauer Balken unter der Kopfzeile meldet ein Ereignis, z. B. «THERMIK +2,4 
 <p>Glider folgt ab Werk dem Design der Funke (System › Allgemein › Design: Hell oder Dunkel). Stellst du die Funke um,
 wechselt Glider nach etwa einer Sekunde mit. Im Widget-Menü unter <b>Anzeige › Design</b> kannst du statt «Wie Funke»
 fest «Hell» oder «Dunkel» wählen. Die Farben bedeuten in beiden Designs dasselbe: grün gut, orange Warnung, rot Alarm,
-blau Hinweis, grau kein Wert. Eigene Farben aus Lua-Studio, die im hellen Design zu hell wären (z. B. Weiss), dunkelt
+orange auch Hinweis und Markierung, grau kein Wert. Die Farben sind die von Ethos 26.2. Eigene Farben aus Lua-Studio, die im hellen Design zu hell wären (z. B. Weiss), dunkelt
 Glider dort ab, damit sie lesbar bleiben.</p>
 
 <h3>Seite 2: Elektrik</h3>
 <div class="bild schmal"><img src="../bilder-simulator/Glider - Sim 800x480 14 Elektrik.png" alt="Elektrik"></div>
 <p>Links der Antriebsakku: Akku-% gross, daneben die Gesamtspannung, darunter ein Balken je Zelle mit der Zellspannung in V
 (nur mit Zellensensor). Unten Verbrauch und Strom; die letzte Zeile sagt, woher die % kommen («Akku-% vom Regler»,
-«Akku-% aus Verbrauch» oder «Akku-% aus Spannung»). Rechts oben der Empfängerakku mit Spannung und «Tiefst»,
+«Akku-% aus Verbrauch» oder «Akku-% aus Spannung»). Rechts oben der Empfängerakku mit Spannung und «Min»,
 rechts unten der Empfang in % mit dem tiefsten Wert. Oben rechts in jeder Akku-Kachel stehen Zellenzahl und Art, z. B. «3S LiPo».</p>
 
 <h3>Seite 3: Flüge</h3>
 <div class="bild schmal"><img src="../bilder-simulator/Glider - Sim 800x480 16 Fluege.png" alt="Flüge"></div>
-<p>Links «GESAMT»: Anzahl Flüge, Flugzeit gesamt, höchste Höhe, höchste Ausklinkhöhe, höchstes Steigen und Sinken,
+<p>Links «GESAMT»: Anzahl Flüge, Flugzeit gesamt, Max Höhe, Max Ausklinkhöhe, Max Steigen und Sinken,
 längster Flug und Motor gesamt, alles seit dem letzten Zurücksetzen. Rechts «FLÜGE»: jeder Flug mit Dauer, Startart
 (Schlepp, E-Start, Hand/Winde) und Ausklinkhöhe, darunter der Durchschnitt pro Flug. Höchstens 40 Flüge werden
 gespeichert; danach fällt der älteste weg. Tippe einen Flug an, um seine Werte zu sehen (Kapitel 7).</p>
@@ -255,7 +255,7 @@ auch aus Lua-Studio kommen (<code>beiMotorAus</code>).</p>
 <h3>Flug, Ausklinkhöhe und Thermik</h3>
 <p><b>Start:</b> Ein Flug beginnt, wenn die Höhe über «Flug beginnt ab Höhe» (10 m) steigt oder der Motor läuft.
 <b>Ende:</b> Er endet, wenn die Höhe unter «Flug endet unter Höhe» (5 m) liegt, das Vario ruhig ist (weniger als 0,5 m/s)
-und der Motor steht, und zwar während «und ruhig während» (10 s). Dann steht oben im blauen Balken «Flug 3 gespeichert» und
+und der Motor steht, und zwar während «und ruhig während» (10 s). Dann steht oben im orangen Balken «Flug 3 gespeichert» und
 der Sender sagt «Flug gespeichert». Flüge kürzer als «Kürzere Flüge weglassen» (30 s) kommen nicht in die Liste.</p>
 <p><b>Ausklinkhöhe:</b> Bei «Ausklinkhöhe aus» = «automatisch» gilt je Startart:</p>
 <table>
@@ -264,7 +264,7 @@ der Sender sagt «Flug gespeichert». Flüge kürzer als «Kürzere Flüge wegla
   <tr><td>E-Start (nur E-Segler)</td><td>wenn der Motor aufhört zu laufen (Schalter «Motor aus» oder Gas unter der Schwelle).</td></tr>
   <tr><td>Hand/Winde</td><td>am höchsten Punkt, wenn das Modell danach «Höchster Punkt nach Sinken» (3 s) lang sinkt und höher als 10 m war.</td></tr>
 </table>
-<p>Mit «Schleppkupplung», «Motor aus» oder «höchster Punkt» zählt nur diese eine Art. Die Höhe steht im blauen Balken,
+<p>Mit «Schleppkupplung», «Motor aus» oder «höchster Punkt» zählt nur diese eine Art. Die Höhe steht im orangen Balken,
 in der Kachel HÖHE und in der Flugliste; der Sender sagt «Ausklinkhöhe» und die Zahl.</p>
 <p><b>Thermik:</b> Steigt das Modell während «während» (3 s) mit mindestens «Ansage ab Steigen» (1,0 m/s) und läuft der
 Motor nicht, erscheint «THERMIK +1,4 m/s» und der Sender sagt «Thermik». Danach ist für «danach Ruhe» (30 s) still.</p>
@@ -288,7 +288,7 @@ Mit «Höhe ansagen alle» bzw. «Flugzeit ansagen alle» kommt die Ansage regel
 <h3>Übersicht zurücksetzen</h3>
 <ol>
   <li>Tippe auf der Seite Flüge auf <b>ÜBERSICHT ZURÜCKSETZEN</b>. Es erscheint «Übersicht zurücksetzen?» und «Gesamtwerte und alle Flüge werden gelöscht.».</li>
-  <li>Tippe auf <b>JA, ZURÜCKSETZEN</b>. Oben im blauen Balken steht «Übersicht zurückgesetzt». Mit <b>ABBRECHEN</b> bleibt alles.</li>
+  <li>Tippe auf <b>JA, ZURÜCKSETZEN</b>. Oben im orangen Balken steht «Übersicht zurückgesetzt». Mit <b>ABBRECHEN</b> bleibt alles.</li>
 </ol>
 <div class="bild schmal"><img src="../bilder-simulator/Glider - Sim 800x480 07 Rueckfrage.png" alt="Rückfrage"></div>
 <h3>Ohne Berührung (X14, X10, X12) und über das Menü</h3>
@@ -466,7 +466,7 @@ Glider zeigt dann die Standardanzeige. Datei neu übertragen, Ansicht ergänzen 
 <h3>Ein Layout für alle Modelle</h3>
 <p>Ein Layout für alle Modelle: Legt man <code>Standard.glider.lua</code> in <code>scripts/studio/</code>, nutzt jedes Modell ohne eigene Datei «Kennung.glider.lua» (Kennung = Modellname) und ohne Wahl im Menü dieses Layout. Reihenfolge: Wahl im Menü, Datei des Modells, <code>Standard.glider.lua</code>, eingebaute Anzeige. Änderungen am Sender bleiben je Modell. Ein Modell namens «Standard» nimmt seine eigene Datei. Im Menü «Studio-Layout» heisst der Eintrag «Standard (alle Modelle)».</p>
 
-<p class="klein">Glider Version 0.8.1 · 29.11.2026</p>
+<p class="klein">Glider Version 0.9.0 · 30.11.2026</p>
 
 </body>
 </html>

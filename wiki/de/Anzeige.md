@@ -4,7 +4,7 @@
 
 Glider erkennt das Layout selbst.
 
-**Vollbild:** drei Seiten. Seite 1 zeigt Vario (Balken, Mittel 20 s, Höchst), Höhe (Höchst, Ausklinkhöhe), Flugzeit, den Vario-Verlauf der letzten 2 Minuten mit Thermik-Schwelle und unten Empfängerakku, Antriebsakku und Empfang.
+**Vollbild:** drei Seiten. Seite 1 zeigt Vario (Balken, Mittel 20 s, Max), Höhe (Max, Ausklinkhöhe), Flugzeit, den Vario-Verlauf der letzten 2 Minuten mit Thermik-Schwelle und unten Empfängerakku, Antriebsakku und Empfang.
 
 ![Seite 1](../../docs/bilder-simulator/Glider%20-%20Sim%20800x480%2004%20Normal.png)
 
