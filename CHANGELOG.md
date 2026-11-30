@@ -3,6 +3,12 @@
 The version number is in `src/glider/main.lua` (`local VERSION`). It is the same in the manual, the Suite package and here.
 The top section appears in the FrSky Suite as version note. From 0.4.0 on in English; older entries in German.
 
+## 0.9.1 (30 Nov 2026, pre-release)
+
+- Vario and altitude history drawn as a continuous line (2 px) instead of columns: climb green, sink in the accent colour,
+  split at zero; missing values leave a gap. Thermal threshold as a thin solid grey line (was dashed).
+- Deutsch: Vario- und Höhenverlauf als durchgehende Linie statt Säulen, Thermik-Schwelle dünn und durchgehend.
+
 ## 0.9.0 (30 Nov 2026, pilot for the common look, not released yet)
 
 - **Colours like Ethos 26.2** in light and dark (same table in all widgets). No more blue: accent colour (orange/amber)

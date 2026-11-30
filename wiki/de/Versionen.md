@@ -4,6 +4,7 @@
 
 Ganze Liste: [CHANGELOG.md](../../CHANGELOG.md) (ab 0.4.0 englisch).
 
+- **0.9.1** – Verlauf als durchgehende Linie, Thermik-Schwelle dünn.
 - **0.9.0** – Farben wie Ethos 26.2, «Max/Min», Tausender ab 10'000, gemeinsame Menüfolge.
 - **0.8.1** – Anleitung: Stand der Erprobung berichtigt (36 Abläufe), Widget unverändert.
 - **0.8.0** – Design hell und dunkel: folgt der Funke, Einstellung Anzeige › Design (Wie Funke / Hell / Dunkel).

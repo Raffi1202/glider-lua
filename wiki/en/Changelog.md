@@ -4,6 +4,7 @@
 
 Full list: [CHANGELOG.md](../../CHANGELOG.md).
 
+- **0.9.1** – history as a continuous line, thin thermal threshold.
 - **0.9.0** – colours like Ethos 26.2, "Max/Min", thousands from 10 000, common menu order.
 - **0.8.1** – manual: test status corrected (36 simulator runs), widget unchanged.
 - **0.8.0** – light and dark theme: follows the radio, setting Display › Theme (Like radio / Light / Dark).

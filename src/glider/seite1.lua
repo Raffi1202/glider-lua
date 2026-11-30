@@ -122,6 +122,38 @@ local function kachel(w, L, Z, typ, x, y, b, h)
 end
 
 -- Verlauf: 60 Säulen, Vario um die Nulllinie (grün steigen, blau sinken), Höhe ab 0 nach oben.
+-- Verlauf als durchgehende Linie, 2 px dick (zwei Linien übereinander). y(v) rechnet den Wert in die Bildzeile um.
+-- Mit Nulllinie pm: über null Farbe fo, darunter fu; ein Abschnitt, der die Null kreuzt, wird dort geteilt.
+-- false/fehlende Werte unterbrechen die Linie.
+local function linie(vl, px, sw, y, pm, fo, fu)
+  local dl, col = lcd.drawLine, lcd.color
+  local akt
+  local function seg(x1, y1, x2, y2, fb)
+    if fb ~= akt then col(fb); akt = fb end
+    dl(x1, y1, x2, y2)
+    dl(x1, y1 + 1, x2, y2 + 1)
+  end
+  local lx, ly, lo
+  for i, v in ipairs(vl) do
+    if v then
+      local xx, yy = floor(px + (i - 0.5) * sw), floor(y(v))
+      local o = pm == nil or yy <= pm
+      if lx then
+        if o == lo then
+          seg(lx, ly, xx, yy, o and fo or fu)
+        else
+          local xm = floor(lx + (xx - lx) * (pm - ly) / (yy - ly))
+          seg(lx, ly, xm, pm, lo and fo or fu)
+          seg(xm, pm, xx, yy, o and fo or fu)
+        end
+      end
+      lx, ly, lo = xx, yy, o
+    else
+      lx = nil
+    end
+  end
+end
+
 local function verlauf(w, L, Z, x, y, b, h)
   local C, s, T, c = Z.C, L.s, w.T, w.cfg
   local art = c.verlauf or 1
@@ -147,23 +179,10 @@ local function verlauf(w, L, Z, x, y, b, h)
     Z.text(L, px - 8 * s, pm, "0", fl, C.dim, RIGHT)
     Z.text(L, px - 8 * s, py + ph - 4, "-" .. sk, fl, C.dim, RIGHT)
     Z.rechteck(px, pm, pw, 1, C.grau)
-    for i, v in ipairs(vl) do
-      if v then
-        local vv = max(-sk, min(sk, v))
-        local hh = max(1, abs(vv) * f)
-        Z.rechteck(px + (i - 1) * sw + sw * 0.15, vv >= 0 and pm - hh or pm, max(1, sw * 0.7), hh, vv >= 0 and C.gruen or C.hblau)
-      end
-    end
-    -- Thermik-Schwelle gestrichelt
-    local ty = floor(pm - th * f)
-    if th < sk then
-      local d = max(4, floor(6 * s))
-      local xx = px
-      while xx < px + pw do
-        Z.rechteck(xx, ty, min(d, px + pw - xx), max(1, floor(1.5 * s)), C.blau)
-        xx = xx + d + floor(4 * s) + 1
-      end
-    end
+    -- Thermik-Schwelle: dünne durchgehende Linie in Nebentext-Farbe (0.9.1), unter der Kurve
+    if th < sk then Z.rechteck(px, floor(pm - th * f), pw, 1, C.dim) end
+    -- Verlauf als Linie (0.9.1): über null grün, darunter Sinkfarbe; am Nulldurchgang geteilt
+    linie(vl, px, sw, function(v) return pm - max(-sk, min(sk, v)) * f end, pm, C.gruen, C.hblau)
   else
     local hm = 10
     for _, v in ipairs(vl) do if v and v > hm then hm = v end end
@@ -171,12 +190,8 @@ local function verlauf(w, L, Z, x, y, b, h)
     Z.text(L, px - 8 * s, py + 4, Z.tausend(hm), fl, C.dim, RIGHT)
     Z.text(L, px - 8 * s, py + ph - 4, "0", fl, C.dim, RIGHT)
     Z.rechteck(px, py + ph, pw, 1, C.grau)
-    for i, v in ipairs(vl) do
-      if v then
-        local hh = max(1, max(0, v) / hm * ph)
-        Z.rechteck(px + (i - 1) * sw + sw * 0.15, py + ph - hh, max(1, sw * 0.7), hh, C.hblau)
-      end
-    end
+    local unten = py + ph
+    linie(vl, px, sw, function(v) return unten - max(0, v) / hm * ph end, nil, C.hblau, C.hblau)
   end
   if #vl == 0 then Z.strich(L, px + pw / 2, py + ph / 2 - 14 * s, 30, C.grau, CENTERED) end
 end
