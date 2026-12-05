@@ -11,7 +11,7 @@
   [
    "scripts/glider/kern.lua",
    "local TEST = nil",
-   "local TEST = { zustand = true, v = { h = 312, vs = 2.4, rssi = 92, pRegler = 62, gasP = 0, motorSw = true, ak = { [1] = { summe = 6.6, tief = 3.3, mittel = 3.3, n = 2, zellen = false, da = true }, [2] = { 3.81, 3.80, 3.82, summe = 11.43, tief = 3.80, diff = 0.02, n = 3, zellen = true, da = true } } }, ohne = { \"vs\", \"rssi\" }, cfg = { modell = 2, sprache = 1, sperre = 0, a1Rolle = 1, a1Typ = 2, a1S = 2, a2Rolle = 2, a2Typ = 1, a2S = 3 } }"
+   "local TEST = { zustand = true, band = { vfr24 = 97 }, v = { h = 312, vs = 2.4, rssi = 92, pRegler = 62, gasP = 0, motorSw = true, ak = { [1] = { summe = 6.6, tief = 3.3, mittel = 3.3, n = 2, zellen = false, da = true }, [2] = { 3.81, 3.80, 3.82, summe = 11.43, tief = 3.80, diff = 0.02, n = 3, zellen = true, da = true } } }, ohne = { \"vs\", \"rssi\" }, cfg = { modell = 2, sprache = 1, sperre = 0, a1Rolle = 1, a1Typ = 2, a1S = 2, a2Rolle = 2, a2Typ = 1, a2S = 3 } }"
   ],
   [
    "scripts/glider/kern.lua",

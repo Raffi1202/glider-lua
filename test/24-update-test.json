@@ -11,7 +11,7 @@
   [
    "scripts/glider/kern.lua",
    "local TEST = nil",
-   "local TEST = { zustand = true, v = { h = 312, vs = 2.4, rssi = 92 } }"
+   "local TEST = { zustand = true, band = { vfr24 = 97 }, v = { h = 312, vs = 2.4, rssi = 92 } }"
   ],
   [
    "scripts/glider/felder.lua",

@@ -2,7 +2,7 @@
 
 # Alarms
 
-> **Pre-release:** tested in the Ethos simulator; transmitter test on the X18RS follows. Use at your own risk.
+> **Stable release:** tested in the Ethos simulator; transmitter test on the X18RS follows. Use at your own risk.
 
 - Two stages per value: **warning** (orange) and **alarm** (red, with tone, voice and vibration). Limit 0 = off.
 - Between two announcements there are at least 3 seconds; alarms come first. The same announcement repeats after the set time (default 30 s).

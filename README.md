@@ -12,9 +12,13 @@ This project is open source and free. If you like it, you can support it with a 
 radios with a colour display. It shows vario, altitude, flight time, batteries and link. It detects launch, release
 height and thermals and announces them, and it keeps a list of all flights. Display, menu and voice are in German and English.
 
-| Full screen (page 1 of 3) | Compact view (layout with top and bottom bar) |
+| Full screen, dark theme (page 1 of 3) | Full screen, light theme |
 |---|---|
-| ![Full screen](docs/bilder-simulator/Glider%20-%20Sim%20800x480%2012%20Englisch.png) | ![Compact](docs/bilder-simulator/Glider%20-%20Sim%20472x210%2022%20Kompakt%20Englisch.png) |
+| ![Full screen dark](docs/bilder-simulator/Glider%20-%20Sim%20800x480%2052%20Englisch%20Normal.png) | ![Full screen light](docs/bilder-simulator/Glider%20-%20Sim%20800x480%2053%20Hell%20Englisch%20Normal.png) |
+
+| Alarm (altitude and motor battery) | Compact view (layout with top and bottom bar) |
+|---|---|
+| ![Alarm](docs/bilder-simulator/Glider%20-%20Sim%20800x480%2012%20Englisch.png) | ![Compact](docs/bilder-simulator/Glider%20-%20Sim%20472x210%2022%20Kompakt%20Englisch.png) |
 
 - **Vario** with bar, 2-minute graph, 20 s average and thermal announcement from a threshold.
 - **Release height** detected per launch type (tow release, motor off, highest point), announced and stored per flight.
@@ -28,7 +32,7 @@ height and thermals and announces them, and it keeps a list of all flights. Disp
 - **0.4.0:** "Alarm also with motor off" per value (menu and Lua-Studio, on by default); a Lua-Studio limit
   without a numeric level never switches an alarm off; storage format 2 (0.3.x settings are kept).
 
-**Status:** public pre-release (public beta). 0.10.1 is tested in the Ethos simulator; the transmitter test on the X18RS
+**Status:** stable release. 0.10.1 is tested in the Ethos simulator; the transmitter test on the X18RS
 follows. Use at your own risk. License: GPL-3.0, see below.
 
 ## Quick start

@@ -13,9 +13,13 @@ FrSky-Sendern mit Farbdisplay. Es zeigt Vario, Höhe, Flugzeit, Akkus und Empfan
 erkennt es selbst und sagt sie an. Jeder Flug kommt in eine Liste mit Übersicht. Anzeige, Menü und Ansagen gibt es auf
 Deutsch und Englisch.
 
-| Vollbild (Seite 1 von 3) | Kompaktansicht (Layout mit Kopf- und Fussleiste) |
+| Vollbild, Design dunkel (Seite 1 von 3) | Vollbild, Design hell |
 |---|---|
-| ![Vollbild](docs/bilder-simulator/Glider%20-%20Sim%20800x480%2004%20Normal.png) | ![Kompakt](docs/bilder-simulator/Glider%20-%20Sim%20784x316%2020%20Kompakt%20E-Segler.png) |
+| ![Vollbild dunkel](docs/bilder-simulator/Glider%20-%20Sim%20800x480%2004%20Normal.png) | ![Vollbild hell](docs/bilder-simulator/Glider%20-%20Sim%20800x480%2040%20Hell%20Seite%201.png) |
+
+| Alarm (Höhe und Antriebsakku) | Kompaktansicht (Layout mit Kopf- und Fussleiste) |
+|---|---|
+| ![Alarm](docs/bilder-simulator/Glider%20-%20Sim%20800x480%2006%20Alarm.png) | ![Kompakt](docs/bilder-simulator/Glider%20-%20Sim%20784x316%2020%20Kompakt%20E-Segler.png) |
 
 - **Vario** mit Balken, Verlauf 2 Minuten, Mittel 20 s und Thermik-Ansage ab Schwelle.
 - **Ausklinkhöhe** je Startart (Schleppkupplung, Motor aus, höchster Punkt), angesagt und je Flug gespeichert.
@@ -29,7 +33,7 @@ Deutsch und Englisch.
 - **0.4.0:** «Alarm auch bei Motor aus» je Wert (Menü und Lua-Studio, ab Werk ein); eine Lua-Studio-Grenze
   ohne Zahl-Stufe schaltet nie ab; Speicherformat 2 (Einstellungen aus 0.3.x bleiben).
 
-**Stand:** öffentliche Vorabversion (Public Beta). 0.10.1 ist im Ethos-Simulator getestet; der Sendertest an der X18RS
+**Stand:** stabile Version. 0.10.1 ist im Ethos-Simulator getestet; der Sendertest an der X18RS
 folgt. Nutzung auf eigenes Risiko. Lizenz: GPL-3.0, siehe unten.
 
 ## Schnellstart
