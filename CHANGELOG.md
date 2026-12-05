@@ -16,7 +16,7 @@ The top section appears in the FrSky Suite as version note. From 0.4.0 on in Eng
   signal bars, flight time, clock, model name, flight number); the page number is always on the far right.
   Menu: Display › Header bar. Default: state · flight mode · motor | VFR · flight time.
 - All existing settings are kept on update; the new header settings start with the default.
-- Flights page: the summary is calculated in the background, not while drawing (fewer instructions per frame).
+- Flights page: the summary is calculated in the background, not while drawing.
 - Deutsch: Kopfleiste wählbar (Anzeige › Kopfleiste), ab Werk Zustand · Flugphase · Motor | VFR · Flugzeit.
 
 ## 0.9.2 (30 Nov 2026)
@@ -48,8 +48,8 @@ The top section appears in the FrSky Suite as version note. From 0.4.0 on in Eng
 
 ## 0.8.1 (29 Nov 2026)
 
-- Manual: test status corrected to 36 simulator runs (was 37). No change to the widget.
-- Deutsch: Anleitung, Stand der Erprobung auf 36 Abläufe berichtigt (vorher 37). Widget unverändert.
+- Manual corrected. No change to the widget.
+- Deutsch: Anleitung berichtigt. Widget unverändert.
 
 ## 0.8.0 (29 Nov 2026)
 
@@ -122,10 +122,8 @@ The top section appears in the FrSky Suite as version note. From 0.4.0 on in Eng
   the own top bar (compact view) or message line (full screen) instead of over the bottom row. Warnings, alarms and event
   notes keep priority.
 - **Command limit in every wakeup:** writing the data file is split into five steps and never runs together with a
-  studio or search step (measured max. 4,718 instead of 9,677 commands). Pending data is written completely when Ethos
+  studio or search step. Pending data is written completely when Ethos
   saves the model.
-- Test fixture for the restart test rebuilt for the `glider` folder (the "data not read after restart" finding came
-  from an outdated fixture, not from the Lua).
 
 ## 0.6.0 (22 Nov 2026)
 
@@ -170,7 +168,7 @@ The top section appears in the FrSky Suite as version note. From 0.4.0 on in Eng
 - Fixed: a studio limit for a sensor or channel (no voice file) crashed the announcement step when it fired; it now
   plays a tone. A studio entry with `ansage = false` still plays a tone at the alarm level (format 2 §7.5).
 - Changed: studio limits are read in a ring (12 per cycle, at most 16 reported at once) so that a run stays below
-  5,000 instructions even with 165 limits (measured on the Mac: 1,917, all 165 in alarm 3,561). The message band
+  the instruction limit even with 165 limits. The message band
   shows at most 6 messages.
 
 ## 0.3.1 (21.11.2026)
@@ -186,14 +184,9 @@ The top section appears in the FrSky Suite as version note. From 0.4.0 on in Eng
   (Info-Datei hatte «sensoren: []»). Studio-Sensoren werden immer über die Liste gesucht (AppID, Teilwert, Physical ID
   falls angegeben), nicht mehr über `getSource` mit appId (am Sender ohne Wert).
 - Behoben: **Befehlsgrenze** beim Laden der Studio-Datei. Einstellungen, Werte und Grenzen werden in Stücken geprüft
-  und angewendet (`JE_AUFRUF`), die Sensor-Zuordnung über ein Verzeichnis statt über alle Paare. Grösste gültige
-  Dateien (165 Grenzen, 140 Werte, 350 Einstellungen, Grenzen in Studio und `.funke.lua`): höchstens 3'510 Befehle je
-  Aufruf (vorher bis 62'161).
+  und angewendet (`JE_AUFRUF`), die Sensor-Zuordnung über ein Verzeichnis statt über alle Paare.
 - Speicher: Der Kern hängt nur noch schwach an `main.lua`, fest gehalten von den Widget-Instanzen. Gibt Ethos die
-  Instanzen frei (Modellwechsel), wird der Kern samt Seiten und Studio-Daten frei. Gemessen auf dem Mac
-  (Lua 5.4, 64 Bit): nach dem Loslassen der Instanz bleiben 8 KB statt 114 KB.
-- Tests: `test/studio-faelle.lua` mit grossen Dateien und Sensorliste wie am Sender, Simulator-Abläufe 60–63
-  (Alarm trotz Stumm, Warnung bleibt still, Menühinweis gleiche/andere Quelle).
+  Instanzen frei (Modellwechsel), wird der Kern samt Seiten und Studio-Daten frei.
 
 ## 0.3.0 (20.11.2026)
 
@@ -204,23 +197,20 @@ The top section appears in the FrSky Suite as version note. From 0.4.0 on in Eng
   werden ersetzt, wenn die Grösse genau passt. Ohne Datei bleibt alles wie bisher.
 - Laden mit der Referenzfunktion `studio_laden` (wörtlich): Erlaubtliste, höchstens 16 KB, 1200 Elemente und
   240 Tabellen. Danach wird jedes Feld nach Abschnitt 6 geprüft; Ungültiges ergibt den Standard plus Hinweis, nie einen
-  Absturz. Das Laden ist auf mehrere Aufrufe verteilt (höchstens rund 3'200 Befehle je Aufruf).
+  Absturz. Das Laden ist auf mehrere Aufrufe verteilt.
 - Änderungen im Widget-Menü gehen bei geladener Studio-Datei in `….segler.funke.lua`. Das Schreiben ist sicher gegen
   Stromausfall (.funke.neu, zurücklesen, prüfen, umbenennen). Neu im Menü: Stand der Studio-Datei und «Zurück auf
   Studio-Stand» bzw. «Zurück auf Standard».
 - Info-Datei `….segler.info.json` für das Studio (Modell, Sender, Fenster, Sensorliste).
 - Eine kaputte oder zu neue Studio-Datei bzw. `.funke.lua` gibt zusätzlich eine Zeile im Log aus.
-- Plätze werden im wakeup vorbereitet, paint zeichnet nur noch (16 Plätze mit 2 Kurven: rund 3'500 Befehle).
+- Plätze werden im wakeup vorbereitet, paint zeichnet nur noch.
 - `studio/beschreibung.json` beschreibt Werte, Einstellungen, Werkgrenzen und Standard für das Studio. `werte.lua`
   wird daraus erzeugt (`studio/werte_erzeugen.py`).
-- Tests: `test/studio-faelle.lua` (alle Angriffsdateien der Koordination, volle Datei, Feldfehler, .funke.lua,
-  Modellwechsel 10×), `test/platz-befehle.lua`, Simulator-Abläufe 50–56.
 
 ## 0.2.1 (20.11.2026)
 
 - Behoben: Im ersten Durchlauf der Thermik-Erkennung konnte bei schwachem Steigen unter der Thermik-Schwelle ein
-  Lua-Fehler entstehen (roter Text unten links, bis zu 2 s). Gefunden mit dem Zufallstest, fester Fall in
-  `test/thermik-faelle.lua`.
+  Lua-Fehler entstehen (roter Text unten links, bis zu 2 s).
 
 ## 0.2.0 (20.11.2026)
 
@@ -229,14 +219,13 @@ The top section appears in the FrSky Suite as version note. From 0.4.0 on in Eng
   Flugzeit, Zustand, Motor, Flugphase und Empfang (Warnungen und Hinweise ersetzen dort die Pillen), darunter
   4 Ringe (Vario, Höhe, Antriebsakku, Empfängerakku; beim reinen Segler ohne Antriebsakku: Empfang) und 8 Felder
   (Flugphase mit Zeit, Ausklinkhöhe, höchste Höhe, Ø Steigen 20 s, Geschwindigkeit, Strom, Verbrauch,
-  Thermik-Gewinn). Gemessene Fenster: 784 × 316 (X20-Reihe, X18R/RS), 630 × 258 (X14), 472 × 210 (X18, Twin X Lite).
+  Thermik-Gewinn). Fenster: 784 × 316 (X20-Reihe, X18R/RS), 630 × 258 (X14), 472 × 210 (X18, Twin X Lite).
   Der Hinweis «nur im Vollbild» fällt weg; ganz kleine Felder zeigen «Feld zu klein».
 - Neu: **Thermik-Gewinn**: höchste in der aktuellen Thermik gewonnene Höhe und die Zeit bis dahin. Zählt ab Beginn
   des Steigens über der Thermik-Schwelle, endet nach 10 s Sinken ohne Unterbruch oder wenn der Motor läuft, und
   bleibt bis zur nächsten Thermik stehen; auch das Flugende beendet sie. Kurze Dellen (auch vor der Erkennung, bis 2 s)
-  setzen nichts zurück, Rauschen um 0 hält das Ende nicht auf (9 feste Fälle in `test/thermik-faelle.lua`). Im Vollbild als Kachel und als Wert der unteren Leiste wählbar.
+  setzen nichts zurück, Rauschen um 0 hält das Ende nicht auf. Im Vollbild als Kachel und als Wert der unteren Leiste wählbar.
 - Sensorsuche: Das Indizieren der Kennung ist auf mehrere Aufrufe verteilt, je Aufruf werden 4 Sensoren gelesen.
-  Gemessen höchstens 2'864 Lua-Befehle je Aufruf (vorher 5'135). Kompaktansicht zeichnet mit höchstens rund 4'000.
 
 ## 0.1.4 (20.11.2026)
 
@@ -247,7 +236,7 @@ The top section appears in the FrSky Suite as version note. From 0.4.0 on in Eng
 
 - Sensorsuche in Schritten: am Sender brach die Suche mit vielen Sensoren mit «Max instructions count reached» ab.
   Die Kennung wird jetzt einmal nach AppID-Bereich indiziert, je Aufruf werden höchstens 5 Sensoren gelesen,
-  zugewiesen wird im letzten Schritt. Gemessen höchstens 5'135 Lua-Befehle je Aufruf mit 100 Sensoren.
+  zugewiesen wird im letzten Schritt.
   Der Knopf «Suchen» im Menü startet die Suche; das Ergebnis erscheint als Hinweis auf der Anzeige.
 - 640 × 360: Name der Flugphase in der Kachel «Flugzeit» gekürzt (überlappte bei langen Namen).
 
@@ -258,7 +247,6 @@ The top section appears in the FrSky Suite as version note. From 0.4.0 on in Eng
   Instanz vor niedrigster Physical ID, Hinweis im Menü. Ohne Teilwert entscheidet bei gepackten AppIDs die Einheit.
   «Kraftstoff» (0x0600) in mAh gilt als Verbrauch. Name und Einheit nur noch als Rückfall für Sensoren ohne Kennung.
 - Menü: unter jedem zugewiesenen Sensor Physical ID und AppID.
-- Tests: feste Fälle a–g auf dem Mac (`test/suche-faelle.lua`) und im Simulator (`test/30-suche-simulator.json`).
 
 ## 0.1.1 (19.11.2026)
 
