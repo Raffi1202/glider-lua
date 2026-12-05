@@ -3,7 +3,7 @@
 # Installation
 
 ## Was du brauchst
-- Einen FrSky-Sender mit Ethos ab 26.1 (getestet mit 26.2) und Farbdisplay.
+- Einen FrSky-Sender mit Ethos ab 26.1 und Farbdisplay.
 - `Glider-0.6.0.zip` aus dem neusten Release (auch in `Glider-0.6.0-share.zip` mit den Anleitungen).
 - Die FrSky Suite auf dem Computer (Download auf frsky-rc.com).
 

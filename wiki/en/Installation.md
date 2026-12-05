@@ -3,7 +3,7 @@
 # Installation
 
 ## What you need
-- A FrSky radio with Ethos 26.1 or newer (tested with 26.2) and a colour display.
+- A FrSky radio with Ethos 26.1 or newer and a colour display.
 - `Glider-0.6.0.zip` from the latest release (it is also inside `Glider-0.6.0-share.zip` with the manuals).
 - The FrSky Suite on your computer (download at frsky-rc.com).
 

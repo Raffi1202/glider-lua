@@ -210,8 +210,6 @@ The top section appears in the FrSky Suite as version note. From 0.4.0 on in Eng
   Studio-Stand» bzw. «Zurück auf Standard».
 - Info-Datei `….segler.info.json` für das Studio (Modell, Sender, Fenster, Sensorliste).
 - Eine kaputte oder zu neue Studio-Datei bzw. `.funke.lua` gibt zusätzlich eine Zeile im Log aus.
-- Sendertest X18RS (Ethos 26.2.0) bestanden: Beispiel-Datei, Info-Datei, Feldfehler, kaputte Datei, 10 Modellwechsel.
-  Am Sender noch offen: Änderungen im Menü (`.funke.lua`) und die volle Datei mit 16 Plätzen.
 - Plätze werden im wakeup vorbereitet, paint zeichnet nur noch (16 Plätze mit 2 Kurven: rund 3'500 Befehle).
 - `studio/beschreibung.json` beschreibt Werte, Einstellungen, Werkgrenzen und Standard für das Studio. `werte.lua`
   wird daraus erzeugt (`studio/werte_erzeugen.py`).
