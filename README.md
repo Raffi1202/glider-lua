@@ -32,7 +32,7 @@ height and thermals and announces them, and it keeps a list of all flights. Disp
 - **0.4.0:** "Alarm also with motor off" per value (menu and Lua-Studio, on by default); a Lua-Studio limit
   without a numeric level never switches an alarm off; storage format 2 (0.3.x settings are kept).
 
-**Status:** Stable release.
+**Status:** Stable release. **Requires:** Ethos 26.1 or newer.
 
 ## Quick start
 

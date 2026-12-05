@@ -33,6 +33,11 @@
    "scripts/glider/kern.lua",
    "  local W, H = lcd.getWindowSize()\n",
    "  local W, H = 472, 210\n"
+  ],
+  [
+   "scripts/glider/kern.lua",
+   "  local ok, s = pcall(q.stringValue, q)\n",
+   "  local ok, s = true, \"Normal\"   -- Test: englischer Flugphasenname\n"
   ]
  ],
  "schritte": [

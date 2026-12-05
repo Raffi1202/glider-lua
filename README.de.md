@@ -33,7 +33,7 @@ Deutsch und Englisch.
 - **0.4.0:** «Alarm auch bei Motor aus» je Wert (Menü und Lua-Studio, ab Werk ein); eine Lua-Studio-Grenze
   ohne Zahl-Stufe schaltet nie ab; Speicherformat 2 (Einstellungen aus 0.3.x bleiben).
 
-**Stand:** Stabile Version.
+**Stand:** Stabile Version. **Voraussetzung:** Ethos ab 26.1.
 
 ## Schnellstart
 
