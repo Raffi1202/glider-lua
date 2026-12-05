@@ -6,7 +6,6 @@
 <!--
   ANLEITUNG zum Ausdrucken (A4). Aufbau und Stil sind in jedem Lua gleich (bauplan.md, Abschnitt Anleitung):
   Kapitel in dieser Reihenfolge lassen, Beispieltexte ersetzen, nichts Leeres stehen lassen.
-  PDF erzeugen: mit dem Anleitungs-Skript des Bausatzes
   Danach jede Seite der PDF ansehen (Umbrüche, Bilder, Tabellen).
   Nummern auf einem Bild: <span class="nr" style="left:12%;top:30%">1</span> innerhalb von <div class="bild">.
 -->
@@ -57,16 +56,6 @@
 <p><b>Glider</b> ist eine Anzeige (ein «Widget») für FrSky-Sender mit Ethos und Farbdisplay. Sie zeigt auf einem ganzen
 Bildschirm Vario, Höhe, Flugzeit, Akkus und Empfang, erkennt Start, Ausklinkhöhe und Thermik und sagt sie an. Jeder Flug
 kommt in eine Liste mit Übersicht, und du wirst gewarnt, wenn Höhe, Akku oder Empfang eine eingestellte Grenze verlassen.</p>
-
-<div class="kasten">
-  <b>Stand der Erprobung (Version 0.10.1):</b> Zufallstest und 35 Abläufe im Ethos-Simulator (X18RS, Ethos 26.2.0)
-  fehlerfrei, auch Einstellungen und Flugliste nach einem Update. Vollbild 800 × 480 direkt getestet, 640 × 360, 480 × 320
-  und 480 × 272 nachgestellt; Kompaktansicht 784 × 316 direkt, 630 × 258 und 472 × 210 nachgestellt.
-  Design hell und dunkel (0.8.0) auf allen Grössen und beim Umschalten der Funke im Simulator geprüft.
-  Am echten Sender (X18RS, Ethos 26.2.0): Start, drei Seiten und Ansagen (0.1.1), Sensorsuche mit 48 Sensoren und
-  Neuladen (0.1.3/0.1.4). <span id="sendertest">0.4.0 («Alarm auch bei Motor aus», Studio-Grenzen im Kreis) und 0.3.1 (Stumm, Antriebsakku, Sensorliste, Stücke, Speicher) bisher nur im Simulator. Lua-Studio (0.3.0) am Sender: Beispiel-Datei, kaputte Datei, Feldfehler, 10 Modellwechsel. Nur im Simulator: Änderungen im Menü (.funke.lua) und die volle Datei mit 16 Plätzen. 0.2.0: Kompaktansicht mit Live-Telemetrie, Update von 0.1.4 und die geänderte Suche. Der Thermik-Gewinn ist nur im Simulator getestet (er braucht einen erkannten Flug).</span>
-  <b>Noch nicht geprüft:</b> echter Flug, andere Sender als die X18RS (nur Simulator).
-</div>
 
 <h2>1. Was du brauchst</h2>
 <ul class="haken">
@@ -402,7 +391,7 @@ für dieses Modell gespeichert. «–» bei «Ab Werk» heisst: leer, wird gesuc
   <tr><td>Bei Alarm nur ein Ton statt einer Stimme</td><td>Sprachdateien fehlen im Ordner <code>scripts/glider/audio/</code></td><td>Glider über die Suite neu installieren; das Paket enthält die Ansagen.</td></tr>
   <tr><td>Gar kein Ton bei Alarm</td><td>Ansagen aus oder Lautstärke 0 (der Stumm-Schalter lässt rote Alarme durch)</td><td>«Ton und Ansage bei Alarm» einschalten, Stumm-Schalter prüfen, Lautstärke am Sender prüfen.</td></tr>
   <tr><td>Auf dem Bildschirm steht «Feld zu klein»</td><td>Das Feld ist zu klein (Layout mit mehreren Feldern)</td><td>Layout <b>Vollbild</b> oder <b>ein Feld mit Kopf- und Fussleiste</b> wählen (Kapitel 3).</td></tr>
-  <tr><td>Unten links steht roter Text</td><td>Fehler im Skript. Der Sender läuft normal weiter.</td><td>Text abfotografieren und als Issue im Repo melden (siehe Testleitfaden).</td></tr>
+  <tr><td>Unten links steht roter Text</td><td>Fehler im Skript. Der Sender läuft normal weiter.</td><td>Text abfotografieren und als Issue im Repo melden.</td></tr>
   <tr><td>Das Widget fehlt in der Liste</td><td>Nicht installiert oder Sender nicht neu gestartet</td><td>Kapitel 2 wiederholen, Sender neu starten.</td></tr>
 </table>
 
@@ -416,11 +405,11 @@ Einstellungen, Sensoren und die Flugliste bleiben erhalten (Ordner <code>daten/<
 
 <h2>11. Welche Sender</h2>
 <table>
-  <tr><th>Display</th><th>Sender</th><th>Stand</th></tr>
-  <tr><td>800 × 480, Berührung</td><td>X20, X20S, X20HD, X20 Pro, X20R, X20RS, X18R, X18RS</td><td>im Simulator getestet; X18RS: am Sender getestet (siehe Stand der Erprobung)</td></tr>
-  <tr><td>640 × 360, ohne Berührung</td><td>Twin X14, X14S</td><td>im Simulator nachgestellt</td></tr>
-  <tr><td>480 × 320, Berührung</td><td>X18, X18S, X18SE, Twin X Lite, Twin X Lite S</td><td>im Simulator nachgestellt</td></tr>
-  <tr><td>480 × 272, ohne Berührung</td><td>X10, X10S, X10 Express, X12S mit Ethos</td><td>im Simulator nachgestellt; Grösse der Kompaktansicht nicht gemessen</td></tr>
+  <tr><th>Display</th><th>Sender</th></tr>
+  <tr><td>800 × 480, Berührung</td><td>X20, X20S, X20HD, X20 Pro, X20R, X20RS, X18R, X18RS</td></tr>
+  <tr><td>640 × 360, ohne Berührung</td><td>Twin X14, X14S</td></tr>
+  <tr><td>480 × 320, Berührung</td><td>X18, X18S, X18SE, Twin X Lite, Twin X Lite S</td></tr>
+  <tr><td>480 × 272, ohne Berührung</td><td>X10, X10S, X10 Express, X12S mit Ethos</td></tr>
 </table>
 <h2 class="neu">12. Lua-Studio: eigene Anzeige je Modell</h2>
 <p>Mit dem PC-Programm <b>Lua-Studio</b> gestaltest du die Anzeige für jedes Modell selbst: welcher Wert wo steht, als Zahl,

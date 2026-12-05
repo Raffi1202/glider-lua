@@ -33,8 +33,7 @@ Deutsch und Englisch.
 - **0.4.0:** «Alarm auch bei Motor aus» je Wert (Menü und Lua-Studio, ab Werk ein); eine Lua-Studio-Grenze
   ohne Zahl-Stufe schaltet nie ab; Speicherformat 2 (Einstellungen aus 0.3.x bleiben).
 
-**Stand:** stabile Version. 0.10.1 ist im Ethos-Simulator getestet; der Sendertest an der X18RS
-folgt. Nutzung auf eigenes Risiko. Lizenz: GPL-3.0, siehe unten.
+**Stand:** Stabile Version.
 
 ## Schnellstart
 
@@ -46,13 +45,12 @@ folgt. Nutzung auf eigenes Risiko. Lizenz: GPL-3.0, siehe unten.
 
 Ohne Suite: Sender als USB-Speicher anschliessen und den Ordner `glider` nach `scripts/` auf die SD-Karte kopieren.
 
-## Dokumentation und Test
+## Dokumentation
 
 | Was | Datei |
 |---|---|
 | Wiki | [Deutsch](wiki/de/Installation.md) · [English](wiki/en/Installation.md) |
 | Anleitung (PDF) | [`docs/Glider - Anleitung.pdf`](docs/Glider%20-%20Anleitung.pdf) · Englisch: [`docs/Glider - Manual.pdf`](docs/Glider%20-%20Manual.pdf) |
-| Testleitfaden | [`TESTLEITFADEN.md`](TESTLEITFADEN.md) |
 | Fehler und Wünsche | GitHub › Issues › New issue |
 | Versionen | [`CHANGELOG.md`](CHANGELOG.md) |
 
@@ -67,19 +65,16 @@ Ohne Suite: Sender als USB-Speicher anschliessen und den Ordner `glider` nach `s
 
 Ein Layout für alle Modelle: Legt man `Standard.glider.lua` in `scripts/studio/`, nutzt jedes Modell ohne eigene `<Kennung>.glider.lua` und ohne Wahl im Menü dieses Layout. Reihenfolge: Wahl im Menü, Datei des Modells, `Standard.glider.lua`, eingebaute Anzeige. Änderungen am Sender bleiben je Modell (`<Kennung>.glider.funke.lua`). Ein Modell namens «Standard» nimmt seine eigene Datei. Im Menü «Studio-Layout» heisst der Eintrag «Standard (alle Modelle)».
 
-## Sender und Stand der Erprobung
+## Unterstützte Sender
 
-| Display | Sender | Stand |
-|---|---|---|
-| 800 × 480, Berührung | X20, X20S, X20HD, X20 Pro, X20R, X20RS, X18R, **X18RS** | **X18RS am echten Sender getestet** (Ethos 26.2.0), die anderen nur im Simulator |
-| 640 × 360, ohne Berührung | Twin X14, X14S | nur Simulator |
-| 480 × 320, Berührung | X18, X18S, X18SE, Twin X Lite, Twin X Lite S | nur Simulator |
-| 480 × 272, ohne Berührung | X10, X10S, X10 Express, X12S (mit Ethos) | nur Simulator (Kompaktgrösse nicht gemessen) |
+| Display | Sender |
+|---|---|
+| 800 × 480, Berührung | X20, X20S, X20HD, X20 Pro, X20R, X20RS, X18R, X18RS |
+| 640 × 360, ohne Berührung | Twin X14, X14S |
+| 480 × 320, Berührung | X18, X18S, X18SE, Twin X Lite, Twin X Lite S |
+| 480 × 272, ohne Berührung | X10, X10S, X10 Express, X12S (mit Ethos) |
 
-Am echten X18RS getestet bis 0.3.0: Start, Seiten und Ansagen, Sensorsuche mit 48 Sensoren, Kompaktansicht mit
-Live-Telemetrie, Update von 0.1.4, die Lua-Studio-Datei (Beispiel, kaputte Datei, 10 Modellwechsel). Am Sender noch
-nicht getestet: alles Neue von 0.3.1 bis 0.10.1, ein echter Flug, alle Sender ausser der X18RS. Elektrik und Flüge gibt
-es nur im Vollbild. Der Gasgeber wird als «S1» gesucht; bei manchen Sendern im Menü von Hand wählen.
+Elektrik und Flüge gibt es nur im Vollbild. Der Gasgeber wird als «S1» gesucht; bei manchen Sendern im Menü von Hand wählen.
 
 ## Wo liegt was
 

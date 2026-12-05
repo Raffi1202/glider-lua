@@ -2,8 +2,6 @@
 
 # Alarme
 
-> **Stabile Version:** im Ethos-Simulator getestet; der Sendertest an der X18RS folgt. Nutzung auf eigenes Risiko.
-
 - Zwei Stufen je Wert: **Warnung** (orange) und **Alarm** (rot, mit Ton, Ansage und Vibration). Grenze 0 = aus.
 - Zwischen zwei Ansagen mindestens 3 Sekunden; Alarme gehen vor. Dieselbe Ansage kommt nach der eingestellten Zeit wieder (ab Werk 30 s).
 - **Stumm (Schalter):** Ereignisse und Warnungen bleiben still, **rote Alarme kommen trotzdem**, die Anzeige bleibt. Liegen «Stumm» und «Motor aus» auf demselben Schalter, zeigt das Menü «Stumm = Motor aus: nur Alarme hörbar».

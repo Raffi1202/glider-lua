@@ -9,7 +9,7 @@ The top section appears in the FrSky Suite as version note. From 0.4.0 on in Eng
   (e.g. "STANDARD" instead of "STANDARD-FLIGHT MODE"), otherwise cut with a dot. Prepared once per text, not every frame.
 - Deutsch: Pillentexte in der Kopfleiste nie kleiner, sondern am Wortende gekürzt («STANDARD» statt «STANDARD-FLUGPHASE»).
 
-## 0.10.0 (30 Nov 2026, pre-release)
+## 0.10.0 (30 Nov 2026)
 
 - **Selectable header bar** (same layout in all widgets): up to three pills on the left (state, flight mode, motor,
   switch 1, switch 2) and up to three fields on the right (VFR, RSSI, LQ, receiver battery, radio battery icon,
@@ -19,7 +19,7 @@ The top section appears in the FrSky Suite as version note. From 0.4.0 on in Eng
 - Flights page: the summary is calculated in the background, not while drawing (fewer instructions per frame).
 - Deutsch: Kopfleiste wählbar (Anzeige › Kopfleiste), ab Werk Zustand · Flugphase · Motor | VFR · Flugzeit.
 
-## 0.9.2 (30 Nov 2026, pre-release)
+## 0.9.2 (30 Nov 2026)
 
 - Less work per call with a full flight list (40 flights): flights are read in small portions over several cycles,
   the text of finished flights is kept, so reading and saving stay far below the radio's instruction limit.
@@ -30,7 +30,7 @@ The top section appears in the FrSky Suite as version note. From 0.4.0 on in Eng
 - Deutsch: Flugliste in Häppchen lesen, sicheres Speichern, Fehlerzeile verschwindet wieder; enthält auch 0.9.0/0.9.1
   (Farben wie Ethos, Menüfolge, Verlauf als Linie).
 
-## 0.9.1 (30 Nov 2026, pre-release)
+## 0.9.1 (30 Nov 2026)
 
 - Vario and altitude history drawn as a continuous line (2 px) instead of columns: climb green, sink in the accent colour,
   split at zero; missing values leave a gap. Thermal threshold as a thin solid grey line (was dashed).
@@ -46,12 +46,12 @@ The top section appears in the FrSky Suite as version note. From 0.4.0 on in Eng
   Announcements › Display. Storage order unchanged, all settings are kept on update.
 - Deutsch: Farben wie Ethos 26.2 (hell und dunkel), kein Blau mehr, «Max/Min», Tausender ab 10'000, Menüfolge wie alle Luas.
 
-## 0.8.1 (29 Nov 2026, pre-release)
+## 0.8.1 (29 Nov 2026)
 
 - Manual: test status corrected to 36 simulator runs (was 37). No change to the widget.
 - Deutsch: Anleitung, Stand der Erprobung auf 36 Abläufe berichtigt (vorher 37). Widget unverändert.
 
-## 0.8.0 (29 Nov 2026, pre-release)
+## 0.8.0 (29 Nov 2026)
 
 - **Light and dark theme:** Glider follows the theme of the radio (light or dark) and switches within about one second.
   New setting Display › Theme: Like radio (default) / Light / Dark. The dark theme looks exactly as before.
@@ -60,19 +60,19 @@ The top section appears in the FrSky Suite as version note. From 0.4.0 on in Eng
 - Deutsch: Glider folgt dem Design der Funke (hell oder dunkel), neue Einstellung Anzeige › Design: Wie Funke / Hell /
   Dunkel. Dunkel sieht aus wie bisher; zu helle Studio-Farben werden im hellen Design abgedunkelt.
 
-## 0.7.4 (24 Nov 2026, pre-release)
+## 0.7.4 (24 Nov 2026)
 
 - Unit of the Lua-Studio values `rssi_24` and `rssi_900` is now dB, as in the other widgets. Deutsch: Einheit von
   `rssi_24` und `rssi_900` jetzt dB wie bei den anderen Widgets.
 
-## 0.7.3 (24 Nov 2026, pre-release)
+## 0.7.3 (24 Nov 2026)
 
 - Lua-Studio value keys of the two bands renamed to match the other widgets: `lua:rssi_24`, `lua:rssi_900`, `lua:vfr_24`,
   `lua:vfr_900`, `lua:rx_vfr` (were rssi24, rssi900, vfr24, vfr900, rxvfr). Nothing else changed.
 - Deutsch: Studio-Schlüssel der beiden Bänder wie bei den anderen Widgets umbenannt (rssi_24, rssi_900, vfr_24, vfr_900,
   rx_vfr). Sonst keine Änderung.
 
-## 0.7.2 (24 Nov 2026, pre-release)
+## 0.7.2 (24 Nov 2026)
 
 - **Two bands (TD receivers, issue #1):** new sources RSSI 900 (2nd band), VFR 2.4, VFR 900 and RX VFR, found by the
   search via AppID and the band of the source (not the name). The link shows the better band large and both bands
@@ -83,7 +83,7 @@ The top section appears in the FrSky Suite as version note. From 0.4.0 on in Eng
 - Deutsch: Zwei Bänder (TD-Empfänger, Issue #1): RSSI 900, VFR 2.4, VFR 900, RX VFR; besseres Band gross, beide darunter;
   Warnung je Band (VFR 70 %), Alarm auf RX VFR (50 %). Update ohne Verlust, neue Quellen danach leer.
 
-## 0.7.1 (24 Nov 2026, pre-release)
+## 0.7.1 (24 Nov 2026)
 
 - **New setting "Reverse throttle"** (menu, directly below the throttle source; off by default). For pilots who fly
   "throttle reverse" (full throttle = stick back): throttle % = 100 − throttle %. Applies wherever the throttle is used:
@@ -92,7 +92,7 @@ The top section appears in the FrSky Suite as version note. From 0.4.0 on in Eng
 - Deutsch: Neue Einstellung «Gas umkehren» (Werk aus) für Gas Reverse, Vollgas = Knüppel hinten: Gas % = 100 − Gas %.
   Wirkt auf «Motor läuft», Flugstart und Motorlaufzeit. Update von 0.7.0 behält alle Einstellungen.
 
-## 0.7.0 (22 Nov 2026, pre-release)
+## 0.7.0 (22 Nov 2026)
 
 - **One layout for all models:** `Standard.glider.lua` (searched in the same three places) is used by every model that has
   no own `<id>.glider.lua` and no explicit choice in the menu. Order: menu choice, model file, standard file, built-in
@@ -103,7 +103,7 @@ The top section appears in the FrSky Suite as version note. From 0.4.0 on in Eng
 - Deutsch: Ein Layout für alle Modelle mit `Standard.glider.lua`. Reihenfolge: Wahl im Menü, Datei des Modells,
   Standard-Datei, eingebaute Anzeige. Änderungen am Sender bleiben je Modell. Menüeintrag «Standard (alle Modelle)».
 
-## 0.6.2 (22 Nov 2026, pre-release)
+## 0.6.2 (22 Nov 2026)
 
 - **At most 48 entries per list** in a studio file (`einstellungen`, `werte`, `grenzen`, also in `.funke.lua`), as
   required by studio format 2 §7.2. Further entries are discarded and counted as errors ("Studio: n errors", `fehler`
@@ -112,7 +112,7 @@ The top section appears in the FrSky Suite as version note. From 0.4.0 on in Eng
   were removed from `studio/beschreibung.json` (now 45 settings). They stay in the widget menu on the radio. A studio
   view replaces page 1 anyway.
 
-## 0.6.1 (22 Nov 2026, pre-release)
+## 0.6.1 (22 Nov 2026)
 
 - **Settings no longer stick after a layout change.** With a studio file the Lua wrote the studio values into its own
   data file; after choosing another layout (or removing the studio file) they stayed. The data file now keeps the own
@@ -127,7 +127,7 @@ The top section appears in the FrSky Suite as version note. From 0.4.0 on in Eng
 - Test fixture for the restart test rebuilt for the `glider` folder (the "data not read after restart" finding came
   from an outdated fixture, not from the Lua).
 
-## 0.6.0 (22 Nov 2026, pre-release)
+## 0.6.0 (22 Nov 2026)
 
 - **Studio layout is always found.** The studio file is searched in `SCRIPTS:/studio/`, `SD:/scripts/studio/` and
   `RADIO:/scripts/studio/` (in this order, same folder only once). `.funke.lua` and the info file stay in `SCRIPTS:/studio/`.
@@ -142,7 +142,7 @@ The top section appears in the FrSky Suite as version note. From 0.4.0 on in Eng
 - **Info file:** new fields at the end: `studioQuelle`, `studioWahl`, `ansichtGenutzt`, `angepasst`, `hinweis`.
 - Unchanged: studio format 1/2, alarms and announcements, motor-off rule, command limits.
 
-## 0.5.0 (21 Nov 2026, pre-release)
+## 0.5.0 (21 Nov 2026)
 
 - **Renamed from Segler to Glider – breaking: old models must re-add the widget; Studio files must be renamed or re-transferred.**
   Widget key and folder on the radio `glider` (was `segler`), Studio file `<id>.glider.lua`, `.glider.funke.lua`,

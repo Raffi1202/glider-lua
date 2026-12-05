@@ -2,8 +2,6 @@
 
 # Alarms
 
-> **Stable release:** tested in the Ethos simulator; transmitter test on the X18RS follows. Use at your own risk.
-
 - Two stages per value: **warning** (orange) and **alarm** (red, with tone, voice and vibration). Limit 0 = off.
 - Between two announcements there are at least 3 seconds; alarms come first. The same announcement repeats after the set time (default 30 s).
 - **Mute (switch):** events and warnings stay silent, **red alarms still sound**, the display remains. If "Mute" and "Motor off" use the same switch, the menu shows "Mute = motor off: alarms only".

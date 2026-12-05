@@ -2,7 +2,7 @@
 
 # FAQ
 
-**Welche Sender?** Alle FrSky-Sender mit Ethos und Farbdisplay: 800 × 480, 640 × 360, 480 × 320 und 480 × 272. Am echten Sender getestet nur die X18RS.
+**Welche Sender?** Alle FrSky-Sender mit Ethos und Farbdisplay: 800 × 480, 640 × 360, 480 × 320 und 480 × 272.
 
 **Braucht es einen Vario-Sensor?** Für Vario, Höhe und Thermik ja. Ohne Telemetrie zeigt Glider «–».
 

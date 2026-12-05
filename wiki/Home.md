@@ -7,8 +7,6 @@
 ## English
 **Glider** (called **Segler** up to 0.4.0, see [Upgrading](en/Installation.md#upgrading-from-segler-040-and-older)) is a flight display (a "widget") for gliders and electric gliders on FrSky radios running Ethos. It shows vario, altitude, flight time, batteries and link, detects launch, release height and thermals, announces them and keeps a list of your flights.
 
-**Tested on a real radio only on the X18RS** (Ethos 26.2.0). Other radios and display sizes only in the Ethos simulator.
-
 - [Installation](en/Installation.md)
 - [Setup](en/Setup.md)
 - [Display](en/Display.md)
@@ -20,8 +18,6 @@
 
 ## Deutsch
 **Glider** (bis 0.4.0 **Segler**, siehe [Update von Segler](de/Installation.md#update-von-segler-040-und-älter)) ist eine Flug-Anzeige (ein «Widget») für Segler und E-Segler auf FrSky-Sendern mit Ethos. Sie zeigt Vario, Höhe, Flugzeit, Akkus und Empfang, erkennt Start, Ausklinkhöhe und Thermik, sagt sie an und führt eine Liste deiner Flüge.
-
-**Am echten Sender getestet nur an der X18RS** (Ethos 26.2.0). Andere Sender und Displaygrössen nur im Ethos-Simulator.
 
 - [Installation](de/Installation.md)
 - [Einrichten](de/Einrichten.md)

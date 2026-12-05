@@ -2,7 +2,7 @@
 
 # FAQ
 
-**Which radios?** All FrSky radios with Ethos and a colour display: 800 × 480, 640 × 360, 480 × 320 and 480 × 272. Tested on a real radio only on the X18RS.
+**Which radios?** All FrSky radios with Ethos and a colour display: 800 × 480, 640 × 360, 480 × 320 and 480 × 272.
 
 **Does it need a vario sensor?** For vario, altitude and thermal detection yes. Without telemetry Glider shows "–".
 

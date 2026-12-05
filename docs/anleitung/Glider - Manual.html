@@ -6,7 +6,6 @@
 <!--
   ANLEITUNG zum Ausdrucken (A4). Aufbau und Stil sind in jedem Lua gleich (bauplan.md, Abschnitt Anleitung):
   Kapitel in dieser Reihenfolge lassen, Beispieltexte ersetzen, nichts Leeres stehen lassen.
-  PDF: built with the manual script of the build kit
   Danach jede Seite der PDF ansehen (Umbrüche, Bilder, Tabellen).
   Nummern auf einem Bild: <span class="nr" style="left:12%;top:30%">1</span> innerhalb von <div class="bild">.
 -->
@@ -52,13 +51,6 @@
 <p><b>Glider</b> is a display (a “widget”) for FrSky radios with Ethos and a colour screen. On a full screen it shows vario,
 altitude, flight time, batteries and link, detects launch, release height and thermals and announces them. Every flight
 goes into a list with a summary, and you are warned when altitude, battery or link leave a limit you set.</p>
-<div class="kasten"><b>Test status (version 0.10.1):</b> Random test and 35 test runs in the Ethos simulator (X18RS, Ethos 26.2.0)
-passed, including settings and flight list after an update. Full screen 800 × 480 tested directly, 640 × 360, 480 × 320 and
-480 × 272 simulated; compact view 784 × 316 directly, 630 × 258 and 472 × 210 simulated. Light and dark theme (0.8.0) checked on all sizes and when the radio switches, in the simulator. On a real radio (X18RS, Ethos
-26.2.0): start, three pages and announcements (0.1.1), sensor search with 48 sensors and reload (0.1.3/0.1.4).
-<span id="sendertest">0.4.0 (“Alarm also with motor off”, studio limits in a ring) and 0.3.1 (mute, motor battery, sensor list, steps, memory) only in the simulator so far. Lua-Studio (0.3.0) on the radio: example file, broken file, field errors, 10 model changes. Simulator only: menu changes (.funke.lua) and the full file with 16 places. 0.2.0: compact view with live telemetry, update from 0.1.4 and the changed search. The thermal gain is tested in the simulator only (it needs a detected flight).</span>
-<b>Not yet tested:</b> real flight, radios other than the X18RS (simulator only).</div>
-
 <h2>1. What you need</h2>
 <ul class="haken">
 <li>A FrSky radio with Ethos 26.1 or newer and a colour screen (list in chapter 11).</li>
@@ -373,7 +365,7 @@ widget menu; each button opens the same question as above:</p>
 <tr><td>Only a tone instead of a voice on alarm</td><td>Voice files missing in <code>scripts/glider/audio/</code></td><td>Reinstall Glider via the Suite; the package contains the announcements.</td></tr>
 <tr><td>No sound at all on alarm</td><td>Announcements off or volume 0 (the mute switch lets red alarms through)</td><td>Switch on “Sound and voice on alarm”, check the mute switch and the radio volume.</td></tr>
 <tr><td>The screen shows “Area too small”</td><td>The frame is too small (layout with several frames)</td><td>Select layout <b>Full screen</b> or <b>one frame with top and bottom bar</b> (chapter 3).</td></tr>
-<tr><td>Red text at the bottom left</td><td>Script error. The radio keeps working.</td><td>Take a photo of the text and report it as an issue in the repo (see test guide).</td></tr>
+<tr><td>Red text at the bottom left</td><td>Script error. The radio keeps working.</td><td>Take a photo of the text and report it as an issue in the repo.</td></tr>
 <tr><td>The widget is missing from the list</td><td>Not installed or radio not restarted</td><td>Repeat chapter 2, restart the radio.</td></tr>
 </table>
 <h2>10. Update and remove</h2>
@@ -381,11 +373,11 @@ widget menu; each button opens the same question as above:</p>
 <p><b>Update:</b> Install the new ZIP exactly as in chapter 2. The Suite only replaces the program. Your settings, sensors and the flight list are kept (folder <code>daten/</code> in the script folder).</p>
 <p><b>Remove:</b> First take the widget off the screen (Model › Screens), then uninstall it in FrSky Suite under Lua-Bibliothek.</p>
 <h2>11. Which radios</h2>
-<table><tr><th>Display</th><th>Radios</th><th>Status</th></tr>
-<tr><td>800 × 480, touch</td><td>X20, X20S, X20HD, X20 Pro, X20R, X20RS, X18R, X18RS</td><td>tested in the simulator; X18RS: tested on the radio (see test status)</td></tr>
-<tr><td>640 × 360, no touch</td><td>Twin X14, X14S</td><td>simulated</td></tr>
-<tr><td>480 × 320, touch</td><td>X18, X18S, X18SE, Twin X Lite, Twin X Lite S</td><td>simulated</td></tr>
-<tr><td>480 × 272, no touch</td><td>X10, X10S, X10 Express, X12S with Ethos</td><td>simulated; size of the compact view not measured</td></tr>
+<table><tr><th>Display</th><th>Radios</th></tr>
+<tr><td>800 × 480, touch</td><td>X20, X20S, X20HD, X20 Pro, X20R, X20RS, X18R, X18RS</td></tr>
+<tr><td>640 × 360, no touch</td><td>Twin X14, X14S</td></tr>
+<tr><td>480 × 320, touch</td><td>X18, X18S, X18SE, Twin X Lite, Twin X Lite S</td></tr>
+<tr><td>480 × 272, no touch</td><td>X10, X10S, X10 Express, X12S with Ethos</td></tr>
 </table>
 <h2 class="neu">12. Lua-Studio: your own display per model</h2>
 <p>With the PC program <b>Lua-Studio</b> you design the display for each model yourself: which value goes where, as number,

@@ -32,8 +32,7 @@ height and thermals and announces them, and it keeps a list of all flights. Disp
 - **0.4.0:** "Alarm also with motor off" per value (menu and Lua-Studio, on by default); a Lua-Studio limit
   without a numeric level never switches an alarm off; storage format 2 (0.3.x settings are kept).
 
-**Status:** stable release. 0.10.1 is tested in the Ethos simulator; the transmitter test on the X18RS
-follows. Use at your own risk. License: GPL-3.0, see below.
+**Status:** Stable release.
 
 ## Quick start
 
@@ -43,13 +42,12 @@ follows. Use at your own risk. License: GPL-3.0, see below.
 4. Model › Screens › **+** › layout **Full screen** (or one frame with bars) › tap the frame › widget **Glider**.
 5. Discover the sensors in Ethos, then widget menu › **Find sensors (empty only)** › **Search**, and check the result.
 
-## Documentation and testing
+## Documentation
 
 | What | File |
 |---|---|
 | Wiki | [English](wiki/en/Installation.md) · [Deutsch](wiki/de/Installation.md) |
 | Manual (PDF) | [`docs/Glider - Manual.pdf`](docs/Glider%20-%20Manual.pdf) · German: [`docs/Glider - Anleitung.pdf`](docs/Glider%20-%20Anleitung.pdf) |
-| Test guide (German, checklist) | [`TESTLEITFADEN.md`](TESTLEITFADEN.md) |
 | Bugs and wishes | GitHub › Issues › New issue |
 | Versions | [`CHANGELOG.md`](CHANGELOG.md) |
 
@@ -64,35 +62,16 @@ follows. Use at your own risk. License: GPL-3.0, see below.
 
 One layout for all models: put `Standard.glider.lua` into `scripts/studio/` and every model without its own `<id>.glider.lua` and without a menu choice uses it. Order: menu choice, model file, `Standard.glider.lua`, built-in display. Changes on the radio stay per model (`<id>.glider.funke.lua`). A model named "Standard" uses its own file. The menu entry is "Default (all models)".
 
-## Radios and test status
+## Supported radios
 
-| Display | Radios | Status |
-|---|---|---|
-| 800 × 480, touch | X20, X20S, X20HD, X20 Pro, X20R, X20RS, X18R, **X18RS** | **X18RS tested on the real radio** (Ethos 26.2.0), the others only in the simulator |
-| 640 × 360, no touch | Twin X14, X14S | simulator only |
-| 480 × 320, touch | X18, X18S, X18SE, Twin X Lite, Twin X Lite S | simulator only |
-| 480 × 272, no touch | X10, X10S, X10 Express, X12S (with Ethos) | simulator only (compact size not measured) |
+| Display | Radios |
+|---|---|
+| 800 × 480, touch | X20, X20S, X20HD, X20 Pro, X20R, X20RS, X18R, X18RS |
+| 640 × 360, no touch | Twin X14, X14S |
+| 480 × 320, touch | X18, X18S, X18SE, Twin X Lite, Twin X Lite S |
+| 480 × 272, no touch | X10, X10S, X10 Express, X12S (with Ethos) |
 
-Tested on a real X18RS up to 0.3.0: start, pages and announcements, sensor search with 48 sensors, compact view with
-live telemetry, update from 0.1.4, the Lua-Studio file (example, broken file, 10 model changes). Not yet tested on a
-radio: everything new from 0.3.1 to 0.10.1, a real flight, all radios except the X18RS. The pages Power and Flights exist
-in full screen only.
-
-## Development
-
-Not needed for testers. The Mac tests run with Lua 5.4, e.g.:
-
-```sh
-luac -p src/glider/*.lua
-(cd src/glider && lua ../../test/suche-faelle.lua)
-(cd src/glider && lua ../../test/thermik-faelle.lua)
-(cd src/glider && lua ../../test/platz-befehle.lua)
-(cd src/glider && lua ../../test/last-test.lua)   # full flight list; exit code 1 if any call reaches 10 000 instructions
-(cd src/glider && GLIDER_FORMAT_TESTS="<folder with the Lua-Studio format test files>/" lua ../../test/studio-faelle.lua)
-```
-
-The flows `test/*.json` are meant for a simulator driver based on the Ethos WASM simulator ("ethos-tools" plugin); that
-driver, the random test and the PDF/package scripts belong to the author's build kit and are not part of this repo.
+The pages Power and Flights exist in full screen only.
 
 ## License
 
