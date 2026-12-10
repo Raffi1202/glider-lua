@@ -14,6 +14,8 @@
 
 Ohne Suite: Sender als USB-Speicher anschliessen und den Ordner `glider` aus dem Paket nach `scripts/` auf die SD-Karte kopieren.
 
+Aus dem Quellcode (ohne ZIP): den Ordner `src/glider` dieses Repos auf die SD-Karte nach `scripts/glider` kopieren, den Sender neu starten und das Widget **Glider** wählen (Modell › Bildschirme › **+** › Layout › Feld › Widget **Glider**).
+
 ## Auf einen Bildschirm legen
 Modell › Bildschirme › **+** › Layout **Vollbild** oder **ein Feld mit Kopf- und Fussleiste** › ins Feld tippen › Widget › **Glider**.
 

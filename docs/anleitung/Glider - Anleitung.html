@@ -112,7 +112,8 @@ Ordner <code>scripts</code> des Senders kopieren. Einen vorhandenen Ordner über
   <tr><th>Zeile im Menü</th><th>Was gehört hinein</th><th>Sucht automatisch nach</th></tr>
   <tr><td>Höhe</td><td>Höhe vom Vario in m</td><td>«Alt», nicht GPS</td></tr>
   <tr><td>Vario</td><td>Steigen und Sinken in m/s</td><td>«VSpd», «Vario»</td></tr>
-  <tr><td>Empfang (RSSI/LQ)</td><td>Empfangsqualität in %</td><td>«RSSI», «LQ»</td></tr>
+  <tr><td>RSSI/LQ (ohne VFR)</td><td>RSSI des Empfängers, wird in dB angezeigt, wenn es kein VFR gibt</td><td>«RSSI», «LQ»</td></tr>
+  <tr><td>VFR 2.4 / VFR 900 / RX VFR</td><td>VFR des Empfängers in %</td><td>VFR (0xF010), dann RX VFR (0xF011)</td></tr>
   <tr><td>Geschwindigkeit</td><td>Fahrt (nur für Kachel und Leiste)</td><td>«Speed», «GSpd», «ASpd»</td></tr>
   <tr><td>Akku 1 Sensor</td><td>Empfängerakku (ab Werk Rolle «Empfänger»)</td><td>«RxBt»</td></tr>
   <tr><td>Akku 2 Sensor</td><td>Antriebsakku (ab Werk Rolle «Antrieb»)</td><td>«VFAS», «LiPo», «Cels»</td></tr>
@@ -123,6 +124,11 @@ Ordner <code>scripts</code> des Senders kopieren. Einen vorhandenen Ordner über
   <tr><td>Gas (Geber oder Kanal)</td><td>Gasgeber, z. B. der Schieber links</td><td>«S1» (Schieber links)</td></tr>
   <tr><td>Höhe ansagen (Schalter)</td><td>Taster oder Schalter für die Höhenansage</td><td>Schalter <b>SG</b></td></tr>
 </table>
+<p><b>Empfang:</b> Die Suche nimmt zuerst VFR (0xF010), dann RX VFR (0xF011), sonst RSSI. Angezeigt wird VFR in %
+(«VFR 97 %»), ohne VFR der RSSI in dB («RSSI 80 dB»), überall gleich: Kachel, Seite 2, Kompaktansicht, Leisten, Kopfleiste
+und Ansage. Die Überschrift der Kachel bleibt «Empfang». Warnung und Alarm gelten für den angezeigten Wert (bei VFR in %).
+Hat die Suche RSSI eingetragen und erscheint später VFR, trägt das Lua VFR selbst nach (automatische Suche und
+«Sensoren suchen»). Eine von Hand gewählte RSSI-Quelle bleibt; dann weist du VFR ebenfalls von Hand zu.</p>
 <h3>Akku mit Zellensensor oder nur Gesamtspannung</h3>
 <p>Im Menü steht je Akku die Zeile «Akku 1 erkannt» mit «Zellensensor» oder «Gesamtspannung».
 Mit einem <b>Zellensensor</b> (z. B. FrSky FLVSS) misst das Widget jede Zelle und zeigt sie als Balken; es warnt nach der tiefsten Zelle.
@@ -256,7 +262,8 @@ der Sender sagt «Flug gespeichert». Flüge kürzer als «Kürzere Flüge wegla
 <p>Mit «Schleppkupplung», «Motor aus» oder «höchster Punkt» zählt nur diese eine Art. Die Höhe steht im orangen Balken,
 in der Kachel HÖHE und in der Flugliste; der Sender sagt «Ausklinkhöhe» und die Zahl.</p>
 <p><b>Thermik:</b> Steigt das Modell während «während» (3 s) mit mindestens «Ansage ab Steigen» (1,0 m/s) und läuft der
-Motor nicht, erscheint «THERMIK +1,4 m/s» und der Sender sagt «Thermik». Danach ist für «danach Ruhe» (30 s) still.</p>
+Motor nicht, erscheint «THERMIK +1,4 m/s» und der Sender sagt «Thermik». Danach ist für «danach Ruhe» (30 s) still.
+Beim Schleppen steigt das Modell oft schneller als die Schwelle: Die Thermik-Ansage kommt dann auch während des Schleppens (so gewollt, es gibt keine Unterdrückung). Willst du das nicht, stelle «Thermik ansagen» aus oder «Ansage ab Steigen» höher als die Schleppsteigrate.</p>
 <p><b>Thermik-Gewinn:</b> Ab dem Moment, in dem das Steigen begonnen hat, zählt das Widget die gewonnene Höhe und die Zeit,
 z. B. «+85 m 1:22» (grün, solange die Thermik läuft). Die Thermik endet, wenn das Mittel über 20 s unter 0 fällt oder der
 Motor läuft; der Wert bleibt bis zur nächsten Thermik stehen. Du siehst ihn in der Kompaktansicht und im Vollbild, wenn du
@@ -295,11 +302,12 @@ Knopf öffnet dieselbe Rückfrage wie oben:</p>
 für dieses Modell gespeichert. «–» bei «Ab Werk» heisst: leer, wird gesucht oder von Hand gewählt.</p>
 <table>
   <tr><th style="width:23mm">Gruppe</th><th style="width:47mm">Einstellung</th><th style="width:24mm">Ab Werk</th><th>Bereich und Wirkung</th></tr>
-  <tr><td>Modell</td><td>Modellart</td><td>Segler</td><td>Segler oder E-Segler. Nur E-Segler zeigt den Motor. Den Antriebsakku überwachen beide, sobald ein Sensor zugewiesen ist.</td></tr>
-  <tr><td rowspan="4">Sensoren</td><td>Höhe</td><td>–</td><td rowspan="4">Siehe Kapitel 4.</td></tr>
+  <tr><td rowspan="5">Sensoren</td><td>Höhe</td><td>–</td><td rowspan="4">Siehe Kapitel 4.</td></tr>
   <tr><td>Vario</td><td>–</td></tr>
-  <tr><td>Empfang (RSSI/LQ)</td><td>–</td></tr>
+  <tr><td>RSSI/LQ (ohne VFR)</td><td>–</td></tr>
   <tr><td>Geschwindigkeit</td><td>–</td></tr>
+  <tr><td>RSSI 900, VFR 2.4, VFR 900, RX VFR</td><td>– (sucht über AppID und Band)</td><td>Zweites Band bei TD-Empfängern: Anzeige beider Bänder, Warnung je Band (VFR Warnung unter, ab Werk 70 %), Alarm auf RX VFR (ab Werk 50 %).</td></tr>
+  <tr><td>Modell</td><td>Modellart</td><td>Segler</td><td>Segler oder E-Segler. Nur E-Segler zeigt den Motor. Den Antriebsakku überwachen beide, sobald ein Sensor zugewiesen ist.</td></tr>
   <tr><td rowspan="16">Akkus</td><td>Akku 1 / 2 / 3 Sensor</td><td>–</td><td>Spannungssensor oder Zellensensor des Akkus.</td></tr>
   <tr><td>Akku 1 / 2 / 3 ist</td><td>Empfänger / Antrieb / Akku</td><td>Rolle: Empfänger, Antrieb oder Akku. Bestimmt Platz, Text und Ansage.</td></tr>
   <tr><td>Akku 1 / 2 / 3 Zellen</td><td>automatisch</td><td>automatisch oder 1S bis 12S. Bei nur Gesamtspannung einstellen, z. B. 3S.</td></tr>
@@ -316,19 +324,12 @@ für dieses Modell gespeichert. «–» bei «Ab Werk» heisst: leer, wird gesuc
   <tr><td>Antrieb: Verbrauch</td><td>–</td><td>Verbrauchte mAh vom Regler.</td></tr>
   <tr><td>Antrieb: Strom</td><td>–</td><td>Strom vom Regler in A.</td></tr>
   <tr><td>Antrieb: Kapazität</td><td>0 mAh</td><td>0 bis 20000 mAh, Schritt 50. Für «Verbrauch + Kapazität», z. B. 2200 mAh.</td></tr>
-  <tr><td rowspan="6">Grenzwerte (0 = aus)</td><td>Höhe Warnung über</td><td>0 m</td><td>0 bis 2000 m, Schritt 10. Beispiel: 300 m.</td></tr>
-  <tr><td>Höhe Alarm über</td><td>0 m</td><td>0 bis 2000 m, Schritt 10. Beispiel: 400 m.</td></tr>
-  <tr><td>Antrieb % Warn. unter</td><td>30 %</td><td>0 bis 100 %.</td></tr>
-  <tr><td>Antrieb % Alarm unter</td><td>20 %</td><td>0 bis 100 %.</td></tr>
-  <tr><td>Empfang Warnung unter</td><td>0</td><td>0 bis 100. Beispiel: 50.</td></tr>
-  <tr><td>Empfang Alarm unter</td><td>0</td><td>0 bis 100. Beispiel: 35.</td></tr>
-  <tr><td rowspan="8">Startart und Ausklinkhöhe</td><td>Ausklinkhöhe aus</td><td>automatisch</td><td>automatisch, Schleppkupplung, Motor aus, höchster Punkt (Kapitel 7).</td></tr>
+  <tr><td rowspan="9">Startart und Ausklinkhöhe</td><td>Ausklinkhöhe aus</td><td>automatisch</td><td>automatisch, Schleppkupplung, Motor aus, höchster Punkt (Kapitel 7).</td></tr>
   <tr><td>Schleppkupplung</td><td>– (sucht SH)</td><td>Schalter der Schleppkupplung.</td></tr>
   <tr><td>Ausgeklinkt bei</td><td>unten</td><td>oben, Mitte, unten: Stellung, in der ausgeklinkt ist.</td></tr>
   <tr><td>Motor aus (Schalter)</td><td>– (sucht SF)</td><td>Schalter, der den Motor sperrt.</td></tr>
   <tr><td>Motor aus bei</td><td>oben</td><td>oben, Mitte, unten: Stellung, in der der Motor aus ist.</td></tr>
   <tr><td>Gas (Geber oder Kanal)</td><td>– (sucht S1)</td><td>Gasgeber oder Kanal.</td></tr>
-  <tr><td>RSSI 900, VFR 2.4, VFR 900, RX VFR</td><td>– (sucht über AppID und Band)</td><td>Zweites Band bei TD-Empfängern: Anzeige beider Bänder, Warnung je Band (VFR Warnung unter, ab Werk 70 %), Alarm auf RX VFR (ab Werk 50 %).</td></tr>
   <tr><td>Gas umkehren</td><td>aus</td><td>Für «Gas Reverse» (Vollgas = Knüppel hinten): Gas % = 100 − Gas %. Wirkt auf «Motor läuft», Flugstart und Motorlaufzeit.</td></tr>
   <tr><td>Motor läuft ab Gas</td><td>10 %</td><td>0 bis 100 %. Ab dieser Gasstellung gilt der Motor als laufend.</td></tr>
   <tr><td>Höchster Punkt nach Sinken</td><td>3 s</td><td>1 bis 10 s Sinken, bis der höchste Punkt als Ausklinkhöhe gilt.</td></tr>
@@ -339,14 +340,14 @@ für dieses Modell gespeichert. «–» bei «Ab Werk» heisst: leer, wird gesuc
   <tr><td rowspan="3">Thermik</td><td>Ansage ab Steigen</td><td>1,0 m/s</td><td>0,1 bis 5,0 m/s. Auch die dünne Linie im Verlauf.</td></tr>
   <tr><td>während</td><td>3 s</td><td>1 bis 10 s.</td></tr>
   <tr><td>danach Ruhe</td><td>30 s</td><td>10 bis 300 s, Schritt 5.</td></tr>
-  <tr><td rowspan="3">Schalter in der Statusleiste</td><td>Schalter 1 / 2</td><td>–</td><td>Schalter, dessen Stellung angezeigt wird.</td></tr>
-  <tr><td>Schalter 1 / 2 Name</td><td>leer</td><td>Text, höchstens 12 Zeichen, z. B. «Klappen».</td></tr>
-  <tr><td>Schalter 1 / 2 umkehren</td><td>aus</td><td>Ein: Anzeige umgekehrt.</td></tr>
-  <tr><td rowspan="5">Ansagen</td><td>Ausklinkhöhe ansagen</td><td>ein</td><td>«Ausklinkhöhe» + Zahl.</td></tr>
-  <tr><td>Thermik ansagen</td><td>ein</td><td>«Thermik».</td></tr>
-  <tr><td>Höhe ansagen (Schalter)</td><td>– (sucht SG)</td><td>Beim Umlegen: «Höhe» + Zahl.</td></tr>
-  <tr><td>Höhe ansagen alle</td><td>0 s</td><td>0 bis 600 s, Schritt 10 (0 = aus). Beispiel: 60 s.</td></tr>
-  <tr><td>Flugzeit ansagen alle</td><td>0 min</td><td>0 bis 30 min (0 = aus). «Flugzeit» + Minuten.</td></tr>
+  <tr><td rowspan="6">Grenzwerte (0 = aus)</td><td>Höhe Warnung über</td><td>0 m</td><td>0 bis 2000 m, Schritt 10. Beispiel: 300 m.</td></tr>
+  <tr><td>Höhe Alarm über</td><td>0 m</td><td>0 bis 2000 m, Schritt 10. Beispiel: 400 m.</td></tr>
+  <tr><td>Antrieb % Warn. unter</td><td>30 %</td><td>0 bis 100 %.</td></tr>
+  <tr><td>Antrieb % Alarm unter</td><td>20 %</td><td>0 bis 100 %.</td></tr>
+  <tr><td>Empfang Warnung unter</td><td>0</td><td>0 bis 100. Beispiel: 50.</td></tr>
+  <tr><td>Empfang Alarm unter</td><td>0</td><td>0 bis 100. Beispiel: 35. Gilt für den angezeigten Wert: VFR in %, ohne VFR RSSI in dB.</td></tr>
+  <tr><td>VFR Warnung unter (je Band)</td><td>70 %</td><td>0 bis 100 %.</td></tr>
+  <tr><td>RX VFR Alarm unter</td><td>50 %</td><td>0 bis 100 %.</td></tr>
   <tr><td rowspan="7">Warnungen</td><td>Ton und Ansage bei Alarm</td><td>ein</td><td>Aus: Alarme werden nur noch angezeigt.</td></tr>
   <tr><td>Warnung auch ansagen</td><td>aus</td><td>Ein: Auch die orange Warnung wird angesagt.</td></tr>
   <tr><td>Wert mit ansagen</td><td>ein</td><td>Nach dem Text folgt die Zahl, z. B. «18 Prozent».</td></tr>
@@ -361,7 +362,15 @@ für dieses Modell gespeichert. «–» bei «Ab Werk» heisst: leer, wird gesuc
   <tr><td>Akku 2 Zelle</td><td>ein</td></tr>
   <tr><td>Akku 3 Zelle</td><td>ein</td></tr>
   <tr><td>Zellenunterschied</td><td>ein</td></tr>
-  <tr><td rowspan="12">Anzeige</td><td>Sprache / Language</td><td>wie der Sender</td><td>wie der Sender, Deutsch, English. Gilt für Anzeige, Menü und Ansagen; das Menü wechselt beim nächsten Öffnen.</td></tr>
+  <tr><td rowspan="3">Schalter in der Statusleiste</td><td>Schalter 1 / 2</td><td>–</td><td>Schalter, dessen Stellung angezeigt wird.</td></tr>
+  <tr><td>Schalter 1 / 2 Name</td><td>leer</td><td>Text, höchstens 12 Zeichen, z. B. «Klappen».</td></tr>
+  <tr><td>Schalter 1 / 2 umkehren</td><td>aus</td><td>Ein: Anzeige umgekehrt.</td></tr>
+  <tr><td rowspan="5">Ansagen</td><td>Ausklinkhöhe ansagen</td><td>ein</td><td>«Ausklinkhöhe» + Zahl.</td></tr>
+  <tr><td>Thermik ansagen</td><td>ein</td><td>«Thermik».</td></tr>
+  <tr><td>Höhe ansagen (Schalter)</td><td>– (sucht SG)</td><td>Beim Umlegen: «Höhe» + Zahl.</td></tr>
+  <tr><td>Höhe ansagen alle</td><td>0 s</td><td>0 bis 600 s, Schritt 10 (0 = aus). Beispiel: 60 s.</td></tr>
+  <tr><td>Flugzeit ansagen alle</td><td>0 min</td><td>0 bis 30 min (0 = aus). «Flugzeit» + Minuten.</td></tr>
+  <tr><td rowspan="14">Anzeige</td><td>Sprache / Language</td><td>wie der Sender</td><td>wie der Sender, Deutsch, English. Gilt für Anzeige, Menü und Ansagen; das Menü wechselt beim nächsten Öffnen.</td></tr>
   <tr><td>Design</td><td>Wie Funke</td><td>Wie Funke, Hell, Dunkel. «Wie Funke» folgt dem Design der Funke (Kapitel 5).</td></tr>
   <tr><td>Startseite</td><td>1</td><td>1, 2 oder 3.</td></tr>
   <tr><td>Kachel 1</td><td>Vario</td><td rowspan="3">Vario, Höhe, Flugzeit, Antriebsakku, Empfängerakku, Empfang, Geschwindigkeit, Thermik-Gewinn.</td></tr>

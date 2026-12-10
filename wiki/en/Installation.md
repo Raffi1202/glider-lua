@@ -14,6 +14,8 @@
 
 Without the Suite: connect the radio as USB storage and copy the folder `glider` from the package to `scripts/` on the SD card.
 
+From the source code (without ZIP): copy the folder `src/glider` of this repository to the SD card as `scripts/glider`, restart the radio, then choose the widget **Glider** on a screen (Model › Screens › **+** › layout › frame › widget **Glider**).
+
 ## Put it on a screen
 Model › Screens › **+** › layout **Full screen** or **one frame with top and bottom bar** › tap the frame › Widget › **Glider**.
 In an even smaller frame Glider only shows "Area too small".

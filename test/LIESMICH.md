@@ -1,0 +1,57 @@
+# Tests Glider
+
+Alle Aufrufe im Repo-Ordner. Die Lua-Tests brauchen **Lua 5.4** (`lua`, z. B. `/opt/homebrew/opt/lua@5.4/bin/lua`) und laufen ohne Sender und ohne Simulator. Jeder Test endet mit «ERGEBNIS: kein Fehler» und Exit-Code 0.
+
+## Lua-Tests (Arbeitsordner `src/glider`)
+
+Aufruf: `cd src/glider && lua ../../test/<name>.lua`
+
+| Test | Zweck | Braucht |
+|---|---|---|
+| `last-test.lua` | Befehlsgrenze: wakeup, paint, configure je Aufruf unter 10'000 Befehlen (Lasttest) | nur Lua |
+| `platz-befehle.lua` | Befehle beim Zeichnen der Studio-Plätze (unter 5'000) | nur Lua |
+| `suche-faelle.lua` | automatische Sensorzuordnung (Sensoren, Instanzen, Rückfälle), Befehle je Suchschritt | nur Lua |
+| `empfang-faelle.lua` | Empfang: VFR in %, sonst RSSI in dB; Suche trägt VFR nach; Handwahl bleibt; Tiefstwert | nur Lua |
+| `schlepp-faelle.lua` | Schleppkupplung und «Höhe ansagen (Schalter)»: `false` bleibt `false`; Ausklinkhöhe | nur Lua |
+| `thermik-faelle.lua` | Thermik-Gewinn, Dauer, Ende | nur Lua |
+| `motoraus-faelle.lua` | «Alarm auch bei Motor aus», Grenzen, Empfangsalarm | nur Lua |
+| `gas-faelle.lua` | Gas umkehren, Motor läuft, Speicherreihenfolge | nur Lua |
+| `design-faelle.lua` | Hell/Dunkel-Design | nur Lua |
+| `studio-faelle.lua` | Lua-Studio-Datei (Format 1): Angriffsdateien, Grenzen, `.funke.lua`, Info-Datei, Befehle, Speicher | die Dateien in `test/format1-testdateien/` (liegen im Repo); mit der Umgebungsvariablen `GLIDER_FORMAT_TESTS=<Ordner>/` (mit `/` am Ende) lässt sich ein anderer Ordner nehmen |
+
+## Update-Test
+
+Zweck: Einstellungen, Sensoren und Flugliste mit der **letzten veröffentlichten Version** schreiben und mit der aktuellen Fassung lesen (Speicherformat nach Reihenfolge).
+
+Braucht einen **vollen Git-Clone mit Tags**. Aufruf im Repo-Ordner:
+
+```
+mkdir -p /tmp/glider-alt && git archive v0.10.1 src | tar -x -C /tmp/glider-alt
+lua test/update-test.lua /tmp/glider-alt/src/glider src/glider
+```
+
+(`v0.10.1` ist der letzte veröffentlichte Stand. Ist das Speicherformat der Vorversion niedriger als das aktuelle, gibt der Test «Rückweg entfällt» aus: die alte Fassung liest einen neueren Speicher bewusst nicht.)
+
+## Simulator-Abläufe `test/*.json` (Bilder der Doku)
+
+Zweck: Widget im Ethos-Simulator (X18RS/X20RS, Ethos 26.2) mit vorgegebenen Werten zeigen und Bilder ablegen (`docs/bilder-simulator/`).
+
+Die Ablaufdateien (`1-einbauen.json` … `63-menue-stumm-anders.json`) benutzen die Schritte `zustand`, `warte`, `drehe`, `widget`, `layout`, `ersetze` und `makro`. Das sind Schritte eines **eigenen Läufers, der nicht im Repo liegt**. Der mitgelieferte Treiber `test/simulator/sim.cjs` kennt nur `tipp`, `wisch`, `halte`, `taste`, `makro`, `bild`, `sichern`, `ende` und kann diese Dateien **nicht** abspielen. Die Dateien sind daher nur Beschreibung, wie die Doku-Bilder entstanden sind. Für eigene Abläufe mit dem Treiber siehe `test/simulator/LIESMICH.md`.
+
+Die Hilfsdatei `test/schneide.py` schneidet die Widget-Fläche aus einem 800x480-Simulatorbild (`python3 test/schneide.py docs/bilder-simulator test/stand-bilder/roh-*.png`).
+
+`test/30-suche-simulator.lua` ist ein Makro für den Simulator (legt Sensoren an und startet die Suche). Es gehört zu `30-suche-simulator.json`.
+
+## Simulator-Baukasten `test/simulator/`
+
+`sim.cjs` (fensterloser Ethos-Simulator mit Ablaufliste), `telemetrie.lua` (Telemetrie einspielen), `grundstand-X18RS/` (leere Funke). Braucht **Node.js 18+** und den Ethos-Simulator (WASM, gehört FrSky, wird nicht mitgeliefert). Einrichtung und Aufruf: `test/simulator/LIESMICH.md`.
+
+```
+node test/simulator/sim.cjs <ablauf.json>
+```
+
+Umgebungsvariablen: `ETHOS_SIM_JS` (Pfad zu `X18RS_EU.js`), `ETHOS_SIM_ABBILD` (Ordner einer Funke, z. B. `test/simulator/grundstand-X18RS`).
+
+## English (short)
+
+The Lua tests run with Lua 5.4 from `src/glider` (`lua ../../test/<name>.lua`), without a radio or simulator. `studio-faelle.lua` uses the files in `test/format1-testdateien/`. The update test needs a full git clone with tags (`git archive v0.10.1 src`). The JSON flows `test/*.json` need a runner that is not part of this repository; they only document how the manual images were made. `test/simulator/` is a small Node.js driver for the Ethos WASM simulator.

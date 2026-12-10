@@ -51,6 +51,17 @@ height and thermals and announces them, and it keeps a list of all flights. Disp
 | Bugs and wishes | GitHub › Issues › New issue |
 | Versions | [`CHANGELOG.md`](CHANGELOG.md) |
 
+From the source code (without ZIP): copy the folder `src/glider` of this repository to the SD card as `scripts/glider`, restart the radio, then choose the widget **Glider** on a screen (Model › Screens › **+** › layout › frame › widget **Glider**).
+
+## Link display (reception)
+
+The sensor search takes VFR (0xF010) first, then RX VFR (0xF011), otherwise RSSI. The display shows VFR in % (“VFR 97 %”); without VFR it shows the RSSI in dB (“RSSI 80 dB”): in the tile, page 2, compact view, bars, header bar and voice. The tile title stays “Link”. Warning and alarm limits apply to the shown value (VFR in %).
+If the search entered RSSI and VFR appears later, the Lua switches to VFR by itself (automatic search and “Find sensors”). A source you chose by hand in the menu stays.
+
+## Tests
+
+Test cases, simulator driver and instructions: [`test/LIESMICH.md`](test/LIESMICH.md) (German, short English paragraph at the end). The Lua tests run on a computer with Lua 5.4 (`cd src/glider && lua ../../test/<name>.lua`).
+
 ## Studio layout not showing?
 
 1. Copy the file to `scripts/studio/` (SD card or radio memory, both work).

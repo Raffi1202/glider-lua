@@ -3,6 +3,17 @@
 The version number is in `src/glider/main.lua` (`local VERSION`). It is the same in the manual, the Suite package and here.
 The top section appears in the FrSky Suite as version note. From 0.4.0 on in English; older entries in German.
 
+## Unreleased
+
+- **Fix:** release by the tow-release switch was never detected (no release height, no announcement) and "Announce altitude (switch)" never fired: a switch that was "off" became `nil` instead of `false`, so the edge off -> on was missed. Now `false` stays `false`. The release height is the height at the moment of release.
+- **Link display:** the shown value is VFR in % ("VFR 97 %"), without VFR the RSSI in dB ("RSSI 80 dB"), the same in tile, page 2, compact view, bottom bar, header bar and voice. The tile title stays "Link". Warning and alarm limits apply to the shown value; the minimum value follows it. The Studio value "Link" shows "dB" without VFR.
+- **Link, automatic:** if the sensor search entered RSSI, it remembers that (saved, storage format 5, new value at the end) and adds VFR (0xF010, otherwise RX VFR 0xF011) later, in the automatic search and in "Find sensors". An RSSI source chosen by hand in the menu stays and is never replaced. Per field (2.4 and 900). Update from older versions without loss; going back to an older version needs the sensors assigned again.
+- The info file `scripts/studio/<id>.glider.info.json` lists the sensors after the sensor search (it stayed empty before).
+- Phase name in the tile "Flight time" no longer shortened with the prefix "Phase" (it was cut off).
+- Manual: menu order as in the radio, link rule, note on the thermal announcement during a tow (intended); README: install from the source code, tests.
+- Tests: new `test/schlepp-faelle.lua`, `test/empfang-faelle.lua`; test kit for the simulator in `test/simulator/`, test files in `test/format1-testdateien/`, instructions in `test/LIESMICH.md`.
+- Deutsch: Fehler behoben: Ausklinken per Schleppkupplung und «Höhe ansagen (Schalter)» wurden nie erkannt (aus wurde `nil` statt `false`). Empfang: «VFR 97 %», ohne VFR «RSSI 80 dB», überall gleich (Kachel, Seite 2, Kompaktansicht, Leiste, Kopfleiste, Ansage); die Suche trägt VFR später selbst nach, wenn sie RSSI eingetragen hat (gespeichert, Speicherformat 5); von Hand gewählte Quellen bleiben. Info-Datei mit Sensorliste nach der Suche. Phasenname nicht mehr abgeschnitten. Handbuch: Menüreihenfolge wie am Sender, Empfangsregel, Hinweis zur Thermik-Ansage beim Schleppen.
+
 ## 0.10.1 (30 Nov 2026, stable release)
 
 - Header bar pills always use the same font size. A text that does not fit is shortened to its first word

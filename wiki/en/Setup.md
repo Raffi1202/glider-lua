@@ -20,6 +20,11 @@ All menu items with their defaults are listed in the manual, chapter 8: [Manual 
 
 If you fly "throttle reverse" (full throttle = stick back), switch on **Reverse throttle** in the widget menu, directly below the throttle source. Glider then uses throttle % = 100 − throttle % for "motor runs", flight start and motor run time. Off by default.
 
+## Link display (reception)
+
+The sensor search takes VFR (0xF010) first, then RX VFR (0xF011), otherwise RSSI. The display shows VFR in % (“VFR 97 %”); without VFR it shows the RSSI in dB (“RSSI 80 dB”): in the tile, page 2, compact view, bars, header bar and voice. The tile title stays “Link”. Warning and alarm limits apply to the shown value (VFR in %).
+If the search entered RSSI and VFR appears later, the Lua switches to VFR by itself (automatic search and “Find sensors”). A source you chose by hand in the menu stays.
+
 ## Two bands (TD receivers, from 0.7.2)
 
 The sensor search finds RSSI 900, VFR 2.4, VFR 900 and RX VFR by AppID and band. Glider then shows the better band large and both below, warns per band (VFR below 70 %) and alarms on RX VFR below 50 %.

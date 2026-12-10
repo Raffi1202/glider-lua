@@ -20,6 +20,11 @@ Alle Einstellungen mit Werkwerten: Anleitung Kapitel 8, [Anleitung (PDF)](../../
 
 Wer «Gas Reverse» fliegt (Vollgas = Knüppel hinten), schaltet im Widget-Menü direkt unter dem Gasgeber **Gas umkehren** ein. Glider rechnet dann Gas % = 100 − Gas % für «Motor läuft», Flugstart und Motorlaufzeit. Ab Werk aus.
 
+## Empfang (Anzeige)
+
+Die Suche nimmt zuerst VFR (0xF010), dann RX VFR (0xF011), sonst RSSI. Angezeigt wird VFR in % («VFR 97 %»), ohne VFR der RSSI in dB («RSSI 80 dB»): in Kachel, Seite 2, Kompaktansicht, Leisten, Kopfleiste und Ansage. Die Überschrift der Kachel bleibt «Empfang». Grenzen und Alarme gelten für den angezeigten Wert (bei VFR in %).
+Hat die Suche RSSI eingetragen und erscheint später VFR, wechselt das Lua selbst auf VFR (automatische Suche und «Sensoren suchen»). Eine von Hand im Menü gewählte Quelle bleibt.
+
 ## Zwei Bänder (TD-Empfänger, ab 0.7.2)
 
 Die Sensorsuche findet RSSI 900, VFR 2.4, VFR 900 und RX VFR über AppID und Band. Glider zeigt dann das bessere Band gross und beide darunter, warnt je Band (VFR unter 70 %) und alarmiert auf RX VFR unter 50 %.
