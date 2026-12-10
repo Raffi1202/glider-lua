@@ -127,8 +127,8 @@ Ordner <code>scripts</code> des Senders kopieren. Einen vorhandenen Ordner über
 <p><b>Empfang:</b> Die Suche nimmt zuerst VFR (0xF010), dann RX VFR (0xF011), sonst RSSI. Angezeigt wird VFR in %
 («VFR 97 %»), ohne VFR der RSSI in dB («RSSI 80 dB»), überall gleich: Kachel, Seite 2, Kompaktansicht, Leisten, Kopfleiste
 und Ansage. Die Überschrift der Kachel bleibt «Empfang». Warnung und Alarm gelten für den angezeigten Wert (bei VFR in %).
-Hat die Suche RSSI eingetragen und erscheint später VFR, trägt das Lua VFR selbst nach (automatische Suche und
-«Sensoren suchen»). Eine von Hand gewählte RSSI-Quelle bleibt; dann weist du VFR ebenfalls von Hand zu.</p>
+Beim Einrichten und bei «Suchen» nimmt das Lua VFR statt eines von der Suche gesetzten RSSI; im Betrieb wechselt die Quelle nie.
+Eine von Hand gewählte RSSI-Quelle bleibt; dann weist du VFR ebenfalls von Hand zu.</p>
 <h3>Akku mit Zellensensor oder nur Gesamtspannung</h3>
 <p>Im Menü steht je Akku die Zeile «Akku 1 erkannt» mit «Zellensensor» oder «Gesamtspannung».
 Mit einem <b>Zellensensor</b> (z. B. FrSky FLVSS) misst das Widget jede Zelle und zeigt sie als Balken; es warnt nach der tiefsten Zelle.
@@ -391,7 +391,7 @@ für dieses Modell gespeichert. «–» bei «Ab Werk» heisst: leer, wird gesuc
   <tr><th>Was du siehst</th><th>Ursache</th><th>Was du tust</th></tr>
   <tr><td>Oben grau «KEINE DATEN», überall Striche</td><td>Keine Telemetrie</td><td>Modell einschalten. Prüfen, ob der Empfänger verbunden ist.</td></tr>
   <tr><td>Oben orange «TELEMETRIE WEG»</td><td>Die Telemetrie war da und ist ausgefallen</td><td>Empfänger und Abstand prüfen. Die Meldung geht 3 s nachdem wieder Werte kommen.</td></tr>
-  <tr><td>Ein einzelner Wert zeigt einen Strich</td><td>Sensor nicht zugewiesen oder liefert nichts</td><td>Menü › Sensoren bzw. Akkus: Zeile kontrollieren (Kapitel 4).</td></tr>
+  <tr><td>Ein einzelner Wert zeigt einen Strich</td><td>Sensor nicht zugewiesen, liefert nichts oder wurde in Ethos gelöscht (dann leert das Lua das Feld, im Menü steht «---»)</td><td>Menü › Sensoren bzw. Akkus: Zeile kontrollieren (Kapitel 4). Nach dem Löschen oder neuen Suchen von Sensoren «Suchen» drücken: die Suche füllt die leeren Felder wieder.</td></tr>
   <tr><td>«Zellenzahl einstellen» in der Akku-Kachel</td><td>Nur Gesamtspannung, Zellenzahl auf «automatisch»</td><td>Menü › Akkus › «Akku 1 Zellen» auf die richtige Zahl stellen, z. B. 3S.</td></tr>
   <tr><td>Flugzeit läuft nicht, keine Flüge in der Liste</td><td>Höhe fehlt oder Flug kürzer als 30 s</td><td>Sensor «Höhe» prüfen; «Kürzere Flüge weglassen» kleiner stellen.</td></tr>
   <tr><td>Ausklinkhöhe bleibt «–»</td><td>Schalter nicht zugewiesen oder falsche Stellung</td><td>«Schleppkupplung» und «Ausgeklinkt bei» bzw. «Motor aus (Schalter)» prüfen.</td></tr>

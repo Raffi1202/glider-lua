@@ -56,7 +56,7 @@ From the source code (without ZIP): copy the folder `src/glider` of this reposit
 ## Link display (reception)
 
 The sensor search takes VFR (0xF010) first, then RX VFR (0xF011), otherwise RSSI. The display shows VFR in % (“VFR 97 %”); without VFR it shows the RSSI in dB (“RSSI 80 dB”): in the tile, page 2, compact view, bars, header bar and voice. The tile title stays “Link”. Warning and alarm limits apply to the shown value (VFR in %).
-If the search entered RSSI and VFR appears later, the Lua switches to VFR by itself (automatic search and “Find sensors”). A source you chose by hand in the menu stays.
+When setting up and on “Search”, the Lua takes VFR instead of an RSSI set by the search; during operation the source never changes. A source you chose by hand in the menu stays.
 
 ## Tests
 

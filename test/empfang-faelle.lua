@@ -1,5 +1,5 @@
 -- Empfang (Entscheid 2026-12-10): VFR in % wenn vorhanden, sonst RSSI in dB; die Suche trägt RSSI mit Merker ein und
--- ersetzt es später durch VFR (0xF010, sonst 0xF011); von Hand gewählte Quellen bleiben. Ohne Simulator.
+-- nimmt beim Einrichten und bei «Suchen» VFR (0xF010, sonst 0xF011); im Betrieb wechselt die Quelle nie; von Hand gewählte Quellen bleiben. Ohne Simulator.
 -- Aufruf im Skriptordner: cd src/glider && /opt/homebrew/opt/lua@5.4/bin/lua ../../test/empfang-faelle.lua
 UNIT_PERCENT, UNIT_MILLIAMPERE_HOUR, UNIT_AMPERE, UNIT_VOLT, UNIT_METER, UNIT_METER_PER_SECOND, UNIT_DB = 13, 14, 2, 1, 9, 10, 20
 CATEGORY_TELEMETRY_SENSOR = 1
@@ -19,7 +19,7 @@ local HOEHE = sensor("Alt", 0x0100, 4, UNIT_METER, 10)
 
 local K = assert(loadfile("kern.lua"))()
 local suche = assert(loadfile("suche.lua"))()
-local vfrOffen, lesen = assert(K._vfrOffen), assert(K._lesen)
+local lesen = assert(K._lesen)
 local fehler = 0
 local function fall(titel, gut, info)
   print((gut and "OK      " or "FEHLER  ") .. titel .. (info and ("  (" .. info .. ")") or ""))
@@ -43,24 +43,37 @@ local w = neu()
 sucheLauf(w, "auto", { RSSI, VFR, HOEHE })
 fall("erste Suche: RSSI und VFR eingetragen, Merker gesetzt", w.cfg.rssi == RSSI and w.cfg.vfr == VFR and w.autoR1 == true)
 
--- 2. Erste Suche nur mit RSSI, später erscheint VFR: Nachsuche trägt VFR ein, RSSI bleibt, sonst nichts
+-- 2. Im Betrieb wechselt die Quelle nie: die Hintergrundsuche («hinter») füllt nur leere Felder und ersetzt kein RSSI
 w = neu()
 sucheLauf(w, "auto", { RSSI, HOEHE })
-fall("erste Suche ohne VFR: nur RSSI, Merker gesetzt, Nachsuche offen", w.cfg.rssi == RSSI and w.cfg.vfr == nil and w.autoR1 == true and vfrOffen(w))
-w.cfg.hoehe = nil                                     -- die Nachsuche rührt andere Felder nicht an
-local n = sucheLauf(w, "vfr", { RSSI, VFR, RXVFR, HOEHE })
-fall("VFR erscheint: Nachsuche trägt VFR (0xF010) und RX VFR ein", w.cfg.vfr == VFR and w.cfg.rxvfr == RXVFR and n == 2, "n=" .. tostring(n))
-fall("Nachsuche lässt Höhe in Ruhe, Nachsuche danach beendet", w.cfg.hoehe == nil and not vfrOffen(w))
+fall("erste Suche ohne VFR: nur RSSI, Merker gesetzt", w.cfg.rssi == RSSI and w.cfg.vfr == nil and w.autoR1 == true)
+local hohe = w.cfg.hoehe
+w.cfg.hoehe = nil                                     -- die Hintergrundsuche füllt leere Felder (Höhe) ...
+local n = sucheLauf(w, "hinter", { RSSI, VFR, RXVFR, HOEHE })
+fall("Hintergrundsuche, RSSI mit Merker, VFR erscheint: Feld bleibt RSSI, VFR nicht eingetragen",
+  w.cfg.rssi == RSSI and w.cfg.vfr == nil and w.cfg.rxvfr == nil and w.autoR1 == true)
+fall("Hintergrundsuche füllt dennoch leere Felder (Höhe)", w.cfg.hoehe == HOEHE and hohe == HOEHE)
+n = sucheLauf(w, "menue", { RSSI, VFR, RXVFR, HOEHE })
+fall("«Suchen» im Menü: VFR (0xF010) und RX VFR werden eingetragen", w.cfg.vfr == VFR and w.cfg.rxvfr == RXVFR and n == 2, "n=" .. tostring(n))
 w = neu({ rssi = RSSI }) w.autoR1 = true
-n = sucheLauf(w, "vfr", { RSSI, RXVFR })
-fall("nur RX VFR (0xF011) da: RX VFR wird eingetragen", w.cfg.rxvfr == RXVFR and w.cfg.vfr == nil)
+n = sucheLauf(w, "menue", { RSSI, RXVFR })
+fall("«Suchen», nur RX VFR (0xF011) da: RX VFR wird eingetragen", w.cfg.rxvfr == RXVFR and w.cfg.vfr == nil)
+-- leeres RSSI-Feld: die Hintergrundsuche trägt RSSI und VFR ein (Füllen ist erlaubt)
+w = neu()
+sucheLauf(w, "hinter", { RSSI, VFR, HOEHE })
+fall("Hintergrundsuche bei leerem RSSI-Feld: RSSI und VFR eingetragen", w.cfg.rssi == RSSI and w.cfg.vfr == VFR)
+-- Hintergrundsuche belegt nie eine belegte Quelle
+w = neu({ hoehe = HOEHE, vfr = VFR }) w.autoR1 = false
+local V2 = sensor("VFR", 0xF010, 3, UNIT_PERCENT, 50)
+sucheLauf(w, "hinter", { HOEHE, VFR, V2, RSSI })
+fall("Hintergrundsuche ersetzt keine belegte Quelle (VFR bleibt)", w.cfg.vfr == VFR and w.cfg.hoehe == HOEHE)
 
 -- 3. Von Hand gewählte RSSI-Quelle (Merker gelöscht): auch «Sensoren suchen» trägt kein VFR ein
 w = neu({ rssi = RSSI }) w.autoR1 = false
 n = sucheLauf(w, "menue", { RSSI, VFR, RXVFR })
-fall("RSSI von Hand: kein VFR eingetragen (Menüsuche)", w.cfg.vfr == nil and w.cfg.rxvfr == nil and not vfrOffen(w))
-n = sucheLauf(w, "vfr", { RSSI, VFR })
-fall("RSSI von Hand: Nachsuche trägt nichts ein", w.cfg.vfr == nil)
+fall("RSSI von Hand: kein VFR eingetragen (Menüsuche)", w.cfg.vfr == nil and w.cfg.rxvfr == nil)
+n = sucheLauf(w, "hinter", { RSSI, VFR })
+fall("RSSI von Hand: Hintergrundsuche trägt nichts ein", w.cfg.vfr == nil)
 
 -- 4. Kein RSSI vorhanden, nur VFR: VFR wird eingetragen
 w = neu()
@@ -72,7 +85,7 @@ local R9 = sensor("RSSI", 0xF101, 1, UNIT_DB, 70)
 local V9 = sensor("VFR", 0xF010, 1, UNIT_PERCENT, 95)
 w = neu({ rssi = RSSI, rssi2 = R9 }) w.autoR1, w.autoR2 = true, false
 for _, s in ipairs({ R9, V9 }) do s.band = function(x) return x == R9 or x == V9 and 1 or 0 end end
-sucheLauf(w, "vfr", { RSSI, VFR, R9, V9 })
+sucheLauf(w, "menue", { RSSI, VFR, R9, V9 })
 fall("zwei Felder: 2.4 automatisch -> VFR 2.4 ja, 900 von Hand -> VFR 900 nein", w.cfg.vfr ~= nil and w.cfg.vfr2 == nil,
   "vfr=" .. tostring(w.cfg.vfr and w.cfg.vfr._n) .. " vfr2=" .. tostring(w.cfg.vfr2 and w.cfg.vfr2._n))
 

@@ -334,13 +334,13 @@ function K.neu()
     seite = 1, ziele = {}, nZiele = 0,
     dauer = {}, liste = {}, flug = nil,
     ak = { {}, {}, {} }, akMin = {}, ring = {}, vl = {}, vlN = 0, anQ = {},
-    gelesen = false, autoOffen = true, version = K.VERSION, name = K.NAME, lAb = 0,
+    gelesen = false, autoOffen = true, ersteEinr = true, version = K.VERSION, name = K.NAME, lAb = 0,
     sdAuf = true, fenster = {}, zs = {}, gst = {}, wert = wertVon, zustandVon = zustandVon,
   }
   -- Datei des Modells gleich beim Anlegen lesen: Ethos ruft read() nur, wenn im Widget-Speicher schon etwas steht
   -- (gemessen im Simulator 26.2.0). read() liest später alles noch einmal, ohne etwas doppelt anzuhängen.
   local ok, g = pcall(F.lies, w, true)
-  if ok and g then w.gelesen, w.autoOffen = true, false end
+  if ok and g then w.gelesen, w.autoOffen, w.ersteEinr = true, false, false end
   grenzen(w)
   w.seite = clamp(w.cfg.startSeite or 1, 1, SEITEN)
   if CATEGORY_SYSTEM_EVENT and SYSTEM_EVENT_TELEMETRY_ACTIVE then
@@ -1096,16 +1096,6 @@ local function schreibeDatei(w, now)
   end
 end
 
--- Empfang (Entscheid 2026-12-10): hat die Suche RSSI eingetragen (Merker) und fehlt das zugehörige VFR, wird später
--- nach VFR gesucht (0xF010, sonst 0xF011); sobald es da ist, zeigt das Lua VFR statt RSSI.
-local function vfrOffen(w)
-  local c = w.cfg
-  if w.nVfr and w.nVfr > 12 then return false end
-  return (w.autoR1 == true and c.rssi ~= nil and c.vfr == nil and c.rxvfr == nil)
-    or (w.autoR2 == true and c.rssi2 ~= nil and c.vfr2 == nil)
-end
-K._vfrOffen = vfrOffen      -- für test/empfang-faelle.lua
-
 -- Ein Schritt der Sensorsuche; am Ende Hinweis und Grenzen neu.
 local function sucheSchritt(w, now)
   if w.sucheFn == nil then
@@ -1137,13 +1127,11 @@ local function sucheSchritt(w, now)
       if okS and S and S.infoSensoren then pcall(S.infoSensoren, w) end
     end
   end
-  if w.sucheQuelle == "auto" then
+  if w.sucheQuelle == "auto" or w.sucheQuelle == "hinter" then
     if n > 0 then
       hinweis(w, string.format(w.T.autoSuche, tostring(n)), now)
-      w.autoOffen = false
+      w.autoOffen, w.ersteEinr = false, false
     end
-  elseif w.sucheQuelle == "vfr" then
-    if n > 0 then hinweis(w, string.format(w.T.neuSuche, tostring(n)), now) end
   else
     hinweis(w, string.format(w.T.neuSuche, tostring(n)), now)
   end
@@ -1224,12 +1212,7 @@ function K.wecke(w)
     elseif w.autoOffen and w.v.tele and not (TEST and (TEST.v or TEST.ohne or TEST.tele ~= nil)) and now - (w.tAuto or -100) >= 5 then
       w.tAuto = now
       w.nAuto = (w.nAuto or 0) + 1
-      if w.nAuto > 10 then w.autoOffen = false else w.sucheAktiv, w.sucheQuelle, w.sz = true, "auto", nil end
-    elseif vfrOffen(w) and w.v.tele and not (TEST and (TEST.v or TEST.ohne or TEST.tele ~= nil)) and now - (w.tVfr or -100) >= 10 then
-      -- RSSI stammt von der Suche, VFR fehlt noch: alle 10 s (höchstens 12 Mal je Start) nach VFR suchen
-      w.tVfr = now
-      w.nVfr = (w.nVfr or 0) + 1
-      if w.nVfr <= 12 then w.sucheAktiv, w.sucheQuelle, w.sz = true, "vfr", nil end
+      if w.nAuto > 10 then w.autoOffen = false else w.sucheAktiv, w.sucheQuelle, w.sz = true, w.ersteEinr and "auto" or "hinter", nil end
     end
   end
 
@@ -1608,7 +1591,7 @@ function K.lies(w)
   local vorher = w.studioWahl or ""
   w.gelesen = F.lies(w)
   if (w.studioWahl or "") ~= vorher and not w.sdAuf then w.sd, w.sdAuf, w.sz2, w.sdZeile = nil, true, nil, nil end
-  w.autoOffen = not w.gelesen
+  w.autoOffen, w.ersteEinr = not w.gelesen, not w.gelesen
   w.cfgEigen = nil                                 -- frisch gelesen: das sind die eigenen Werte
   studioAnwenden(w)                                -- Studio-Datei vor Widget-Speicher und daten/ (Abschnitt 9)
   grenzen(w)

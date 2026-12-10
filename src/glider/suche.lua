@@ -55,12 +55,10 @@ local function start(w)
       end
     end
   end
-  if w.sucheQuelle ~= "vfr" then                      -- die Nachsuche nach VFR lässt alles andere in Ruhe
-    nachName("swSchlepp", { "SH" })
-    nachName("swMotor", { "SF" })
-    nachName("swHoehe", { "SG" })
-    nachName("gas", { "LS", "SL", "S1" })
-  end
+  nachName("swSchlepp", { "SH" })
+  nachName("swMotor", { "SF" })
+  nachName("swHoehe", { "SG" })
+  nachName("gas", { "LS", "SL", "S1" })
   if not (system.getSources and CATEGORY_TELEMETRY_SENSOR) then return false end
   local ok, liste = pcall(system.getSources, CATEGORY_TELEMETRY_SENSOR)
   if not ok or type(liste) ~= "table" then return false end
@@ -188,18 +186,27 @@ end
 -- Zuweisen (letzter Schritt)
 local function weise(w, z)
   local c = w.cfg
-  -- Empfang (Entscheid 2026-12-10): VFR ersetzt RSSI, wenn RSSI von der Suche eingetragen wurde (Merker autoR1/autoR2,
-  -- gespeichert). Von Hand gewählte RSSI-Quellen bleiben, dann trägt die Suche kein VFR dazu.
-  local nurVfr = w.sucheQuelle == "vfr"
+  -- Empfang (Entscheid 2026-12-10, Korrektur 3): Im Betrieb wechselt die Quelle nie. Nur beim Einrichten («auto» =
+  -- erste Suche eines neuen Modells) und bei «Suchen» im Menü («menue») nimmt das Lua VFR statt eines von der Suche
+  -- gesetzten RSSI (Merker autoR1/autoR2, gespeichert). Von Hand gewählte RSSI-Quellen bleiben immer.
+  -- Jede andere Suche («hinter», Hintergrundsuche) füllt nur leere Felder und trägt VFR nur ein, wenn das
+  -- zugehörige RSSI-Feld zu Beginn leer war.
+  local beimEinrichten = w.sucheQuelle == "auto" or w.sucheQuelle == "menue"
+  local rssiLeer, rssi2Leer = c.rssi == nil, c.rssi2 == nil
   local function vfrErlaubt(feld)
-    if feld == "vfr" or feld == "rxvfr" then return w.autoR1 == true or c.rssi == nil end
-    if feld == "vfr2" then return w.autoR2 == true or c.rssi2 == nil end
+    if feld == "vfr" or feld == "rxvfr" then
+      if beimEinrichten then return w.autoR1 == true or c.rssi == nil end
+      return rssiLeer
+    end
+    if feld == "vfr2" then
+      if beimEinrichten then return w.autoR2 == true or c.rssi2 == nil end
+      return rssi2Leer
+    end
     return true
   end
   local function setze(feld, s, anzahl)
     if feld == nil or c[feld] ~= nil or s.vergeben then return false end
     if not vfrErlaubt(feld) then return false end
-    if nurVfr and feld ~= "vfr" and feld ~= "vfr2" and feld ~= "rxvfr" then return false end
     if feld == "rssi" then w.autoR1 = true elseif feld == "rssi2" then w.autoR2 = true end
     c[feld] = s.q
     s.vergeben = true

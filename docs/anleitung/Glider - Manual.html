@@ -120,7 +120,7 @@ model name and radio battery at the top (chapter 5, “Compact view”).</li>
 <p><b>Link:</b> The search takes VFR (0xF010) first, then RX VFR (0xF011), otherwise RSSI. The shown value is VFR in %
 (“VFR 97 %”), without VFR the RSSI in dB (“RSSI 80 dB”), the same everywhere: tile, page 2, compact view, bars, header bar
 and voice. The tile title stays “Link”. Warning and alarm apply to the shown value (VFR in %).
-If the search entered RSSI and VFR appears later, the Lua adds VFR by itself (automatic search and “Find sensors”).
+When setting up and on “Search”, the Lua takes VFR instead of an RSSI set by the search; during operation the source never changes.
 An RSSI source chosen by hand stays; then assign VFR by hand as well.</p>
 <h3>Battery with cell sensor or total voltage only</h3>
 <p>For each battery the menu shows the line “Battery 1 detected” with “cell sensor” or “total voltage”.
@@ -366,7 +366,7 @@ widget menu; each button opens the same question as above:</p>
 <table><tr><th>What you see</th><th>Cause</th><th>What to do</th></tr>
 <tr><td>Grey “NO DATA” at the top, dashes everywhere</td><td>No telemetry</td><td>Power up the model. Check the receiver is bound.</td></tr>
 <tr><td>Orange “TELEMETRY LOST” at the top</td><td>Telemetry was present and is lost</td><td>Check receiver and distance. The message goes 3 s after values return.</td></tr>
-<tr><td>A single value shows a dash</td><td>Sensor not assigned or not sending</td><td>Menu › Sensors or Batteries: check the line (chapter 4).</td></tr>
+<tr><td>A single value shows a dash</td><td>Sensor not assigned, not sending, or deleted in Ethos (then the Lua empties the field and the menu shows “---”)</td><td>Menu › Sensors or Batteries: check the line (chapter 4). After sensors were deleted or rediscovered press “Search”: the search fills the empty fields again.</td></tr>
 <tr><td>“Set cell count” in the battery tile</td><td>Total voltage only, cell count “automatic”</td><td>Menu › Batteries › set “Battery 1 cells” to the right count, e.g. 3S.</td></tr>
 <tr><td>Flight time does not run, no flights in the list</td><td>Altitude missing or flight shorter than 30 s</td><td>Check sensor “Altitude”; lower “Skip flights shorter”.</td></tr>
 <tr><td>Release height stays “–”</td><td>Switch not assigned or wrong position</td><td>Check “Tow release” and “Released at” or “Motor off (switch)”.</td></tr>
