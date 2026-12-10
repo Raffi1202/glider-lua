@@ -64,12 +64,28 @@ local function gut(v)
   return v
 end
 
+-- Gelöschter Sensor (gemessen im Ethos-Simulator 26.2.0): eine gemerkte Quelle, deren Sensor gelöscht wurde, meldet
+-- name() == "---", appId() == nil und value() == 0. Bis die gedrosselte Löschprüfung das Feld leert, gilt so eine
+-- Quelle sofort als «kein Wert» (nil): keine Ansage, kein Alarm. Die Namensprüfung läuft nur bei Wert 0 (billig).
+-- Ein neu eingetragener Sensor (Suche) liefert vor dem ersten Rahmen ebenfalls 0: NEU_S Sekunden lang gilt dort 0 nicht.
+local NEU_S = 3
+local NEUQ = setmetatable({}, { __mode = "k" })       -- Quelle -> Zeit der Zuweisung durch die Suche
+local function ohneWert(q)
+  if q.name ~= nil then
+    local okN, n = pcall(q.name, q)
+    if okN and n == "---" then return true end
+  end
+  local t = NEUQ[q]
+  return t ~= nil and os.clock() - t < NEU_S
+end
+
 -- Wert einer Quelle als Zahl, sonst nil. Optionen (einzelne Zelle) nur als Tabelle (gemessen 26.1.2).
 local function zahl(q, opt)
   if q == nil then return nil end
   local ok, v
   if opt ~= nil then ok, v = pcall(q.value, q, { options = opt }) else ok, v = pcall(q.value, q) end
   if not ok then return nil end
+  if v == 0 and ohneWert(q) then return nil end
   return gut(v)
 end
 
@@ -88,6 +104,7 @@ local function gasProzent(c, p)
   return p
 end
 K._gasProzent = gasProzent      -- für test/gas-faelle.lua
+K._zahl, K._neuQ = zahl, NEUQ      -- für test/live-faelle.lua
 
 local function prozent(q)
   local v = zahl(q)
@@ -326,6 +343,17 @@ local function studioHinweis(w, now)
   if #t > 0 then w.sdHinweis, w.sdHinweisBis = table.concat(t, "  |  "), now + HINWEIS_S w.sdHinweis0 = w.sdHinweis end
 end
 
+-- Telemetriefelder (nur diese prüft die Löschprüfung; Schalter, Geber und Kanäle nie)
+local TELE_FELDER = { "hoehe", "vario", "rssi", "rssi2", "vfr", "vfr2", "rxvfr", "speed", "a1", "a2", "a3",
+  "aProz", "aMah", "aStrom" }
+-- true, wenn kein einziges Telemetriefeld eine Quelle hat (neues Widget auf einem Modell mit Datendatei)
+local function sensorenLeer(w)
+  for _, f in ipairs(TELE_FELDER) do
+    if w.cfg[f] ~= nil then return false end
+  end
+  return true
+end
+
 function K.neu()
   local F = lade("felder.lua")
   local w = {
@@ -340,7 +368,12 @@ function K.neu()
   -- Datei des Modells gleich beim Anlegen lesen: Ethos ruft read() nur, wenn im Widget-Speicher schon etwas steht
   -- (gemessen im Simulator 26.2.0). read() liest später alles noch einmal, ohne etwas doppelt anzuhängen.
   local ok, g = pcall(F.lies, w, true)
-  if ok and g then w.gelesen, w.autoOffen, w.ersteEinr = true, false, false end
+  if ok and g then
+    w.gelesen, w.autoOffen, w.ersteEinr = true, false, false
+    -- Neues Widget auf einem Modell mit Datendatei: Einstellungen kommen aus der Datei, Quellen nicht (sie liegen im
+    -- Widget-Speicher). Sind alle Sensorfelder leer, füllt die Hintergrundsuche sie (nur leere Felder).
+    if sensorenLeer(w) then w.autoOffen = true end
+  end
   grenzen(w)
   w.seite = clamp(w.cfg.startSeite or 1, 1, SEITEN)
   if CATEGORY_SYSTEM_EVENT and SYSTEM_EVENT_TELEMETRY_ACTIVE then
@@ -438,6 +471,19 @@ local function liesAkku(a, q, S, tele)
   if a.summe == nil or a.summe <= 0 then a.summe = summe end
 end
 
+-- Empfangssensor mit AppID 0xF010 (VFR) oder 0xF011 (RX VFR) im Feld «RSSI» (z. B. von Hand gewählt): sein Wert ist VFR
+-- in %, auch wenn der Sensor keine Einheit % hat. Die AppID wird je Quelle einmal gelesen.
+local function vfrQuelle(w, q)
+  if w.vfrQ ~= q then
+    w.vfrQ, w.vfrQJa = q, false
+    if q.appId ~= nil then
+      local ok, id = pcall(q.appId, q)
+      w.vfrQJa = ok and (id == 0xF010 or id == 0xF011)
+    end
+  end
+  return w.vfrQJa
+end
+
 -- Werte lesen. Ohne Telemetrie gibt es keine Werte (nil = Strich in der Anzeige).
 local function lesen(w)
   local c, v = w.cfg, w.v
@@ -488,6 +534,10 @@ local function lesen(w)
   v.vfr24, v.vfr900, v.rxvfr = nil, nil, nil
   if band and t then v.vfr24, v.vfr900, v.rxvfr = zahl(c.vfr), zahl(c.vfr2), zahl(c.rxvfr) end
   if v.vfr900 == 0 and r9 == nil then v.vfr900 = nil end
+  if t and c.rssi and v.rssi ~= nil and vfrQuelle(w, c.rssi) then     -- VFR im Feld RSSI: als VFR zählen, nicht als dB
+    if v.vfr24 == nil and v.vfr900 == nil and v.rxvfr == nil then v.vfr24 = v.rssi end
+    v.rssi = nil
+  end
   if TEST and TEST.band then                        -- Testhaken: Werte beider Bänder vorgeben (Simulator ohne Telemetrie)
     r9 = TEST.band.rssi900
     for k, x in pairs(TEST.band) do v[k] = x end
@@ -611,7 +661,14 @@ local function thermik(w, c, v, h, now, dt)
   end
   if th and th.an then
     if h and th.h0 == nil then th.h0, th.t0 = h, now end              -- Höhe fehlte am Anfang
-    if h and (th.gew == nil or h - th.h0 > th.gew) then th.gew, th.dauer = h - th.h0, now - th.t0 end
+    if h then                                                         -- Gewinn ist der höchste Stand, nie negativ
+      local gw = h - th.h0
+      if th.gew == nil then
+        if gw > 0 then th.gew, th.dauer = gw, now - th.t0 else th.gew, th.dauer = 0, 0 end
+      elseif gw > th.gew then
+        th.gew, th.dauer = gw, now - th.t0
+      end
+    end
     if v.vs ~= nil and v.vs >= ab then th.sink = 0 elseif v.vs == nil or v.vs < ab * 0.5 then th.sink = th.sink + dt end
     if v.laeuft or th.sink >= TH_AUS then th.an = false end
   end
@@ -834,20 +891,21 @@ local function warnungen(w, now)
     st["a" .. i] = s
   end
 
-  -- 0.10.2: «Empfang» ist VFR, wenn vorhanden (Alarm wie bisher über vfA). Die Grenzen «Empfang Warnung/Alarm unter»
-  -- gelten dann für VFR; den Empfang-Alarm übernimmt bei VFR der VFR-Alarm (kein doppelter Alarm). Ab Werk aus.
+  -- «Empfang» ist VFR (in %), wenn vorhanden, sonst RSSI (in dB). Die Grenzen «Empfang Warnung/Alarm unter» gelten für
+  -- diesen angezeigten Wert, auch bei VFR. «RX VFR Alarm unter» (vfA) bleibt zusätzlich nur für VFR.
   local vf = v.vfrAlarm
   local re = vf or v.rssi
-  local ra = frei and not vf and g.rssiAlarm and re and re < g.rssiAlarm
+  local ra = frei and g.rssiAlarm and re and re < g.rssiAlarm
   local rw = frei and not ra and g.rssiWarn and re and re < g.rssiWarn
   local sR = still("rMot")
   STILL = sR
   local einhRe = vf and UNIT_PERCENT or (UNIT_DB or UNIT_PERCENT)   -- Ansage: VFR in %, RSSI in dB
-  if melde(w, now, "rA", 2, ra and not sR, T.empfangSchwach, "empfang_alarm", v.rssi and floor(v.rssi + 0.5), einhRe, 0) then st.rssi = 2
+  if melde(w, now, "rA", 2, ra and not sR, T.empfangSchwach, "empfang_alarm", re and floor(re + 0.5), einhRe, 0) then st.rssi = 2
   elseif melde(w, now, "rW", 1, rw and not sR, T.empfangSchwach, "empfang_schwach", re and floor(re + 0.5), einhRe, 0) then st.rssi = 1
   elseif sR then st.rssi = farbe(ra, rw) end
   -- 0.7.2: Alarm auf RX VFR (ohne RX VFR das bessere VFR); Warnung je Band (VFR, ohne VFR die RSSI-Warnung)
-  local fa = frei and g.vfrA and v.vfrAlarm and v.vfrAlarm < g.vfrA
+  -- Liegt «Empfang Alarm» schon an (gleicher Wert, gleiche Meldung), kommt der VFR-Alarm nicht noch einmal dazu.
+  local fa = frei and g.vfrA and v.vfrAlarm and v.vfrAlarm < g.vfrA and not ra
   if melde(w, now, "vfA", 2, fa and not sR, T.empfangSchwach, "empfang_alarm", v.vfrAlarm and floor(v.vfrAlarm + 0.5), UNIT_PERCENT, 0) then st.rssi = 2 end
   if v.zweiBand then
     local function schwach(rs, vf)
@@ -964,7 +1022,8 @@ local function ansagen(w, now)
   local wahl = nil
   for i = 1, w.nAktiv do
     local m = w.aktiv[i]
-    if (m.stufe == 2 or (c.warnAnsage and not stumm)) and (m.tAns == nil or now - m.tAns >= w.g.pause)
+    -- Nachlauf (AUS_S) nach dem Ende der Ursache: nur Anzeige, kein Ton, keine Ansage, keine Haptik (m.weg gesetzt)
+    if m.weg == nil and (m.stufe == 2 or (c.warnAnsage and not stumm)) and (m.tAns == nil or now - m.tAns >= w.g.pause)
       and (wahl == nil or m.stufe > wahl.stufe) then
       wahl = m
     end
@@ -1100,8 +1159,6 @@ end
 -- wurde, meldet name() == "---" und appId() == nil (value() 0), auch wenn später ein gleichnamiger Sensor neu
 -- angelegt wird. Fehlt nur das Signal, bleibt name() erhalten: Telemetrieverlust leert nie ein Feld.
 -- Geprüft werden nur Telemetriesensoren (nicht Schalter, Geber, Kanäle), gedrosselt ein Feld je Prüfung.
-local TELE_FELDER = { "hoehe", "vario", "rssi", "rssi2", "vfr", "vfr2", "rxvfr", "speed", "a1", "a2", "a3",
-  "aProz", "aMah", "aStrom" }
 local function sensorGeloescht(q)
   if q == nil or q.name == nil then return false end
   local ok, n = pcall(q.name, q)
@@ -1117,6 +1174,11 @@ local function loeschPruefung(w)
   if c[feld] == nil or not sensorGeloescht(c[feld]) then return false end
   c[feld] = nil
   if feld == "rssi" then w.autoR1 = false elseif feld == "rssi2" then w.autoR2 = false end
+  -- Max/Min des geleerten Feldes zurücksetzen (sonst bliebe der Wert der alten Quelle stehen)
+  local ak = tonumber(feld:match("^a(%d)$"))
+  if ak and w.akMin then w.akMin[ak] = nil end
+  if feld == "rssi" or feld == "vfr" or feld == "vfr2" or feld == "rxvfr" then w.rssiMin, w.linkVfrAlt = nil, nil end
+  if feld == "speed" then w.speedMax = nil end
   w.dateiOffen = true                              -- Feld leer speichern
   if model and model.dirty then pcall(model.dirty) end
   w.autoOffen, w.nAuto = true, 0                   -- die Hintergrundsuche darf das leere Feld wieder füllen
@@ -1135,6 +1197,7 @@ local function sucheSchritt(w, now)
     end
     w.sucheFn = f
   end
+  w.neuQ = NEUQ                                     -- die Suche vermerkt neu eingetragene Quellen (erste Werte 0 gelten nicht)
   local ok, n = pcall(w.sucheFn, w)
   if not ok then
     print(tostring(w.name) .. ": Fehler in der Suche: " .. tostring(n))
@@ -1157,11 +1220,11 @@ local function sucheSchritt(w, now)
   end
   if w.sucheQuelle == "auto" or w.sucheQuelle == "hinter" then
     if n > 0 then
-      hinweis(w, string.format(w.T.autoSuche, tostring(n)), now)
+      hinweis(w, string.format(n == 1 and w.T.autoSuche1 or w.T.autoSuche, tostring(n)), now)
       w.autoOffen, w.ersteEinr = false, false
     end
   else
-    hinweis(w, string.format(w.T.neuSuche, tostring(n)), now)
+    hinweis(w, string.format(n == 1 and w.T.neuSuche1 or w.T.neuSuche, tostring(n)), now)
   end
 end
 
@@ -1624,6 +1687,7 @@ function K.lies(w)
   w.gelesen = F.lies(w)
   if (w.studioWahl or "") ~= vorher and not w.sdAuf then w.sd, w.sdAuf, w.sz2, w.sdZeile = nil, true, nil, nil end
   w.autoOffen, w.ersteEinr = not w.gelesen, not w.gelesen
+  if w.gelesen and sensorenLeer(w) then w.autoOffen, w.nAuto = true, 0 end
   w.cfgEigen = nil                                 -- frisch gelesen: das sind die eigenen Werte
   studioAnwenden(w)                                -- Studio-Datei vor Widget-Speicher und daten/ (Abschnitt 9)
   grenzen(w)

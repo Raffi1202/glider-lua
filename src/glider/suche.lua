@@ -11,12 +11,18 @@
 -- AppID-Bereich (16er-Block, unter 0x0100 und ab 0xF000 die AppID selbst) indiziert.
 -- Zwischenstand in w.sz; w.suchHinweis[feld] = { Anzahl, gewählter Name }.
 local SCHRITT = 4
+-- Felder mit Telemetriesensoren (wie TELE_FELDER in kern.lua)
+local FELDER = { "hoehe", "vario", "rssi", "rssi2", "vfr", "vfr2", "rxvfr", "speed", "a1", "a2", "a3", "aProz", "aMah", "aStrom" }
 
 local function rufe(q, f)
   if q == nil or q[f] == nil then return nil end
   local okf, v = pcall(q[f], q)
   if okf then return v end
   return nil
+end
+
+local function kenn(name, id, phys, teil)
+  return (type(name) == "string" and name or "") .. "|" .. tostring(id) .. "|" .. tostring(phys) .. "|" .. tostring(teil)
 end
 
 local function bereich(id)
@@ -53,6 +59,16 @@ local function start(w)
           return
         end
       end
+    end
+  end
+  -- Ein Sensor, der schon in einem Feld steht (von Hand oder früher gesetzt), wird keinem zweiten Feld zugewiesen
+  -- (z. B. «RSSI Link» in % als Antrieb-Akku-%). Gleich ist dieselbe Quelle oder die gleiche Kennung.
+  z.belegt, z.belegtQ = {}, {}
+  for _, f in ipairs(FELDER) do
+    local q = c[f]
+    if q ~= nil then
+      z.belegtQ[q] = true
+      z.belegt[kenn(rufe(q, "name"), rufe(q, "appId"), rufe(q, "physId"), rufe(q, "subId"))] = true
     end
   end
   nachName("swSchlepp", { "SH" })
@@ -149,6 +165,7 @@ local function lies(z)
     local s = { q = q, name = type(name) == "string" and name or "", id = rufe(q, "appId"), teil = rufe(q, "subId"),
       phys = rufe(q, "physId"), einheit = rufe(q, "unit") }
     local v = rufe(q, "value")
+    if z.belegtQ[q] or z.belegt[kenn(s.name, s.id, s.phys, s.teil)] then s.vergeben = true end
     s.wert = type(v) == "number" and v == v and v > -1e7 and v < 1e7
     s.key = schluessel(z, s.id, s.teil, s.einheit)
     -- Betaflight/INAV melden über «Kraftstoff» (0x0600) die verbrauchten mAh: nach der Einheit trennen
@@ -210,6 +227,7 @@ local function weise(w, z)
     if feld == "rssi" then w.autoR1 = true elseif feld == "rssi2" then w.autoR2 = true end
     c[feld] = s.q
     s.vergeben = true
+    if w.neuQ then w.neuQ[s.q] = os.clock() end      -- erste Werte 0 vor dem ersten Rahmen gelten nicht (kern.lua)
     z.n = z.n + 1
     if anzahl and anzahl > 1 then w.suchHinweis[feld] = { anzahl, s.name } end
     return true

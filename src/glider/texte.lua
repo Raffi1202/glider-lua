@@ -152,6 +152,8 @@ local TEXT = {
   flugGeloescht = { "Flug %s gelöscht", "Flight %s deleted" },
   zurueckgesetzt = { "Übersicht zurückgesetzt", "Summary reset" },
   autoSuche = { "%s Sensoren automatisch zugewiesen", "%s sensors assigned automatically" },
+  autoSuche1 = { "%s Sensor automatisch zugewiesen", "%s sensor assigned automatically" },
+  neuSuche1 = { "%s Sensor neu zugewiesen", "%s sensor newly assigned" },
   neuSuche = { "%s Sensoren neu zugewiesen", "%s sensors newly assigned" },
   -- Rückfragen
   resetTitel = { "Übersicht zurücksetzen?", "Reset summary?" },

@@ -22,7 +22,7 @@ Wer «Gas Reverse» fliegt (Vollgas = Knüppel hinten), schaltet im Widget-Menü
 
 ## Empfang (Anzeige)
 
-Die Suche nimmt zuerst VFR (0xF010), dann RX VFR (0xF011), sonst RSSI. Angezeigt wird VFR in % («VFR 97 %»), ohne VFR der RSSI in dB («RSSI 80 dB»): in Kachel, Seite 2, Kompaktansicht, Leisten, Kopfleiste und Ansage. Die Überschrift der Kachel bleibt «Empfang». Grenzen und Alarme gelten für den angezeigten Wert (bei VFR in %).
+Die Suche nimmt zuerst VFR (0xF010), dann RX VFR (0xF011), sonst RSSI. Angezeigt wird VFR in % («VFR 97 %»), ohne VFR der RSSI in dB («RSSI 80 dB»): in Kachel, Seite 2, Kompaktansicht, Leisten, Kopfleiste und Ansage. Die Überschrift der Kachel bleibt «Empfang». Grenzen und Alarme gelten für den angezeigten Wert (bei VFR in %): «Empfang Warnung unter» und «Empfang Alarm unter» wirken auch bei VFR, «RX VFR Alarm unter» ist eine zusätzliche Grenze nur für VFR (kein doppelter Alarm). Ein Sensor mit AppID 0xF010/0xF011 im Feld «RSSI» zählt als VFR in %, auch ohne Einheit %; ein Wert ausserhalb 0 bis 100 % erscheint als Strich.
 Beim Einrichten und bei «Suchen» nimmt das Lua VFR statt eines von der Suche gesetzten RSSI; im Betrieb wechselt die Quelle nie. Eine von Hand im Menü gewählte Quelle bleibt.
 
 ## Zwei Bänder (TD-Empfänger, ab 0.7.2)

@@ -4,7 +4,7 @@
 
 Full list: [CHANGELOG.md](../../CHANGELOG.md).
 
-- **Unreleased** – tow release and "Announce altitude (switch)" fixed; link shown as VFR in % (without VFR RSSI in dB); the link source never changes during operation; deleted sensors empty the field; info file lists sensors. Details: [CHANGELOG.md](../../CHANGELOG.md).
+- **Unreleased** – tow release and "Announce altitude (switch)" fixed; link shown as VFR in % (without VFR RSSI in dB); the link source never changes during operation; deleted sensors empty the field and no longer raise alarms; "Link alarm below" also works with VFR; info file lists sensors. Details: [CHANGELOG.md](../../CHANGELOG.md).
 - **0.9.2** – full flight list in portions (instruction limit), safe saving.
 - **0.9.1** – history as a continuous line, thin thermal threshold.
 - **0.9.0** – colours like Ethos 26.2, "Max/Min", thousands from 10 000, common menu order.

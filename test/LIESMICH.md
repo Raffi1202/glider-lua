@@ -13,6 +13,7 @@ Aufruf: `cd src/glider && lua ../../test/<name>.lua`
 | `suche-faelle.lua` | automatische Sensorzuordnung (Sensoren, Instanzen, Rückfälle), Befehle je Suchschritt | nur Lua |
 | `empfang-faelle.lua` | Empfang: VFR in %, sonst RSSI in dB; VFR nur beim Einrichten und bei «Suchen», Hintergrundsuche füllt nur leere Felder; Handwahl bleibt; Tiefstwert | nur Lua |
 | `loesch-faelle.lua` | Gelöschter Telemetriesensor leert das Feld (Quelle meldet «---»); Telemetrieverlust nie; Schalter/Geber unberührt; Suche füllt wieder | nur Lua |
+| `live-faelle.lua` | Korrekturen aus dem Live-Test: Empfang-Alarm bei VFR, gelöschter Sensor sofort «kein Wert», erste 0 nach Neuanlage, kein Ton im Nachlauf, Englisch, VFR an der AppID, Suche ohne doppelte Zuweisung, Thermik-Gewinn, Max/Min leeren | nur Lua |
 | `schlepp-faelle.lua` | Schleppkupplung und «Höhe ansagen (Schalter)»: `false` bleibt `false`; Ausklinkhöhe | nur Lua |
 | `thermik-faelle.lua` | Thermik-Gewinn, Dauer, Ende | nur Lua |
 | `motoraus-faelle.lua` | «Alarm auch bei Motor aus», Grenzen, Empfangsalarm | nur Lua |

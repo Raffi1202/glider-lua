@@ -22,7 +22,7 @@ If you fly "throttle reverse" (full throttle = stick back), switch on **Reverse 
 
 ## Link display (reception)
 
-The sensor search takes VFR (0xF010) first, then RX VFR (0xF011), otherwise RSSI. The display shows VFR in % (“VFR 97 %”); without VFR it shows the RSSI in dB (“RSSI 80 dB”): in the tile, page 2, compact view, bars, header bar and voice. The tile title stays “Link”. Warning and alarm limits apply to the shown value (VFR in %).
+The sensor search takes VFR (0xF010) first, then RX VFR (0xF011), otherwise RSSI. The display shows VFR in % (“VFR 97 %”); without VFR it shows the RSSI in dB (“RSSI 80 dB”): in the tile, page 2, compact view, bars, header bar and voice. The tile title stays “Link”. Warning and alarm limits apply to the shown value (VFR in %): "Link warning below" and "Link alarm below" also work with VFR, "RX VFR alarm below" is an extra limit for VFR only (no double alarm). A sensor with AppID 0xF010/0xF011 in the field "RSSI" counts as VFR in %, whatever unit it has; a value outside 0 to 100 % shows as a dash.
 When setting up and on “Search”, the Lua takes VFR instead of an RSSI set by the search; during operation the source never changes. A source you chose by hand in the menu stays.
 
 ## Two bands (TD receivers, from 0.7.2)

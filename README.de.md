@@ -41,7 +41,7 @@ Deutsch und Englisch.
 2. Sender per USB anschliessen, am Sender **Ethos Suite** wählen und auf dem Computer die **FrSky Suite** öffnen.
 3. Suite › **Lua-Bibliothek** › **Von lokaler ZIP installieren** › ZIP wählen. Danach den Sender neu starten.
 4. Modell › Bildschirme › **+** › Layout **Vollbild** (oder ein Feld mit Leisten) › ins Feld tippen › Widget **Glider**.
-5. In Ethos die Sensoren suchen, dann Widget-Menü › **Sensoren suchen (nur leere)** › **Suchen** und das Ergebnis kontrollieren.
+5. In Ethos die Sensoren suchen, dann Widget-Menü › **Sensoren suchen (nur leere)** › **Suchen** und das Ergebnis kontrollieren. Hat das Modell schon eine Datendatei (z. B. Widget entfernt und neu eingesetzt) und sind alle Sensorfelder leer, füllt die automatische Suche sie von selbst, sobald Telemetrie läuft.
 
 Ohne Suite: Sender als USB-Speicher anschliessen und den Ordner `glider` nach `scripts/` auf die SD-Karte kopieren.
 
@@ -58,7 +58,7 @@ Aus dem Quellcode (ohne ZIP): den Ordner `src/glider` dieses Repos auf die SD-Ka
 
 ## Empfang (Anzeige)
 
-Die Suche nimmt zuerst VFR (0xF010), dann RX VFR (0xF011), sonst RSSI. Angezeigt wird VFR in % («VFR 97 %»), ohne VFR der RSSI in dB («RSSI 80 dB»): in Kachel, Seite 2, Kompaktansicht, Leisten, Kopfleiste und Ansage. Die Überschrift der Kachel bleibt «Empfang». Grenzen und Alarme gelten für den angezeigten Wert (bei VFR in %).
+Die Suche nimmt zuerst VFR (0xF010), dann RX VFR (0xF011), sonst RSSI. Angezeigt wird VFR in % («VFR 97 %»), ohne VFR der RSSI in dB («RSSI 80 dB»): in Kachel, Seite 2, Kompaktansicht, Leisten, Kopfleiste und Ansage. Die Überschrift der Kachel bleibt «Empfang». Grenzen und Alarme gelten für den angezeigten Wert (bei VFR in %): «Empfang Warnung unter» und «Empfang Alarm unter» wirken auch bei VFR, «RX VFR Alarm unter» ist eine zusätzliche Grenze nur für VFR (kein doppelter Alarm). Ein Sensor mit AppID 0xF010/0xF011 im Feld «RSSI» zählt als VFR in %, auch ohne Einheit %; ein Wert ausserhalb 0 bis 100 % erscheint als Strich.
 Beim Einrichten und bei «Suchen» nimmt das Lua VFR statt eines von der Suche gesetzten RSSI; im Betrieb wechselt die Quelle nie. Eine von Hand im Menü gewählte Quelle bleibt.
 
 ## Tests

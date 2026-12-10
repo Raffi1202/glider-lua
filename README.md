@@ -40,7 +40,7 @@ height and thermals and announces them, and it keeps a list of all flights. Disp
 2. Connect the radio by USB, choose **Ethos Suite** on the radio and open the **FrSky Suite** on the computer.
 3. Suite › **Lua library** › **Install from local ZIP** › choose the ZIP. Then restart the radio.
 4. Model › Screens › **+** › layout **Full screen** (or one frame with bars) › tap the frame › widget **Glider**.
-5. Discover the sensors in Ethos, then widget menu › **Find sensors (empty only)** › **Search**, and check the result.
+5. Discover the sensors in Ethos, then widget menu › **Find sensors (empty only)** › **Search**, and check the result. If the model already has a data file (for example the widget was removed and added again) and all sensor fields are empty, the automatic search fills them by itself as soon as telemetry runs.
 
 ## Documentation
 
@@ -55,7 +55,7 @@ From the source code (without ZIP): copy the folder `src/glider` of this reposit
 
 ## Link display (reception)
 
-The sensor search takes VFR (0xF010) first, then RX VFR (0xF011), otherwise RSSI. The display shows VFR in % (“VFR 97 %”); without VFR it shows the RSSI in dB (“RSSI 80 dB”): in the tile, page 2, compact view, bars, header bar and voice. The tile title stays “Link”. Warning and alarm limits apply to the shown value (VFR in %).
+The sensor search takes VFR (0xF010) first, then RX VFR (0xF011), otherwise RSSI. The display shows VFR in % (“VFR 97 %”); without VFR it shows the RSSI in dB (“RSSI 80 dB”): in the tile, page 2, compact view, bars, header bar and voice. The tile title stays “Link”. Warning and alarm limits apply to the shown value (VFR in %): "Link warning below" and "Link alarm below" also work with VFR, "RX VFR alarm below" is an extra limit for VFR only (no double alarm). A sensor with AppID 0xF010/0xF011 in the field "RSSI" counts as VFR in %, whatever unit it has; a value outside 0 to 100 % shows as a dash.
 When setting up and on “Search”, the Lua takes VFR instead of an RSSI set by the search; during operation the source never changes. A source you chose by hand in the menu stays.
 
 ## Tests
