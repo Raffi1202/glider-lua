@@ -42,7 +42,7 @@ M.gruppen = {
   { { "Sensoren", "Sensors" }, {
     { "hoehe", "q", { "Höhe", "Altitude" } },
     { "vario", "q", "Vario" },
-    { "rssi", "q", { "Empfang (RSSI/LQ)", "Link (RSSI/LQ)" } },
+    { "rssi", "q", { "RSSI/LQ (ohne VFR)", "RSSI/LQ (without VFR)" } },   -- 0.10.2: «Empfang» ist VFR, wenn vorhanden
     { "rssi2", "q", { "RSSI 900 (2. Band)", "RSSI 900 (2nd band)" } },   -- 0.7.2 (Issue #1): TD-Empfänger, zwei Bänder
     { "vfr", "q", "VFR 2.4" },
     { "vfr2", "q", { "VFR 900 (2. Band)", "VFR 900 (2nd band)" } },

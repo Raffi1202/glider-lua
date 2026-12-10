@@ -63,6 +63,16 @@ local vor = w.stufe
 w.v.motorSw = true
 lauf(w, 0.2)
 fall("e) laufender Empfangsalarm geht sofort, wenn der Motor aus ist", vor == 2 and w.stufe == 0 and w.v.st.rssi == 2)
+-- k) 0.10.2 Empfang = VFR: RSSI gut (90), VFR 35 (unter «Empfang Warnung» 40) -> Warnung auf VFR, kein RSSI-Alarm
+w = neu() w.v.rssi, w.v.vfrAlarm, w.v.motorSw = 90, 35, false
+lauf(w)
+fall("k) VFR 35 unter Empfang-Warnung 40: Warnung kommt", w.v.st.rssi == 1 and w.meld.rW and w.meld.rW.an)
+w = neu() w.v.rssi, w.v.vfrAlarm, w.v.motorSw = 20, 95, false
+lauf(w)
+fall("k2) RSSI 20, aber VFR 95: kein Empfangsalarm (Empfang ist VFR)", w.v.st.rssi == nil and not (w.meld.rA and w.meld.rA.an))
+w = neu() w.v.rssi, w.v.motorSw = 20, false
+lauf(w)
+fall("k3) ohne VFR: RSSI 20 unter Alarm 30 -> Alarm wie bisher", w.v.st.rssi == 2)
 -- g) Antriebsakku: Akku 2 Rolle Antrieb, 15 % (Alarm über pMot), Zelle 3,6 V (gut)
 local function antrieb(cfg, p, zelle)
   local x = neu(cfg)

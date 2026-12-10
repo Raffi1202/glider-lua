@@ -256,7 +256,7 @@ local LUAWERT = {
   akku1_zelle = function(w) return zelle(w, 1) end,
   akku2_zelle = function(w) return zelle(w, 2) end,
   akku3_zelle = function(w) return zelle(w, 3) end,
-  empfang = function(w) return w.v.rssi end,
+  empfang = function(w) return w.v.vfrAlarm or w.v.rssi end,   -- 0.10.2: VFR (RX VFR, sonst das bessere Band), sonst RSSI
   rssi_24 = function(w) return w.v.rssi24 end,
   rssi_900 = function(w) return w.v.rssi900 end,
   vfr_24 = function(w) return w.v.vfr24 end,
@@ -825,12 +825,16 @@ local function warnungen(w, now)
     st["a" .. i] = s
   end
 
-  local ra = frei and g.rssiAlarm and v.rssi and v.rssi < g.rssiAlarm
-  local rw = frei and not ra and g.rssiWarn and v.rssi and v.rssi < g.rssiWarn
+  -- 0.10.2: «Empfang» ist VFR, wenn vorhanden (Alarm wie bisher über vfA). Die Grenzen «Empfang Warnung/Alarm unter»
+  -- gelten dann für VFR; den Empfang-Alarm übernimmt bei VFR der VFR-Alarm (kein doppelter Alarm). Ab Werk aus.
+  local vf = v.vfrAlarm
+  local re = vf or v.rssi
+  local ra = frei and not vf and g.rssiAlarm and re and re < g.rssiAlarm
+  local rw = frei and not ra and g.rssiWarn and re and re < g.rssiWarn
   local sR = still("rMot")
   STILL = sR
   if melde(w, now, "rA", 2, ra and not sR, T.empfangSchwach, "empfang_alarm", v.rssi and floor(v.rssi + 0.5), UNIT_PERCENT, 0) then st.rssi = 2
-  elseif melde(w, now, "rW", 1, rw and not sR, T.empfangSchwach, "empfang_schwach", v.rssi and floor(v.rssi + 0.5), UNIT_PERCENT, 0) then st.rssi = 1
+  elseif melde(w, now, "rW", 1, rw and not sR, T.empfangSchwach, "empfang_schwach", re and floor(re + 0.5), UNIT_PERCENT, 0) then st.rssi = 1
   elseif sR then st.rssi = farbe(ra, rw) end
   -- 0.7.2: Alarm auf RX VFR (ohne RX VFR das bessere VFR); Warnung je Band (VFR, ohne VFR die RSSI-Warnung)
   local fa = frei and g.vfrA and v.vfrAlarm and v.vfrAlarm < g.vfrA
