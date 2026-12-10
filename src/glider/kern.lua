@@ -452,11 +452,13 @@ local function lesen(w)
   v.strom = t and zahl(c.aStrom) or nil
   -- Schalter und Geber (auch ohne Telemetrie)
   v.gasP = gasProzent(c, prozent(c.gas))
-  v.motorSw = c.swMotor and (stellung(c.swMotor) == c.motorPos) or nil
-  v.ausgeklinkt = c.swSchlepp and (stellung(c.swSchlepp) == c.schleppPos) or nil
-  v.sw1 = c.sw1 and aktiv(c.sw1, c.sw1Inv) or nil
-  v.sw2 = c.sw2 and aktiv(c.sw2, c.sw2Inv) or nil
-  v.swH = c.swHoehe and aktiv(c.swHoehe) or nil
+  if c.swMotor then v.motorSw = (stellung(c.swMotor) == c.motorPos) else v.motorSw = nil end
+  -- Ausklinken: false (eingeklinkt) muss false bleiben, sonst sieht die Flanke false -> true in flugLogik nie aus
+  if c.swSchlepp then v.ausgeklinkt = (stellung(c.swSchlepp) == c.schleppPos) else v.ausgeklinkt = nil end
+  -- «x and a or nil» würde false zu nil machen; die Flanken (== false) brauchen aber false (Fehler bis 0.10.1)
+  if c.sw1 then v.sw1 = aktiv(c.sw1, c.sw1Inv) else v.sw1 = nil end
+  if c.sw2 then v.sw2 = aktiv(c.sw2, c.sw2Inv) else v.sw2 = nil end
+  if c.swHoehe then v.swH = aktiv(c.swHoehe) else v.swH = nil end
   v.stumm = c.stumm and aktiv(c.stumm) or false
   for i = 1, 3 do
     local a = w.ak[i]
@@ -541,6 +543,7 @@ local function lesen(w)
   w.kopfNr = #w.liste + #(w.listeRoh or {}) + (w.flug and 1 or 0)
   if w.kopfNr == 0 then w.kopfNr = nil end
 end
+K._lesen = lesen      -- für test/schlepp-faelle.lua
 
 -- Einheiten und Kommastellen der Sensoren, Modellname, Flugphase (alle 0,5 s bzw. 2 s).
 local function liesEinheiten(w)
@@ -698,6 +701,7 @@ local function flugLogik(w, now, dt)
   f.ruhig = ruhig and (f.ruhig or 0) + dt or 0
   if f.ruhig >= (c.ruhigS or 10) then flugEnde(w, now) end
 end
+K._flugLogik = flugLogik      -- für test/schlepp-faelle.lua
 
 -- Höhe auf Schalter (steigende Flanke), unabhängig vom Flug
 local function hoeheSchalter(w)
@@ -705,6 +709,7 @@ local function hoeheSchalter(w)
   if v.swH and w.swHAlt == false and v.h then ansage(w, "hoehe", floor(v.h + 0.5), w.un.h or UNIT_METER, 0) end
   w.swHAlt = v.swH
 end
+K._hoeheSchalter = hoeheSchalter      -- für test/schlepp-faelle.lua
 
 -- Vario-Mittel 20 s und Verlauf (60 Säulen über 1, 2 oder 5 min)
 local function verlauf(w, now)
