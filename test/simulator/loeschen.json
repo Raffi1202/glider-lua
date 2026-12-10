@@ -1,0 +1,9 @@
+{
+ "skripte": [["src/glider", "glider"], ["test/simulator", "testsim"]],
+ "abbild": "test/simulator/grundstand-X18RS",
+ "schritte": [
+  {"t": 3000, "tipp": [705, 390]},
+  {"t": 5000, "makro": "/scripts/testsim/loeschen-makro.lua"},
+  {"t": 9000, "ende": true}
+ ]
+}

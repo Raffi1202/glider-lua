@@ -4,7 +4,7 @@
 
 Ganze Liste: [CHANGELOG.md](../../CHANGELOG.md) (ab 0.4.0 englisch).
 
-- **Unveröffentlicht** – Schleppkupplung und «Höhe ansagen (Schalter)» behoben; Empfang als VFR in % (ohne VFR RSSI in dB); VFR trägt die Suche später nach; Info-Datei mit Sensorliste. Einzelheiten: [CHANGELOG.md](../../CHANGELOG.md).
+- **Unveröffentlicht** – Schleppkupplung und «Höhe ansagen (Schalter)» behoben; Empfang als VFR in % (ohne VFR RSSI in dB); im Betrieb wechselt die Empfangsquelle nie; gelöschte Sensoren leeren das Feld; Info-Datei mit Sensorliste. Einzelheiten: [CHANGELOG.md](../../CHANGELOG.md).
 - **0.9.2** – volle Flugliste in Häppchen (Befehlsgrenze), sicheres Speichern.
 - **0.9.1** – Verlauf als durchgehende Linie, Thermik-Schwelle dünn.
 - **0.9.0** – Farben wie Ethos 26.2, «Max/Min», Tausender ab 10'000, gemeinsame Menüfolge.

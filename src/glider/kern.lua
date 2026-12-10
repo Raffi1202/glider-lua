@@ -1096,6 +1096,34 @@ local function schreibeDatei(w, now)
   end
 end
 
+-- Gelöschter Sensor (Korrektur 3, gemessen im Ethos-Simulator 26.2.0): eine gemerkte Quelle, deren Sensor gelöscht
+-- wurde, meldet name() == "---" und appId() == nil (value() 0), auch wenn später ein gleichnamiger Sensor neu
+-- angelegt wird. Fehlt nur das Signal, bleibt name() erhalten: Telemetrieverlust leert nie ein Feld.
+-- Geprüft werden nur Telemetriesensoren (nicht Schalter, Geber, Kanäle), gedrosselt ein Feld je Prüfung.
+local TELE_FELDER = { "hoehe", "vario", "rssi", "rssi2", "vfr", "vfr2", "rxvfr", "speed", "a1", "a2", "a3",
+  "aProz", "aMah", "aStrom" }
+local function sensorGeloescht(q)
+  if q == nil or q.name == nil then return false end
+  local ok, n = pcall(q.name, q)
+  if not ok or n ~= "---" then return false end
+  if q.appId == nil then return true end
+  local okA, id = pcall(q.appId, q)
+  return okA and id == nil
+end
+local function loeschPruefung(w)
+  w.iLoe = (w.iLoe or 0) % #TELE_FELDER + 1
+  local feld = TELE_FELDER[w.iLoe]
+  local c = w.cfg
+  if c[feld] == nil or not sensorGeloescht(c[feld]) then return false end
+  c[feld] = nil
+  if feld == "rssi" then w.autoR1 = false elseif feld == "rssi2" then w.autoR2 = false end
+  w.dateiOffen = true                              -- Feld leer speichern
+  if model and model.dirty then pcall(model.dirty) end
+  w.autoOffen, w.nAuto = true, 0                   -- die Hintergrundsuche darf das leere Feld wieder füllen
+  return true
+end
+K._loeschPruefung = loeschPruefung   -- für test/loesch-faelle.lua
+
 -- Ein Schritt der Sensorsuche; am Ende Hinweis und Grenzen neu.
 local function sucheSchritt(w, now)
   if w.sucheFn == nil then
@@ -1144,6 +1172,10 @@ function K.wecke(w)
     local dt = clamp(now - w.tL, 0, 2)
     w.tL = now
     lesen(w)
+    if not (w.sdAuf or w.sucheAktiv) and now - (w.tLoe or -9) >= 0.5 then
+      w.tLoe = now
+      loeschPruefung(w)
+    end
     if now - w.tE >= 2 then
       w.tE = now
       liesEinheiten(w)

@@ -11,7 +11,8 @@ Aufruf: `cd src/glider && lua ../../test/<name>.lua`
 | `last-test.lua` | Befehlsgrenze: wakeup, paint, configure je Aufruf unter 10'000 Befehlen (Lasttest) | nur Lua |
 | `platz-befehle.lua` | Befehle beim Zeichnen der Studio-Plätze (unter 5'000) | nur Lua |
 | `suche-faelle.lua` | automatische Sensorzuordnung (Sensoren, Instanzen, Rückfälle), Befehle je Suchschritt | nur Lua |
-| `empfang-faelle.lua` | Empfang: VFR in %, sonst RSSI in dB; Suche trägt VFR nach; Handwahl bleibt; Tiefstwert | nur Lua |
+| `empfang-faelle.lua` | Empfang: VFR in %, sonst RSSI in dB; VFR nur beim Einrichten und bei «Suchen», Hintergrundsuche füllt nur leere Felder; Handwahl bleibt; Tiefstwert | nur Lua |
+| `loesch-faelle.lua` | Gelöschter Telemetriesensor leert das Feld (Quelle meldet «---»); Telemetrieverlust nie; Schalter/Geber unberührt; Suche füllt wieder | nur Lua |
 | `schlepp-faelle.lua` | Schleppkupplung und «Höhe ansagen (Schalter)»: `false` bleibt `false`; Ausklinkhöhe | nur Lua |
 | `thermik-faelle.lua` | Thermik-Gewinn, Dauer, Ende | nur Lua |
 | `motoraus-faelle.lua` | «Alarm auch bei Motor aus», Grenzen, Empfangsalarm | nur Lua |
