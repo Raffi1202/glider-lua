@@ -222,6 +222,15 @@ function Z.zahl(x, dez)
   return t
 end
 
+-- Empfangswert als Text (Entscheid 2026-12-10): VFR in % («VFR 97 %»), sonst RSSI in dB («RSSI 80 dB»).
+-- vfr = true, wenn der Wert VFR ist (v.linkVfr). mitName = false lässt «VFR»/«RSSI» weg. nil bleibt nil.
+function Z.link(x, vfr, mitName)
+  if x == nil then return nil end
+  local t = string.format("%.0f", x) .. (vfr and " %" or " dB")
+  if mitName ~= false then t = (vfr and "VFR " or "RSSI ") .. t end
+  return t
+end
+
 -- Ganze Zahl mit Tausender-Trennung: 6850 -> 6'850 (deutsch) oder 6,850 (englisch).
 function Z.tausend(x)
   if x == nil then return nil end

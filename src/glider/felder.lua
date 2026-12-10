@@ -209,8 +209,10 @@ M.folge = {
 -- 3 (0.6.0): Wahl «Studio-Layout» als Text NACH «ende» (Pfad oder ""). FORMAT 1/2 lesen weiter ohne Verlust, Wahl = auto.
 -- 4 (0.7.2): vier Quellen (RSSI 900, VFR 2.4, VFR 900, RX VFR) nach den bisherigen 17. FORMAT 1–3 liest das Lua mit
 -- 17 Quellen weiter ohne Verlust; die neuen sind danach leer.
-M.FORMAT = 4
-local FORMAT_ALT = { [1] = true, [2] = true, [3] = true, [4] = true }
+-- 5 (0.10.3): Merker «RSSI wurde von der Suche eingetragen» (Zahl 0 bis 3: 1 = RSSI, 2 = RSSI 900) als letzter Wert NACH
+-- «studio». FORMAT 1–4 lesen weiter ohne Verlust; der Merker gilt dort als gesetzt (Suche darf VFR nachtragen wie bisher).
+M.FORMAT = 5
+local FORMAT_ALT = { [1] = true, [2] = true, [3] = true, [4] = true, [5] = true }
 local Q_ALT = 17
 
 -- Feld zu einem Namen (Verzeichnis einmal aufbauen: Ethos begrenzt die Befehle je Aufruf).
@@ -389,6 +391,12 @@ function M.lies(w, nurDatei)
         w.fmtGelesen = fmt                        -- Test: Speicherformat der Vorversion (Update-Beweis)
         local wahl = fmt >= 3 and hol("studio") or nil
         w.studioWahl = (type(wahl) == "string" and #wahl < 128) and wahl or ""
+        -- Merker «RSSI automatisch eingetragen» (ab FORMAT 5, nach «studio»); ältere Formate: gesetzt
+        local m = 3
+        if fmt >= 5 then m = hol("auto") end
+        if type(m) ~= "number" or m ~= m or m < 0 or m > 3 then m = 0 end
+        m = math.floor(m)
+        w.autoR1, w.autoR2 = m % 2 == 1, m >= 2
       else
         print(tostring(w.name) .. ": gespeicherte Sensoren unlesbar, bitte neu zuweisen")
       end
@@ -447,6 +455,7 @@ function M.schreibe(w)
   end
   pcall(storage.write, "ende", M.FORMAT)
   pcall(storage.write, "studio", type(w.studioWahl) == "string" and w.studioWahl or "")
+  pcall(storage.write, "auto", (w.autoR1 and 1 or 0) + (w.autoR2 and 2 or 0))
 end
 
 -- Zahlen, Texte, dauerhafte Werte, Flugliste und laufender Flug in die Datei. Gibt true zurück, wenn geschrieben.

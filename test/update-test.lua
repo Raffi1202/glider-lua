@@ -86,8 +86,14 @@ if not (r.flug and r.flug.t == 100) then melde("laufender Flug verloren") end
 print(string.format("Update %s -> %s: %d Einstellungen alt, %d neu, Speicherformat gelesen %s, aktuell %s",
   altOrdner, neuOrdner, nAlt, nNeu, tostring(r.fmtGelesen), tostring(N.FORMAT)))
 
+-- Merker «RSSI von der Suche eingetragen» (ab FORMAT 5): aus einer älteren Fassung gilt er als gesetzt
+if (N.FORMAT or 0) >= 5 and tostring(r.fmtGelesen) ~= tostring(N.FORMAT) and not (r.autoR1 == true and r.autoR2 == true) then
+  melde("Merker RSSI automatisch: aus älterem Format nicht als gesetzt gelesen")
+end
+
 -- 3 Rundlauf der aktuellen Fassung, dann Rückweg: die Vorversion liest, was die aktuelle schrieb (Sensoren bleiben)
 band = {}
+r.autoR1, r.autoR2 = true, false
 N.schreibe(r)
 assert(N.schreibeText(N.zeilen(r)), "aktuell: Datei nicht geschrieben")
 pos = 0
@@ -96,11 +102,18 @@ N.lies(r2)
 for n, v in pairs(r.cfg) do
   if type(v) ~= "table" and r2.cfg[n] ~= v then melde("Rundlauf: " .. n) end
 end
+if (N.FORMAT or 0) >= 5 and not (r2.autoR1 == true and r2.autoR2 == false) then melde("Rundlauf: Merker RSSI automatisch") end
 pos = 0
-local r3 = { name = "Upd", cfg = A.standard() }
-A.lies(r3)
-for n, v in pairs(soll) do
-  if type(v) == "table" and not (type(r3.cfg[n]) == "table" and r3.cfg[n].name == n) then melde("Rückweg: Quelle verloren " .. n) end
+-- Rückweg nur, wenn die Vorversion das Speicherformat kennt. Nach einer Erhöhung von FORMAT (neue Felder am Ende)
+-- liest die Vorversion den neuen Speicher bewusst nicht (Rückkehr zur alten Fassung = Sensoren neu zuweisen).
+if A.FORMAT == N.FORMAT then
+  local r3 = { name = "Upd", cfg = A.standard() }
+  A.lies(r3)
+  for n, v in pairs(soll) do
+    if type(v) == "table" and not (type(r3.cfg[n]) == "table" and r3.cfg[n].name == n) then melde("Rückweg: Quelle verloren " .. n) end
+  end
+else
+  print("Rückweg entfällt: Vorversion FORMAT " .. tostring(A.FORMAT) .. ", aktuell " .. tostring(N.FORMAT))
 end
 
 os.execute('rm -rf "' .. TMP .. '"')

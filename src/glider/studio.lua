@@ -202,6 +202,8 @@ local function anzeige(z, key, d)
     if a.einheit then r.einheit = a.einheit end
     if a.stellen then r.stellen = a.stellen end
   end
+  -- «empfang» ist VFR in %, ohne VFR der RSSI in dB (Entscheid 2026-12-10); eine eigene Einheit der Datei geht vor
+  if d.art == "lua" and d.s == "empfang" and not (a and a.einheit) then r.dyn = true end
   return r
 end
 

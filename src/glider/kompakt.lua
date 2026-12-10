@@ -42,7 +42,7 @@ local function leiste(w, L, Z, sb)
   Z.text(L, x, sb / 2, zt, 22, C.text, LEFT)
   x = x + Z.breite(L, zt, 22) + 12 * s
   -- Empfang rechts
-  local rt = v.rssi and ((L.klein and "" or (T.empfang .. " ")) .. string.format("%.0f %%", v.rssi)) or nil
+  local rt = Z.link(v.link, v.linkVfr)
   local st = (v.st or {}).rssi
   local rb = 0
   if rt then
@@ -151,9 +151,11 @@ function K.zeichne(w, L, Z)
       a.summe and (Z.zahl(a.summe, 1) .. " V"), farbe(C, sa, C.text), a.p and a.p / 100 or 0, nil,
       farbe(C, sa, C.gruen), sa == 2 and C.rot or nil)
   else
-    ring(L, Z, 3 * gp + 2 * br, y1, br, hr, T.kLink, v.rssi and string.format("%.0f %%", v.rssi),
-      v.zweiBand and ((v.rssi24 and string.format("%.0f", v.rssi24) or "-") .. " / " .. (v.rssi900 and string.format("%.0f", v.rssi900) or "-")) or nil,
-      farbe(C, st.rssi, C.text), v.rssi and v.rssi / 100 or 0, nil, farbe(C, st.rssi, C.gruen),
+    local b24, b9 = v.rssi24, v.rssi900
+    if v.linkVfr then b24, b9 = v.vfr24, v.vfr900 end
+    local zb = v.zweiBand and ((b24 and string.format("%.0f", b24) or "-") .. " / " .. (b9 and string.format("%.0f", b9) or "-")) or nil
+    ring(L, Z, 3 * gp + 2 * br, y1, br, hr, T.kLink, Z.link(v.link, v.linkVfr), zb,
+      farbe(C, st.rssi, C.text), v.link and v.link / 100 or 0, nil, farbe(C, st.rssi, C.gruen),
       st.rssi == 2 and C.rot or nil)
   end
   -- 4 Empfängerakku

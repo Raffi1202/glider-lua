@@ -154,6 +154,8 @@ return function(w, F, A)
       local function get() return c[feld] end
       local function set(v)
         if art == "q" and not F.istQuelle(v) then v = nil end
+        -- von Hand gewählte RSSI-Quelle: nie durch VFR ersetzen (Merker «von der Suche eingetragen» löschen)
+        if feld == "rssi" then w.autoR1 = false elseif feld == "rssi2" then w.autoR2 = false end
         if art == "t" then v = F.textWert(v) end
         c[feld] = v
         -- Akkuart gewechselt: Grenzen dieses Akkus auf die Werte der Art setzen

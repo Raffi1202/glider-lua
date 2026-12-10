@@ -28,7 +28,8 @@ local function text(Z, p, x)
   end
   if a.zeit then return Z.zeit(x) end
   local t = Z.zahl(x, a.stellen)
-  if a.einheit ~= "" then t = t .. " " .. a.einheit end
+  local ein = (a.dyn and Z.linkDb) and "dB" or a.einheit
+  if ein ~= "" then t = t .. " " .. ein end
   return t
 end
 
@@ -167,6 +168,7 @@ function P.vorbereiten(w, L, Z, A, n)
   local pl = A.plaetze
   if #pl == 0 then return end
   Z.punkt = w.sp == 2
+  Z.linkDb = w.v ~= nil and w.v.linkVfr == false
   for _ = 1, min(n, #pl) do
     local i = (w.pVorb or 0) % #pl + 1
     w.pVorb = i

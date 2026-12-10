@@ -256,7 +256,7 @@ local LUAWERT = {
   akku1_zelle = function(w) return zelle(w, 1) end,
   akku2_zelle = function(w) return zelle(w, 2) end,
   akku3_zelle = function(w) return zelle(w, 3) end,
-  empfang = function(w) return w.v.vfrAlarm or w.v.rssi end,   -- 0.10.2: VFR (RX VFR, sonst das bessere Band), sonst RSSI
+  empfang = function(w) return w.v.link end,   -- VFR (RX VFR, sonst das bessere Band) in %, sonst RSSI in dB (v.link)
   rssi_24 = function(w) return w.v.rssi24 end,
   rssi_900 = function(w) return w.v.rssi900 end,
   vfr_24 = function(w) return w.v.vfr24 end,
@@ -524,7 +524,11 @@ local function lesen(w)
     if a.p then a.p = clamp(a.p, 0, 100) end
     if v.tele and a.summe and a.summe > 0.5 and (w.akMin[i] == nil or a.summe < w.akMin[i]) then w.akMin[i] = a.summe end
   end
-  if v.tele and v.rssi and (w.rssiMin == nil or v.rssi < w.rssiMin) then w.rssiMin = v.rssi end
+  -- Empfang (Entscheid 2026-12-10): angezeigter Wert = VFR in %, sonst RSSI in dB. Der Tiefstwert gilt für die Art
+  -- des angezeigten Werts und beginnt neu, wenn VFR dazukommt oder wegfällt.
+  v.link, v.linkVfr = v.vfrAlarm or v.rssi, v.vfrAlarm ~= nil
+  if w.linkVfrAlt ~= v.linkVfr then w.linkVfrAlt, w.rssiMin = v.linkVfr, nil end
+  if v.tele and v.link and (w.rssiMin == nil or v.link < w.rssiMin) then w.rssiMin = v.link end
   if v.tele and v.speed and (w.speedMax == nil or v.speed > w.speedMax) then w.speedMax = v.speed end
   -- Motor (nur E-Segler): LÄUFT = nicht ausgeschaltet und Gas über der Schwelle
   if eSegler then
@@ -838,8 +842,9 @@ local function warnungen(w, now)
   local rw = frei and not ra and g.rssiWarn and re and re < g.rssiWarn
   local sR = still("rMot")
   STILL = sR
-  if melde(w, now, "rA", 2, ra and not sR, T.empfangSchwach, "empfang_alarm", v.rssi and floor(v.rssi + 0.5), UNIT_PERCENT, 0) then st.rssi = 2
-  elseif melde(w, now, "rW", 1, rw and not sR, T.empfangSchwach, "empfang_schwach", re and floor(re + 0.5), UNIT_PERCENT, 0) then st.rssi = 1
+  local einhRe = vf and UNIT_PERCENT or (UNIT_DB or UNIT_PERCENT)   -- Ansage: VFR in %, RSSI in dB
+  if melde(w, now, "rA", 2, ra and not sR, T.empfangSchwach, "empfang_alarm", v.rssi and floor(v.rssi + 0.5), einhRe, 0) then st.rssi = 2
+  elseif melde(w, now, "rW", 1, rw and not sR, T.empfangSchwach, "empfang_schwach", re and floor(re + 0.5), einhRe, 0) then st.rssi = 1
   elseif sR then st.rssi = farbe(ra, rw) end
   -- 0.7.2: Alarm auf RX VFR (ohne RX VFR das bessere VFR); Warnung je Band (VFR, ohne VFR die RSSI-Warnung)
   local fa = frei and g.vfrA and v.vfrAlarm and v.vfrAlarm < g.vfrA
@@ -1091,6 +1096,16 @@ local function schreibeDatei(w, now)
   end
 end
 
+-- Empfang (Entscheid 2026-12-10): hat die Suche RSSI eingetragen (Merker) und fehlt das zugehörige VFR, wird später
+-- nach VFR gesucht (0xF010, sonst 0xF011); sobald es da ist, zeigt das Lua VFR statt RSSI.
+local function vfrOffen(w)
+  local c = w.cfg
+  if w.nVfr and w.nVfr > 12 then return false end
+  return (w.autoR1 == true and c.rssi ~= nil and c.vfr == nil and c.rxvfr == nil)
+    or (w.autoR2 == true and c.rssi2 ~= nil and c.vfr2 == nil)
+end
+K._vfrOffen = vfrOffen      -- für test/empfang-faelle.lua
+
 -- Ein Schritt der Sensorsuche; am Ende Hinweis und Grenzen neu.
 local function sucheSchritt(w, now)
   if w.sucheFn == nil then
@@ -1122,6 +1137,8 @@ local function sucheSchritt(w, now)
       hinweis(w, string.format(w.T.autoSuche, tostring(n)), now)
       w.autoOffen = false
     end
+  elseif w.sucheQuelle == "vfr" then
+    if n > 0 then hinweis(w, string.format(w.T.neuSuche, tostring(n)), now) end
   else
     hinweis(w, string.format(w.T.neuSuche, tostring(n)), now)
   end
@@ -1203,6 +1220,11 @@ function K.wecke(w)
       w.tAuto = now
       w.nAuto = (w.nAuto or 0) + 1
       if w.nAuto > 10 then w.autoOffen = false else w.sucheAktiv, w.sucheQuelle, w.sz = true, "auto", nil end
+    elseif vfrOffen(w) and w.v.tele and not (TEST and (TEST.v or TEST.ohne or TEST.tele ~= nil)) and now - (w.tVfr or -100) >= 10 then
+      -- RSSI stammt von der Suche, VFR fehlt noch: alle 10 s (höchstens 12 Mal je Start) nach VFR suchen
+      w.tVfr = now
+      w.nVfr = (w.nVfr or 0) + 1
+      if w.nVfr <= 12 then w.sucheAktiv, w.sucheQuelle, w.sz = true, "vfr", nil end
     end
   end
 
@@ -1359,6 +1381,7 @@ function K.zeichne(w)
     w.fW, w.fH = W, H                            -- Ansicht wählt und rechnet der wakeup (R3, einmal je Grösse)
   end
   Z.punkt = w.sp == 2            -- Englisch: Dezimalpunkt, Tausender mit Komma
+  Z.linkDb = w.v ~= nil and w.v.linkVfr == false   -- Studio-Wert «empfang»: Einheit dB statt %, solange kein VFR da ist
   Z.farben(w.hell)
   Z.grund(L)
   w.nZiele = 0

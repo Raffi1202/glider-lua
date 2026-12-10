@@ -35,8 +35,10 @@ local KURZ = { [1] = "VFR", [2] = "RSSI", [3] = "LQ", [4] = "RX", [7] = "", [10]
 -- Feldtext ohne Zeichen: Beschriftung (klein, Nebentext) und Wert; nil-Wert = Strich
 local function feldText(w, code, punkt)
   local v = w.v
-  if code == 1 then return v.vfr and string.format("%.0f %%", v.vfr)
-  elseif code == 2 then return v.rssi and string.format("%.0f %%", v.rssi)
+  if code == 1 then   -- VFR in %; ohne VFR der RSSI in dB (Entscheid 2026-12-10), Beschriftung folgt (siehe zeichne)
+    if v.vfr then return string.format("%.0f %%", v.vfr) end
+    return v.rssi and string.format("%.0f dB", v.rssi)
+  elseif code == 2 then return v.rssi and string.format("%.0f dB", v.rssi)
   elseif code == 3 then return v.lq and string.format("%.0f %%", v.lq)
   elseif code == 4 then return v.rx and (string.format("%.1f", v.rx):gsub("%.", punkt and "." or ",") .. " V")
   elseif code == 7 then
@@ -73,7 +75,7 @@ end
 -- Empfangsbalken aus RSSI (0 … 100), 4 Stufen
 local function balken(Z, L, v, x, mitte)
   local C, s = Z.C, L.s
-  local r, st = v.rssi, 0
+  local r, st = v.vfr or v.rssi, 0
   if r then st = (r >= 75 and 4) or (r >= 55 and 3) or (r >= 40 and 2) or (r > 0 and 1) or 0 end
   for i = 4, 1, -1 do
     local h = (5 + 4 * i) * s
@@ -142,6 +144,7 @@ function M.zeichne(w, L, Z)
         else bw = Z.strich(L, x, mitte, 16, C.grau, RIGHT) end
         x = x - bw
         local k = KURZ[code]
+        if code == 1 and not v.vfr and v.rssi then k = "RSSI" end
         if k and k ~= "" then x = x - 4 * s - Z.text(L, x - 4 * s, mitte, k, 12, C.dim, RIGHT) end
         x = x - 16 * s
       end

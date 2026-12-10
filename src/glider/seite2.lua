@@ -51,10 +51,10 @@ local function empfang(w, L, Z, x, y, b, hh)
   local bh = max(8, floor(14 * s))
   local by = y + hh * 0.45 - bh / 2
   local bb = b - 100 * s
-  Z.balkenQ(x + 12 * s, by, bb, bh, v.rssi and v.rssi / 100, stufeF(C, st, C.blau))
-  Z.wert(L, x + b - 12 * s, by + bh / 2, v.rssi and (Z.zahl(v.rssi, 0) .. " %"), 26, stufeF(C, st, C.text), RIGHT,
+  Z.balkenQ(x + 12 * s, by, bb, bh, v.link and v.link / 100, stufeF(C, st, C.blau))
+  Z.wert(L, x + b - 12 * s, by + bh / 2, Z.link(v.link, v.linkVfr), 26, stufeF(C, st, C.text), RIGHT,
     88 * s)
-  Z.zeile(L, x, y + hh - 20 * s, b, T.tiefst, w.rssiMin and (Z.zahl(w.rssiMin, 0) .. " %"))
+  Z.zeile(L, x, y + hh - 20 * s, b, T.tiefst, Z.link(w.rssiMin, v.linkVfr, false))
 end
 
 -- Übriger Akku schmal (rechte Spalte neben dem Antriebsakku): Spannung gross, unten Akku-% und Tiefstspannung

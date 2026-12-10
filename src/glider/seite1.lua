@@ -101,12 +101,14 @@ local function kachel(w, L, Z, typ, x, y, b, h)
     Z.zeile(L, x, z2, b, T.tiefst, i and w.akMin[i] and (Z.zahl(w.akMin[i], 2) .. " V"))
   elseif typ == 6 then                                     -- Empfang
     Z.kasten(L, x, y, b, h, T.link, nil, st.rssi == 2 and C.rot or nil)
-    Z.wert(L, cx, cy, v.rssi and string.format("%.0f %%", v.rssi), gross, farbe(Z, st.rssi), CENTERED, b - 24 * s)
+    Z.wert(L, cx, cy, Z.link(v.link, v.linkVfr), gross, farbe(Z, st.rssi), CENTERED, b - 24 * s)
     if v.zweiBand then                                     -- 0.7.2: beide Bänder (besseres Band gross)
-      Z.zeile(L, x, z1, b, T.zweiBand, (v.rssi24 and string.format("%.0f", v.rssi24) or "-") .. " / " ..
-        (v.rssi900 and string.format("%.0f", v.rssi900) or "-") .. " %")
+      local b24, b9 = v.rssi24, v.rssi900
+      if v.linkVfr then b24, b9 = v.vfr24, v.vfr900 end
+      Z.zeile(L, x, z1, b, T.zweiBand, (b24 and string.format("%.0f", b24) or "-") .. " / " ..
+        (b9 and string.format("%.0f", b9) or "-") .. (v.linkVfr and " %" or " dB"))
     end
-    Z.zeile(L, x, z2, b, T.tiefst, w.rssiMin and string.format("%.0f %%", w.rssiMin))
+    Z.zeile(L, x, z2, b, T.tiefst, Z.link(w.rssiMin, v.linkVfr, false))
   elseif typ == 8 then                                     -- Höhengewinn Thermik
     local th = w.th
     Z.kasten(L, x, y, b, h, T.thermikT)
@@ -216,7 +218,7 @@ local function leistenWert(w, L, Z, typ)
     local t = a.summe and (Z.zahl(a.summe, 1) .. " V")
     if t and a.p and w.cfg.modell ~= 2 and not L.klein then t = t .. " / " .. string.format("%.0f %%", a.p) end
     return T.lEmpf, t, i and st["a" .. i]
-  elseif typ == 6 then return T.lLink, v.rssi and string.format("%.0f %%", v.rssi), st.rssi
+  elseif typ == 6 then return T.lLink, Z.link(v.link, v.linkVfr), st.rssi
   elseif typ == 7 then return T.lSpeed, v.speed and (Z.tausend(v.speed) .. " " .. einh(w.eh.speed, "km/h")), nil
   elseif typ == 8 then return T.lThermik, gewinn(w, Z), nil
   end
