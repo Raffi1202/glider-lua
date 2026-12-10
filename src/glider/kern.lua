@@ -1131,6 +1131,11 @@ local function sucheSchritt(w, now)
   if n > 0 then
     grenzen(w)
     if model and model.dirty then pcall(model.dirty) end
+    -- Info-Datei des Studios: Sensorliste nach der Suche neu (beim Laden war sie oft noch leer)
+    if w.sd and w.sd.infoVor then
+      local okS, S = pcall(lade, "studio.lua")
+      if okS and S and S.infoSensoren then pcall(S.infoSensoren, w) end
+    end
   end
   if w.sucheQuelle == "auto" then
     if n > 0 then

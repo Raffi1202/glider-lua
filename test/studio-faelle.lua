@@ -1,12 +1,10 @@
 -- Feste Fälle für die Studio-Datei (Lua-Studio-Format v1, Abschnitt 12) auf dem Mac, ohne Simulator.
 -- Aufruf im Skriptordner: cd src/glider && /opt/homebrew/opt/lua@5.4/bin/lua ../../test/studio-faelle.lua
--- Prüft: alle Angriffsdateien der Koordination, gültige volle Datei, Feldfehler, leere Datei, keine Datei, .funke.lua
+-- Prüft: alle Angriffsdateien (test/format1-testdateien), gültige volle Datei, Feldfehler, leere Datei, keine Datei, .funke.lua
 -- (Schreiben, Zusammenführen, übrig gebliebene .funke.neu), Befehle je Schritt (debug.sethook) und Speicher.
+-- Testdateien: standardmässig test/format1-testdateien/ im Repo; GLIDER_FORMAT_TESTS (mit / am Ende) überschreibt das.
 local KOORD = os.getenv("GLIDER_FORMAT_TESTS")
-if not KOORD or KOORD == "" then
-  print("Bitte GLIDER_FORMAT_TESTS auf den Ordner mit den Lua-Studio-Format-Testdateien setzen (mit / am Ende).")
-  os.exit(2)
-end
+if not KOORD or KOORD == "" then KOORD = "../../test/format1-testdateien/" end
 local HIER = "../../test/studio/"
 local TMP = os.tmpname()
 os.remove(TMP)
@@ -81,7 +79,7 @@ local function fall(titel, gut, info)
   if not gut then fehler = fehler + 1 end
 end
 
--- 1. Angriffs- und Grenzfalldateien der Koordination
+-- 1. Angriffs- und Grenzfalldateien (test/format1-testdateien)
 local ERWARTET = { format99 = "zuNeu", typisch = "geladen" }
 local p = io.popen('ls "' .. KOORD .. '"')
 for datei in p:lines() do
@@ -136,6 +134,14 @@ fall("Anpassung 6.4 (Name, Einheit, Stellen)", sd and sd.werte["sensor:0830:0"] 
 -- 0.6.0: den Kopf der Info-Datei baut studio.lua, der Kern hängt studioQuelle … hinweis an und schreibt (R4)
 local info = sd and sd.infoKopf or ""
 fall("Info-Kopf und Pfad gebaut", sd and sd.infoPfad == S.PFAD .. KENNUNG .. ".glider.info.json")
+-- Info-Datei nach der Sensorsuche neu: ein später entdeckter Sensor erscheint in "sensoren" (war leer bis 0.10.1)
+if sd then
+  local alt = #SENS
+  SENS[#SENS + 1] = sensor(0xF010, 0, 0, "VFR", 97)
+  fall("Info-Sensorliste nach der Suche neu gelesen", S.infoSensoren(w2 or { sd = sd }) and sd.infoKopf:find('"appId": 61456', 1, true) ~= nil
+    and sd.infoKopf:find('"studioDatei"', 1, true) ~= nil)
+  SENS[#SENS] = nil
+end
 fall("Info-Datei: studioQuelle und Wahl", sd and sd.quelle == S.PFAD .. KENNUNG .. ".glider.lua" and sd.wahl == "auto")
 fall("Info-Kopf", info:find('"studioDatei": "geladen"', 1, true) and info:find('"kennung": "Testmodell___"', 1, true)
   and info:find('"name": "H\\u00F6he', 1, true) == nil and info:find('\\"2\\"', 1, true) ~= nil and info:find('"breite": 784', 1, true) ~= nil)

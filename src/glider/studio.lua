@@ -734,9 +734,30 @@ local function infoSchreiben(z, sitzung)
     ((okP and type(pfad) == "string") and ('  "modellPfad": ' .. js(pfad) .. ',\n') or "") ..
     '  "funke": ' .. js(ver.board) .. ',\n  "ethos": ' .. js(ver.version) .. ',\n' ..
     '  "fenster": [ ' .. table.concat(fe, ", ") .. ' ],\n  "studioDatei": ' .. st .. ',\n' ..
-    '  "sensoren": [\n    ' .. table.concat(se, ",\n    ") .. '\n  ]'
+    '  "sensoren": [\n    '
   -- Die Felder studioQuelle … hinweis hängen vom Fenster ab: der Kern schreibt die Datei (K: infoNach)
-  sd.infoKopf, sd.infoPfad = t, S.PFAD .. z.kennung .. "." .. S.LUA .. ".info.json"
+  sd.infoVor = t
+  sd.infoKopf, sd.infoPfad = t .. table.concat(se, ",\n    ") .. '\n  ]', S.PFAD .. z.kennung .. "." .. S.LUA .. ".info.json"
+end
+
+-- Sensorliste der Info-Datei neu lesen (nach der Sensorsuche; beim Laden war sie oft noch leer). Gibt true zurück, wenn
+-- die Info-Datei neu geschrieben wird.
+function S.infoSensoren(w)
+  local sd = w.sd
+  if not (sd and sd.infoVor and sd.infoPfad) then return false end
+  local se = {}
+  for i, q in ipairs(sensorListe()) do
+    if i > 100 then break end
+    local function r(f) local ok, v = pcall(q[f], q) if ok then return v end return nil end
+    local app, sub, phys = r("appId"), r("subId"), r("physId")
+    if math.type(app) == "integer" then
+      se[#se + 1] = string.format('{ "appId": %d, "sub": %d, "phys": %d, "name": %s }', app,
+        math.type(sub) == "integer" and sub or 0, math.type(phys) == "integer" and phys or 0, js(r("name")))
+    end
+  end
+  sd.infoKopf = sd.infoVor .. table.concat(se, ",\n    ") .. '\n  ]'
+  w.infoNeu = true
+  return true
 end
 
 -- Ein Schritt. w.sz2 = Zwischenstand. Rückgabe true = fertig (w.sd steht, w.sz2 = nil).

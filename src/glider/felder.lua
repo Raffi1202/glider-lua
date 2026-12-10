@@ -209,7 +209,7 @@ M.folge = {
 -- 3 (0.6.0): Wahl «Studio-Layout» als Text NACH «ende» (Pfad oder ""). FORMAT 1/2 lesen weiter ohne Verlust, Wahl = auto.
 -- 4 (0.7.2): vier Quellen (RSSI 900, VFR 2.4, VFR 900, RX VFR) nach den bisherigen 17. FORMAT 1–3 liest das Lua mit
 -- 17 Quellen weiter ohne Verlust; die neuen sind danach leer.
--- 5 (0.10.3): Merker «RSSI wurde von der Suche eingetragen» (Zahl 0 bis 3: 1 = RSSI, 2 = RSSI 900) als letzter Wert NACH
+-- 5 (0.10.2): Merker «RSSI wurde von der Suche eingetragen» (Zahl 0 bis 3: 1 = RSSI, 2 = RSSI 900) als letzter Wert NACH
 -- «studio». FORMAT 1–4 lesen weiter ohne Verlust; der Merker gilt dort als gesetzt (Suche darf VFR nachtragen wie bisher).
 M.FORMAT = 5
 local FORMAT_ALT = { [1] = true, [2] = true, [3] = true, [4] = true, [5] = true }

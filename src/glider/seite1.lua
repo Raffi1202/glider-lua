@@ -77,7 +77,7 @@ local function kachel(w, L, Z, typ, x, y, b, h)
     Z.kasten(L, x, y, b, h, T.flugzeit)
     Z.text(L, cx, cy, Z.zeit(f and f.t or 0), gross, C.text, CENTERED, b - 24 * s)
     local pn = w.phaseName or w.phaseText
-    Z.zeile(L, x, z1, b, pn and (kl and Z.kurz(pn, 9) or (L.klasse == "M" and Z.kurz(pn, 13) or (T.phase .. " " .. Z.kurz(pn, 18)))) or T.phase, Z.zeit(phasenZeit(w)))
+    Z.zeile(L, x, z1, b, pn and (kl and Z.kurz(pn, 9) or (L.klasse == "M" and Z.kurz(pn, 13) or Z.kurz(pn, 20))) or T.phase, Z.zeit(phasenZeit(w)))
     if w.cfg.modell == 2 then
       Z.zeile(L, x, z2, b, T.motor, Z.zeit(f and f.mot or 0))
     else
