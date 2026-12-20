@@ -371,8 +371,8 @@ function K.neu()
   local ok, g = pcall(F.lies, w, true)
   if ok and g then
     w.gelesen, w.autoOffen, w.ersteEinr = true, false, false
-    -- Neues Widget auf einem Modell mit Datendatei: Einstellungen kommen aus der Datei, Quellen nicht (sie liegen im
-    -- Widget-Speicher). Sind alle Sensorfelder leer, füllt die Hintergrundsuche sie (nur leere Felder).
+    -- Neues Widget auf einem Modell mit Datendatei: Einstellungen, Kanäle und Schalter kommen aus der Datei, Sensoren
+    -- nicht (sie liegen im Widget-Speicher). Sind alle Sensorfelder leer, füllt die Hintergrundsuche sie (nur leere Felder).
     if sensorenLeer(w) then w.autoOffen = true end
   end
   grenzen(w)
@@ -1224,6 +1224,7 @@ local function sucheSchritt(w, now)
   print(tostring(w.name) .. ": Suche: " .. tostring(n) .. " neu zugewiesen")
   if n > 0 then
     grenzen(w)
+    w.dateiOffen = true                              -- Merker «RSSI von der Suche eingetragen» steht in der Datei (FORMAT 6)
     if model and model.dirty then pcall(model.dirty) end
     -- Info-Datei des Studios: Sensorliste nach der Suche neu (beim Laden war sie oft noch leer)
     if w.sd and w.sd.infoVor then
@@ -1709,7 +1710,7 @@ function K.menue(w)
       w.sucheAktiv, w.sucheQuelle, w.sz, w.sucheFn = true, "menue", nil, nil
       return "gestartet"
     end,
-    studioWahl = function(p)                        -- R2: Wahl im Menü, gespeichert am Ende des Widget-Speichers
+    studioWahl = function(p)                        -- R2: Wahl im Menü, gespeichert in der Datei des Modells (FORMAT 6)
       if p == (w.studioWahl or "") then return end
       w.studioWahl = p
       -- alles vom bisherigen Layout zurücksetzen: Einstellungen und Grenzen auf den Stand ohne Studio (Datei des Modells),
@@ -1720,8 +1721,11 @@ function K.menue(w)
       end
       w.cfg, w.cfgEigen = werk, nil
       local flug, liste, dauer, roh = w.flug, w.liste, w.dauer, w.listeRoh   -- Flüge und Zähler bleiben unverändert
+      local a1, a2 = w.autoR1, w.autoR2                -- die Datei enthält noch die alte Wahl und die Merker
       pcall(F.lies, w, true)
       w.flug, w.liste, w.dauer, w.listeRoh = flug, liste, dauer, roh
+      w.studioWahl, w.autoR1, w.autoR2 = p, a1, a2
+      w.dateiOffen = true
       grenzen(w)
       for k in pairs(w.meld) do if k:match("^s[AW]%d") then w.meld[k] = nil end end
       w.gst, w.zs, w.A, w.pVorb, w.aGr, w.L = {}, {}, nil, nil, nil, nil
@@ -1745,6 +1749,9 @@ function K.lies(w)
   local F = lade("felder.lua")
   local vorher = w.studioWahl or ""
   w.gelesen = F.lies(w)
+  -- älteres Speicherformat gelesen: Kanäle, Schalter, Studio-Wahl und Merker sofort in die Datei (FORMAT 6), bevor
+  -- der Widget-Speicher ohne sie geschrieben wird
+  if w.fmtGelesen and w.fmtGelesen < F.FORMAT then w.dateiOffen = true end
   if (w.studioWahl or "") ~= vorher and not w.sdAuf then w.sd, w.sdAuf, w.sz2, w.sdZeile = nil, true, nil, nil end
   w.autoOffen, w.ersteEinr = not w.gelesen, not w.gelesen
   if w.gelesen and sensorenLeer(w) then w.autoOffen, w.nAuto = true, 0 end
@@ -1757,13 +1764,14 @@ end
 
 function K.schreibe(w)
   local F = lade("felder.lua")
-  F.schreibe(w)
-  -- Ethos speichert das Modell (Menü zu, Modellwechsel, Ausschalten): offenes Schreiben der Datei jetzt abschliessen
+  -- Ethos speichert das Modell (Menü zu, Modellwechsel, Ausschalten): offenes Schreiben der Datei jetzt abschliessen,
+  -- zuerst die Datei (Kanäle, Schalter, Zahlen), dann der Widget-Speicher (nur Sensoren)
   if w.dateiOffen or w.schreibS then
     w.schreibS, w.schreibF, w.schreibT, w.schreibZ = nil, nil, nil, nil
     w.dateiOffen, w.dateiJetzt = false, false
     pcall(F.schreibeDatei, w)
   end
+  F.schreibe(w)
 end
 
 return K

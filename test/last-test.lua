@@ -53,6 +53,19 @@ for i = 1, 40 do
   w.liste[i] = { t = 600 + i, art = i % 4, ak = 250.5, hmax = 412.3, vmax = 4.12, vmin = -3.55, mot = 30, rxmin = 4.81, ph = ph }
 end
 w.flug = { t = 100, art = 1, ak = 200, hmax = 300, vmax = 2, vmin = -1, mot = 0, rxmin = 5, ph = { { "Thermik", 50 } } }
+-- Speicher-Linie (FORMAT 6): alle Kanal- und Schalterfelder belegt (Zeilen q_<name>=… in der Datei, beim Lesen je ein
+-- system.getSource), dazu alle Sensorfelder im Widget-Speicher: schlimmster Fall für read und write
+local function qs(cat, mem)
+  return { value = function() return 0 end, name = function() return "SF" end, category = function() return cat end,
+    member = function() return mem end, options = function() return 0 end }
+end
+system.getSource = function() return qs(3, 15) end
+for name in pairs(F.Q_DATEI or {}) do w.cfg[name] = qs(3, 15) end
+for _, g in ipairs(F.gruppen) do
+  for _, f in ipairs(g[2]) do
+    if f[2] == "q" and w.cfg[f[1]] == nil then w.cfg[f[1]] = qs(12, 1) end
+  end
+end
 assert(F.schreibeText(F.zeilen(w)), "Ausgangsdatei nicht geschrieben")
 -- Widget-Speicher im Arbeitsspeicher (nach Schlüssel), damit read auch den Quellen-Teil liest
 local SP = {}
@@ -61,8 +74,10 @@ F.schreibe(w)
 
 -- 1 Lesen (Modellwahl / Menü zu): Einstellungen und Zähler, Flüge nur als Rohtext
 local r = { name = "Last", cfg = F.standard(), ziele = {} }
+zaehle("read (F.lies mit Widget-Speicher)", 10000, F.lies, { name = "Last", cfg = F.standard() })
 zaehle("read (F.lies)", 10000, F.lies, r, true)
 assert(#(r.listeRoh or {}) == 40, "Rohliste nicht 40")
+for name in pairs(F.Q_DATEI or {}) do assert(r.cfg[name] ~= nil, "Kanal/Schalter nicht gelesen: " .. name) end
 -- 2 Häppchen je wakeup
 local hoechst, schritte = 0, 0
 repeat

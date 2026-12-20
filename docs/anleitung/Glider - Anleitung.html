@@ -417,7 +417,10 @@ für dieses Modell gespeichert. «–» bei «Ab Werk» heisst: leer, wird gesuc
 <h2>10. Aktualisieren und Entfernen</h2>
 <div class="kasten"><b>Neuer Name ab 0.5.0:</b> Segler heisst jetzt <b>Glider</b> (Ordner <code>scripts/glider</code>, Studio-Datei <code><i>Kennung</i>.glider.lua</code>). Das ist nicht rückwärts verträglich: In jedem Modell das Widget Glider neu wählen und neu einrichten; die Einstellungen des alten Widgets werden nicht übernommen. Studio-Dateien aus Lua-Studio neu übertragen oder umbenennen; eine alte <code><i>Kennung</i>.segler.lua</code> wird gelesen, solange keine neue da ist. Danach kann der alte Ordner <code>scripts/segler</code> gelöscht werden.</div>
 <p><b>Aktualisieren:</b> Die neue ZIP genau wie in Kapitel 2 installieren. Die Suite ersetzt nur das Programm. Deine
-Einstellungen, Sensoren und die Flugliste bleiben erhalten (Ordner <code>daten/</code> im Skriptordner).</p>
+Einstellungen, Sensoren, Schalter und die Flugliste bleiben erhalten. Die Sensoren stehen im Modell, Kanäle, Schalter,
+Zahlen und die Flugliste in der Modelldatei (Ordner <code>daten/</code> im Skriptordner). Zurück auf eine ältere Version:
+Sensoren neu zuweisen (Menüknopf «Suchen»), Kanäle, Schalter und Studio-Layout neu einstellen.</p>
+<p><b>Modell kopieren:</b> Wird ein Modell in Ethos kopiert, kommen die Sensoren mit, Zahlen, Kanäle und Schalter nicht (die Modelldatei gehört zum Original).</p>
 <div class="bild schmal" style="width:40%"><img src="../bilder-simulator/Glider - Sim 800x480 19 nach Update-Neustart.png" alt="nach Update">
 <div class="t">Nach Update und Neustart: Einstellungen und Flüge sind noch da</div></div>
 <p><b>Entfernen:</b> Zuerst das Widget vom Bildschirm nehmen (Modell › Bildschirme), dann in der FrSky Suite unter Lua-Bibliothek deinstallieren.</p>

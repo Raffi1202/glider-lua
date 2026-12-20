@@ -30,5 +30,11 @@ Modell › Bildschirme › **+** › Layout **Vollbild** oder **ein Feld mit Kop
 ## Update
 Neue ZIP genauso installieren. Einstellungen und Flugliste bleiben.
 
+## Wo gespeichert wird
+- **Sensoren** stehen im Widget-Speicher des Modells (nur die Telemetrie-Sensoren, sicher unter der Grenze von Ethos).
+- **Kanäle, Schalter, Zahlen**, die Wahl «Studio-Layout» und die Flugliste stehen in der Modelldatei `scripts/glider/daten/<Modell>.txt`.
+- Ab 0.11.0: Kanäle und Schalter kommen beim ersten Speichern aus dem Widget-Speicher in die Datei, ohne Verlust. Zurück auf eine ältere Version: Sensoren neu zuweisen (Menüknopf «Suchen»), Kanäle, Schalter und Studio-Layout neu einstellen.
+- Wird ein Modell in Ethos kopiert, kommen die Sensoren mit, Zahlen, Kanäle und Schalter nicht (die Modelldatei gehört zum Original).
+
 ---
 [← Start](../Home.md) | Zurück | [Weiter →](Einrichten.md)

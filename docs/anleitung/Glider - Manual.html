@@ -388,7 +388,8 @@ widget menu; each button opens the same question as above:</p>
 </table>
 <h2>10. Update and remove</h2>
 <div class="kasten"><b>Renamed in 0.5.0:</b> Segler is now called <b>Glider</b> (folder <code>scripts/glider</code>, Studio file <code><i>id</i>.glider.lua</code>). This is a breaking change: choose the widget Glider again on every model and set it up again; the settings of the old widget are not taken over. Re-transfer Studio files from Lua-Studio or rename them; an old <code><i>id</i>.segler.lua</code> is still read as long as no new file exists. The old folder <code>scripts/segler</code> can then be deleted.</div>
-<p><b>Update:</b> Install the new ZIP exactly as in chapter 2. The Suite only replaces the program. Your settings, sensors and the flight list are kept (folder <code>daten/</code> in the script folder).</p>
+<p><b>Update:</b> Install the new ZIP exactly as in chapter 2. The Suite only replaces the program. Your settings, sensors, switches and the flight list are kept. The sensors are stored in the model; channels, switches, numbers and the flight list in the model file (folder <code>daten/</code> in the script folder). Going back to an older version: assign the sensors again (menu button "Search"), set channels, switches and Studio layout again.</p>
+<p><b>Copying a model:</b> When a model is copied in Ethos, the sensors come along, but numbers, channels and switches do not (the model file belongs to the original).</p>
 <p><b>Remove:</b> First take the widget off the screen (Model › Screens), then uninstall it in FrSky Suite under Lua-Bibliothek.</p>
 <h2>11. Which radios</h2>
 <table><tr><th>Display</th><th>Radios</th></tr>

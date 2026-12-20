@@ -33,7 +33,7 @@ mkdir -p /tmp/glider-alt && git archive v0.10.1 src | tar -x -C /tmp/glider-alt
 lua test/update-test.lua /tmp/glider-alt/src/glider src/glider
 ```
 
-(`v0.10.1` ist der letzte veröffentlichte Stand. Ist das Speicherformat der Vorversion niedriger als das aktuelle, gibt der Test «Rückweg entfällt» aus: die alte Fassung liest einen neueren Speicher bewusst nicht.)
+(`v0.10.1` ist der letzte veröffentlichte Stand.) Geprüft werden alle Einstellungen, Sensoren, Kanäle und Schalter (auch Schalterstellung SF oben = member 15 und ein Sensor in einem Schalterfeld), Studio-Wahl, Merker und Flugliste; ab Speicherformat 6 stehen Kanäle und Schalter als `q_<name>=…` in der Datei. Dazu leere Felder, Fehlgriffe (Quelle «---») und der Rückweg: Die Vorversion liest, was die aktuelle schrieb, ohne Absturz; der Test nennt, was dabei verloren geht (bei älterem Speicherformat die Quellen).
 
 ## Simulator-Abläufe `test/*.json` (Bilder der Doku)
 

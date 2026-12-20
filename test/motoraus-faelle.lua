@@ -158,12 +158,17 @@ do
     and wu.cfg.z1Mot == true and wu.cfg.z2Mot == true and wu.cfg.z3Mot == true and wu.cfg.dMot == true)
   F.schreibe(wu)
   fall("j3) danach als FORMAT " .. F.FORMAT .. " geschrieben und wieder gelesen", mem.fmt == F.FORMAT and mem.ende == F.FORMAT and F.lies(wu) and wu.cfg[q[1]] == quelle)
-  fall("j4) Update: Studio-Wahl steht auf automatisch", wu.studioWahl == "" and mem.studio == "")
+  -- ab FORMAT 6 (Speicher-Linie): Studio-Wahl nicht mehr im Widget-Speicher, sondern in der Datei des Modells
+  fall("j4) Update: Studio-Wahl steht auf automatisch, nicht im Widget-Speicher", wu.studioWahl == "" and mem.studio == nil)
+  io.open = alt
+  local tmp = os.tmpname()
+  F.datei = function() return tmp end
   wu.studioWahl = "SD:/scripts/studio/Falsch.glider.lua"
   F.schreibe(wu)
+  F.schreibeDatei(wu)
   wu.studioWahl = nil
-  fall("j5) Studio-Wahl am Ende des Speichers geschrieben und gelesen", F.lies(wu) and wu.studioWahl == "SD:/scripts/studio/Falsch.glider.lua" and wu.cfg[q[1]] == quelle)
-  io.open = alt
+  fall("j5) Studio-Wahl in der Datei geschrieben und gelesen", F.lies(wu) and wu.studioWahl == "SD:/scripts/studio/Falsch.glider.lua" and wu.cfg[q[1]] == quelle and mem.studio == nil)
+  os.remove(tmp)
 end
 print(fehler == 0 and "ERGEBNIS: kein Fehler" or ("ERGEBNIS: " .. fehler .. " Fehler"))
 os.exit(fehler == 0 and 0 or 1)

@@ -215,9 +215,17 @@ M.folge = {
 -- 17 Quellen weiter ohne Verlust; die neuen sind danach leer.
 -- 5 (0.10.2): Merker «RSSI wurde von der Suche eingetragen» (Zahl 0 bis 3: 1 = RSSI, 2 = RSSI 900) als letzter Wert NACH
 -- «studio». FORMAT 1–4 lesen weiter ohne Verlust; der Merker gilt dort als gesetzt (beim Einrichten und bei «Suchen» darf VFR eingetragen werden).
-M.FORMAT = 5
-local FORMAT_ALT = { [1] = true, [2] = true, [3] = true, [4] = true, [5] = true }
+-- 6 (0.11.0, Speicher-Linie 20.12.2026): im Widget-Speicher nur noch fmt, die 14 Sensorfelder (Reihenfolge wie bisher,
+-- ohne die Kanal- und Schalterfelder) und ende. Kanal- und Schalterfelder (Q_DATEI), Studio-Wahl und Merker stehen in
+-- der Datei des Modells. FORMAT 1–5 lesen weiter ohne Verlust (17 bzw. 21 Quellen, studio, auto).
+M.FORMAT = 6
+local FORMAT_ALT = { [1] = true, [2] = true, [3] = true, [4] = true, [5] = true, [6] = true }
 local Q_ALT = 17
+
+-- Kanal- und Schalterfelder: in der Datei als q_<name>=<category>,<member>,<options>, ein Telemetriesensor ausnahmsweise
+-- als q_<name>=n:<Name>, nicht gewählt q_<name>= (leer). Gelesen über system.getSource (Speicher-Linie 20.12.2026).
+local Q_DATEI = { swSchlepp = true, swMotor = true, gas = true, sw1 = true, sw2 = true, swHoehe = true, stumm = true }
+M.Q_DATEI = Q_DATEI
 
 -- Feld zu einem Namen (Verzeichnis einmal aufbauen: Ethos begrenzt die Befehle je Aufruf).
 local INDEX = nil
@@ -287,18 +295,62 @@ local function pruefe(f, v)
 end
 
 -- Speicher (gemessen 26.1.2): der Widget-Speicher fasst rund 256 Byte und arbeitet nach Reihenfolge. Darum nur die
--- Quellen dorthin (mit Rahmen fmt/ende), alles andere in die Datei daten/<Modell>.txt nach Namen.
-local QUELLEN   -- einmal gebaut (M.folge ändert sich nie), spart je Lesen/Schreiben rund 1'000 Befehle (0.9.2)
-local function quellen()
-  if QUELLEN then return QUELLEN end
+-- Sensorfelder dorthin (mit Rahmen fmt/ende), alles andere in die Datei daten/<Modell>.txt nach Namen.
+-- quellen(true): alle Quellen wie bis FORMAT 5 (21, zum Lesen alter Speicher); quellen(): nur Sensorfelder (FORMAT 6).
+local QUELLEN, Q_ALLE   -- einmal gebaut (M.folge ändert sich nie), spart je Lesen/Schreiben rund 1'000 Befehle (0.9.2)
+local function quellen(alle)
+  if alle and Q_ALLE then return Q_ALLE end
+  if not alle and QUELLEN then return QUELLEN end
   local r = {}
   for _, name in ipairs(M.folge) do
     local f = M.feld(name)
-    if f and f[2] == "q" then r[#r + 1] = name end
+    if f and f[2] == "q" and (alle or not Q_DATEI[name]) then r[#r + 1] = name end
   end
-  QUELLEN = r
+  if alle then Q_ALLE = r else QUELLEN = r end
   return r
 end
+
+-- Kanal-/Schalterfeld als Text für die Datei ("" = nicht gewählt oder nicht lesbar).
+local function ganz(x)
+  return type(x) == "number" and x == x and x == math.floor(x) and x > -1e9 and x < 1e10
+end
+local function quelleText(q)
+  if not istQuelle(q) then return "" end
+  local okC, cat = pcall(q.category, q)
+  if not okC then return "" end
+  if CATEGORY_TELEMETRY_SENSOR ~= nil and cat == CATEGORY_TELEMETRY_SENSOR then
+    local okN, n = pcall(q.name, q)
+    if okN and type(n) == "string" and n ~= "" and n ~= "---" then return "n:" .. (n:gsub("[\r\n]", "")) end
+    return ""
+  end
+  local okM, m = pcall(q.member, q)
+  local okO, o = pcall(q.options, q)
+  if not (okM and okO) then return "" end
+  if o == nil then o = 0 end
+  if not (ganz(cat) and ganz(m) and ganz(o)) then return "" end
+  return string.format("%.0f,%.0f,%.0f", cat, m, o)
+end
+
+-- Kanal-/Schalterfeld aus der Datei: Quelle oder nil. Ein Fehlgriff liefert in Ethos nie nil, sondern eine Quelle mit
+-- Namen «---» (Sensoren, Schalter) oder leerem Namen (Kanäle): dann gilt das Feld als nicht gewählt.
+local function quelleLies(v)
+  if type(v) ~= "string" or v == "" or not (system and system.getSource) then return nil end
+  local arg
+  local n = v:match("^n:(.+)$")
+  if n then
+    arg = n
+  else
+    local c, m, o = v:match("^(%-?%d+),(%-?%d+),(%-?%d+)$")
+    if not c then return nil end
+    arg = { category = tonumber(c), member = tonumber(m), options = tonumber(o) }
+  end
+  local ok, q = pcall(system.getSource, arg)
+  if not ok or not istQuelle(q) then return nil end
+  local okN, nm = pcall(q.name, q)
+  if not okN or type(nm) ~= "string" or nm == "" or nm == "---" then return nil end
+  return q
+end
+M.quelleText, M.quelleLies = quelleText, quelleLies
 
 -- Dateiname zum aktuellen Modell (Ordner und Name, nur Buchstaben, Ziffern, _ und -).
 function M.datei()
@@ -383,9 +435,10 @@ function M.lies(w, nurDatei)
       if ok then return v end
       return nil
     end
-    local q = quellen()
     local fmt = hol("fmt")
     if FORMAT_ALT[fmt] then
+      -- bis FORMAT 5 alle 21 Quellen (FORMAT 1–3: die ersten 17), ab FORMAT 6 nur die Sensorfelder
+      local q = quellen(fmt <= 5)
       local werte = {}
       local nq = fmt <= 3 and Q_ALT or #q
       for i = 1, nq do werte[i] = hol("q" .. i) end
@@ -393,14 +446,19 @@ function M.lies(w, nurDatei)
         gefunden = true
         for i, name in ipairs(q) do c[name] = istQuelle(werte[i]) and werte[i] or nil end
         w.fmtGelesen = fmt                        -- Test: Speicherformat der Vorversion (Update-Beweis)
-        local wahl = fmt >= 3 and hol("studio") or nil
-        w.studioWahl = (type(wahl) == "string" and #wahl < 128) and wahl or ""
-        -- Merker «RSSI automatisch eingetragen» (ab FORMAT 5, nach «studio»); ältere Formate: gesetzt
-        local m = 3
-        if fmt >= 5 then m = hol("auto") end
-        if type(m) ~= "number" or m ~= m or m < 0 or m > 3 then m = 0 end
-        m = math.floor(m)
-        w.autoR1, w.autoR2 = m % 2 == 1, m >= 2
+        if fmt <= 5 then
+          local wahl = fmt >= 3 and hol("studio") or nil
+          w.studioWahl = (type(wahl) == "string" and #wahl < 128) and wahl or ""
+          -- Merker «RSSI automatisch eingetragen» (ab FORMAT 5, nach «studio»); ältere Formate: gesetzt
+          local m = 3
+          if fmt >= 5 then m = hol("auto") end
+          if type(m) ~= "number" or m ~= m or m < 0 or m > 3 then m = 0 end
+          m = math.floor(m)
+          w.autoR1, w.autoR2 = m % 2 == 1, m >= 2
+        else
+          -- ab FORMAT 6 stehen Studio-Wahl und Merker in der Datei (fehlt die Zeile: automatisch bzw. nicht gesetzt)
+          w.studioWahl, w.autoR1, w.autoR2 = "", false, false
+        end
       else
         print(tostring(w.name) .. ": gespeicherte Sensoren unlesbar, bitte neu zuweisen")
       end
@@ -440,6 +498,18 @@ function M.lies(w, nurDatei)
         elseif k:sub(1, 2) == "d_" then
           local x = tonumber(v)
           if x and x == x and x > -1e7 and x < 1e7 then dauer[k:sub(3)] = x end
+        elseif k:sub(1, 2) == "q_" then
+          -- Kanal-/Schalterfeld (ab FORMAT 6); steht die Zeile da, gilt sie vor einem älteren Widget-Speicher
+          local name = k:sub(3)
+          if Q_DATEI[name] then c[name] = quelleLies(v) end
+        elseif k == "studio" then
+          w.studioWahl = (#v < 128) and v or ""
+        elseif k == "auto" then
+          local m = tonumber(v)
+          if m and m == m and m >= 0 and m <= 3 then
+            m = math.floor(m)
+            w.autoR1, w.autoR2 = m % 2 == 1, m >= 2
+          end
         end
       end
     end
@@ -447,7 +517,7 @@ function M.lies(w, nurDatei)
   return gefunden
 end
 
--- Quellen in den Widget-Speicher (Ethos ruft das beim Speichern des Modells auf).
+-- Sensorfelder in den Widget-Speicher (Ethos ruft das beim Speichern des Modells auf). Sonst nichts (FORMAT 6).
 function M.schreibe(w)
   if not (storage and storage.write) then return end
   local c = w.cfg
@@ -458,8 +528,6 @@ function M.schreibe(w)
     pcall(storage.write, "q" .. i, istQuelle(v) and v or 0)
   end
   pcall(storage.write, "ende", M.FORMAT)
-  pcall(storage.write, "studio", type(w.studioWahl) == "string" and w.studioWahl or "")
-  pcall(storage.write, "auto", (w.autoR1 and 1 or 0) + (w.autoR2 and 2 or 0))
 end
 
 -- Zahlen, Texte, dauerhafte Werte, Flugliste und laufender Flug in die Datei. Gibt true zurück, wenn geschrieben.
@@ -480,7 +548,9 @@ function M.zeilen(w, teil, z)
     local f = IX[name]
     if f then
       local art = f[2]
-      if art ~= "q" then
+      if art == "q" then
+        if Q_DATEI[name] then n = n + 1; z[n] = "q_" .. name .. "=" .. quelleText(c[name]) end
+      else
         local v = c[name]
         if e then local x = e[name]; if x ~= nil then v = x end end
         if art == "b" then
@@ -498,6 +568,11 @@ function M.zeilen(w, teil, z)
 end
 
 function M.zeilen2(w, z)
+  -- Studio-Wahl und Merker «RSSI von der Suche eingetragen» (bis FORMAT 5 im Widget-Speicher)
+  local wahl = w.studioWahl
+  if type(wahl) ~= "string" or #wahl >= 128 then wahl = "" end
+  z[#z + 1] = "studio=" .. (wahl:gsub("[\r\n]", ""))
+  z[#z + 1] = "auto=" .. ((w.autoR1 and 1 or 0) + (w.autoR2 and 2 or 0))
   local namen = {}
   for k, x in pairs(w.dauer or {}) do
     if type(k) == "string" and type(x) == "number" and x == x then namen[#namen + 1] = k end
