@@ -34,33 +34,18 @@ return function(w, F, A)
   end
   form.addStaticText(form.addLine(name), nil, "Version " .. tostring(w.version or ""))
 
-  -- Liegen «Stumm» und «Motor aus» auf derselben Quelle, ist bei Motor aus alles stumm ausser den roten Alarmen.
-  -- Gleich heisst: gleiche Kategorie und Nummer, gleicher Name, oder ein Schalter und eine Stellung davon (SF / SF↓).
-  local function nameVon(q)
-    local ok, n = pcall(q.name, q)
-    return ok and type(n) == "string" and n or nil
-  end
-  local function gleich(a, b)
-    if a == nil or b == nil then return false end
-    local ok1, k1 = pcall(a.category, a)
-    local ok2, k2 = pcall(b.category, b)
-    local ok3, m1 = pcall(a.member, a)
-    local ok4, m2 = pcall(b.member, b)
-    if ok1 and ok2 and ok3 and ok4 and k1 ~= nil and k1 == k2 and m1 == m2 then return true end
-    local n1, n2 = nameVon(a), nameVon(b)
-    if not n1 or not n2 or n1 == "" or n2 == "" then return false end
-    if n1 == n2 then return true end
-    if #n1 > #n2 then n1, n2 = n2, n1 end
-    -- Rest nach dem kürzeren Namen nur Stellungszeichen (↑ - ↓, keine Buchstaben/Ziffern): Stellung desselben Schalters
-    return n2:sub(1, #n1) == n1 and not n2:sub(#n1 + 1):find("[%w]")
-  end
-  if gleich(c.stumm, c.swMotor) then
-    form.addStaticText(form.addLine(T.mStummMotor or "Stumm = Motor aus"), nil, T.mStummMotorT or "")
-  end
-
-  -- Studio-Datei (Lua-Studio-Format v1): Stand anzeigen, zurück auf Studio-Stand bzw. Standard
+  -- Studio-Datei (Lua-Studio-Format v1): Stand und Knopf «Zurück» in einer Zeile (Linie, Konzept Abschnitt 6): zurück
+  -- auf Studio-Stand (mit Datei) bzw. auf Standard (ohne), mit Rückfrage
   local mitStudio = w.sd and w.sd.status == "geladen"
-  form.addStaticText(form.addLine(T.mStudio), nil, mitStudio and T.mStudioGeladen or T.mStudioFehlt)
+  local ls = form.addLine(T.mStudio .. ": " .. (mitStudio and T.mStudioGeladen or T.mStudioFehlt))
+  if form.addButton and A.zurueckStd then
+    local tz = mitStudio and T.mStudioZurueck or T.mStandardZurueck
+    form.addButton(ls, nil, { text = T.mZurueckKnopf, press = function()
+      frage(tz .. "?", tz, T.mZurueckJa, function() A.zurueckStd() end)
+    end })
+  else
+    form.addStaticText(ls, nil, "")
+  end
   -- Studio-Layout wählen (R2): alle *.glider.lua der drei Orte ohne .funke.lua, nur beim Öffnen des Menüs gesucht.
   -- Zeigt SCRIPTS: auf denselben Ordner wie SD: oder RADIO: (gleiche Dateiliste), erscheint der Ort nur einmal.
   if form.addChoiceField and A.studioWahl then
@@ -100,11 +85,29 @@ return function(w, F, A)
       return 0
     end, function(v) A.studioWahl(pfade[v] or "") end)
   end
-  if form.addButton and A.zurueckStd then
-    local tz = mitStudio and T.mStudioZurueck or T.mStandardZurueck
-    form.addButton(form.addLine(tz), nil, { text = T.mZurueckKnopf, press = function()
-      frage(tz .. "?", tz, T.mZurueckJa, function() A.zurueckStd() end)
-    end })
+
+  -- Liegen «Stumm» und «Motor aus» auf derselben Quelle, ist bei Motor aus alles stumm ausser den roten Alarmen.
+  -- Gleich heisst: gleiche Kategorie und Nummer, gleicher Name, oder ein Schalter und eine Stellung davon (SF / SF↓).
+  local function nameVon(q)
+    local ok, n = pcall(q.name, q)
+    return ok and type(n) == "string" and n or nil
+  end
+  local function gleich(a, b)
+    if a == nil or b == nil then return false end
+    local ok1, k1 = pcall(a.category, a)
+    local ok2, k2 = pcall(b.category, b)
+    local ok3, m1 = pcall(a.member, a)
+    local ok4, m2 = pcall(b.member, b)
+    if ok1 and ok2 and ok3 and ok4 and k1 ~= nil and k1 == k2 and m1 == m2 then return true end
+    local n1, n2 = nameVon(a), nameVon(b)
+    if not n1 or not n2 or n1 == "" or n2 == "" then return false end
+    if n1 == n2 then return true end
+    if #n1 > #n2 then n1, n2 = n2, n1 end
+    -- Rest nach dem kürzeren Namen nur Stellungszeichen (↑ - ↓, keine Buchstaben/Ziffern): Stellung desselben Schalters
+    return n2:sub(1, #n1) == n1 and not n2:sub(#n1 + 1):find("[%w]")
+  end
+  if gleich(c.stumm, c.swMotor) then
+    form.addStaticText(form.addLine(T.mStummMotor or "Stumm = Motor aus"), nil, T.mStummMotorT or "")
   end
 
   -- erkannte Akkuart je Sensor (Zellensensor oder nur Gesamtspannung)

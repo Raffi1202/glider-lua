@@ -37,11 +37,11 @@ Deutsch und Englisch.
 
 ## Schnellstart
 
-1. Aus dem neusten **Release** `Glider-0.10.1.zip` laden (`Glider-0.10.1-share.zip` enthält zusätzlich die Anleitungen).
+1. Aus dem neusten **Release** `Glider-0.11.0.zip` laden (`Glider-0.11.0-share.zip` enthält zusätzlich die Anleitungen).
 2. Sender per USB anschliessen, am Sender **Ethos Suite** wählen und auf dem Computer die **FrSky Suite** öffnen.
 3. Suite › **Lua-Bibliothek** › **Von lokaler ZIP installieren** › ZIP wählen. Danach den Sender neu starten.
 4. Modell › Bildschirme › **+** › Layout **Vollbild** (oder ein Feld mit Leisten) › ins Feld tippen › Widget **Glider**.
-5. In Ethos die Sensoren suchen, dann Widget-Menü › **Sensoren suchen (nur leere)** › **Suchen** und das Ergebnis kontrollieren. Hat das Modell schon eine Datendatei (z. B. Widget entfernt und neu eingesetzt) und sind alle Sensorfelder leer, füllt die automatische Suche sie von selbst, sobald Telemetrie läuft.
+5. In Ethos die Sensoren suchen, dann Widget-Menü › **Sensoren automatisch suchen** › **Suchen (nur leere)** und das Ergebnis kontrollieren. Hat das Modell schon eine Datendatei (z. B. Widget entfernt und neu eingesetzt) und sind alle Sensorfelder leer, füllt die automatische Suche sie von selbst, sobald Telemetrie läuft.
 
 Ohne Suite: Sender als USB-Speicher anschliessen und den Ordner `glider` nach `scripts/` auf die SD-Karte kopieren.
 
@@ -85,7 +85,7 @@ Ein Layout für alle Modelle: Legt man `Standard.glider.lua` in `scripts/studio/
 | 480 × 320, Berührung | X18, X18S, X18SE, Twin X Lite, Twin X Lite S |
 | 480 × 272, ohne Berührung | X10, X10S, X10 Express, X12S (mit Ethos) |
 
-Elektrik und Flüge gibt es nur im Vollbild. Der Gasgeber wird als «S1» gesucht; bei manchen Sendern im Menü von Hand wählen.
+Elektrik und Flüge gibt es im Vollbild und (ab 0.11.0) in der Kompaktansicht. Der Gasgeber wird als «S1» gesucht; bei manchen Sendern im Menü von Hand wählen.
 
 ## Wo liegt was
 

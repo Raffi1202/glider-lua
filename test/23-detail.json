@@ -51,21 +51,24 @@
   {
    "tipp": [
     618,
-    132
+    199
    ]
   },
   {
    "zustand": {
-    "dialog": "detail"
+    "dialog": "",
+    "extra": {
+     "wahl": 2
+    }
    }
   },
   {
-   "bild": "docs/bilder-simulator/Glider - Sim 800x480 17 Detail.png"
+   "bild": "docs/bilder-simulator/Glider - Sim 800x480 17 Flug gewaehlt.png"
   },
   {
    "tipp": [
-    312,
-    440
+    400,
+    453
    ]
   },
   {
@@ -74,7 +77,7 @@
    }
   },
   {
-   "bild": "docs/bilder-simulator/Glider - Sim 800x480 18 Detail Rueckfrage Flug loeschen.png"
+   "bild": "docs/bilder-simulator/Glider - Sim 800x480 18 Rueckfrage Flug loeschen.png"
   },
   {
    "tipp": [
@@ -86,25 +89,15 @@
    "zustand": {
     "dialog": "",
     "extra": {
-     "nListe": 2
+     "nListe": 2,
+     "wahl": 2
     }
    }
   },
   {
    "tipp": [
-    618,
-    132
-   ]
-  },
-  {
-   "zustand": {
-    "dialog": "detail"
-   }
-  },
-  {
-   "tipp": [
-    618,
-    440
+    135,
+    453
    ]
   },
   {
@@ -114,6 +107,9 @@
      "nListe": 2
     }
    }
+  },
+  {
+   "warte": 500
   }
  ]
 }

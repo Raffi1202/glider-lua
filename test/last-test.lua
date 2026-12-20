@@ -90,16 +90,47 @@ repeat until F.flugHappen(r2, 40)
 assert(#r2.liste == 40 and r2.liste[40].t == 999 and #r2.liste[1].ph == 8, "Rundlauf: Liste anders")
 local a = io.open(TMP .. "/daten/Last.txt.neu", "r")
 assert(a == nil, ".neu bleibt liegen")
--- 6 paint der Seite Flüge mit voller Liste (Vollbild 800 x 480, beide Designs)
+-- 6 paint der Seiten Flüge und Elektrik allein (Linie, 0.11.0): volle Liste, GESAMT, Flug 40 gewählt (8 Phasen),
+-- laufender Flug gewählt (8 Phasen); Seite 2 im schlimmsten Fall 3 Akkus × 12 Zellen mit Empfang 3 Zeilen.
+-- Vollbild 800 x 480 und 480 x 272, Kompakt 784 x 316 und 472 x 210, beide Designs.
 local Z = assert(loadfile("zeichnen.lua"))()
 local S3 = assert(loadfile("seite3.lua"))()
+local S2 = assert(loadfile("seite2.lua"))()
 r.T = assert(loadfile("texte.lua"))()(1)
+r.ziele, r.nZiele, r.lAb = {}, 0, 0
+local ph8 = {}
+for p = 1, 8 do ph8[p] = { "Thermik lang " .. p, p * 61 } end
+local e2 = { name = "E", T = r.T, cfg = { rxvfr = true, vfr = true, vfr2 = true }, g = { vfrW = 50, z1Warn = 3.6, z1Alarm = 3.4 },
+  akMin = { 3.9, 7.8, 46.2 }, rssiMin = 41, ziele = {}, nZiele = 0,
+  v = { antrieb = 3, strom = 123.4, mah = 12345, link = 97, rxvfr = 97, vfr24 = 45, vfr900 = 88, rssi24 = 80, rssi900 = 71,
+    zweiBand = true, st = { a3 = 1, rssi = 2 } }, ak = {} }
+for i = 1, 3 do
+  local a = { da = true, zellen = true, n = 12, S = 12, typ = 1, rolle = i == 3 and 2 or 0, summe = 47.9, p = 55, diff = 0.12 }
+  for n = 1, 12 do a[n] = 3.3 + n * 0.07 end
+  e2.ak[i] = a
+end
 for _, hell in ipairs({ false, true }) do
-  Z.farben(hell)
-  local L = Z.layout(800, 480)
-  zaehle("paint Seite Flüge " .. (hell and "hell" or "dunkel"), 10000, S3.zeichne, r, L, Z)
-  r.detailNr = 40
-  zaehle("paint Detail Flug 40 " .. (hell and "hell" or "dunkel"), 10000, S3.detail, r, L, Z)
+  Z.design(hell)
+  for _, gr in ipairs({ { 800, 480 }, { 480, 272 }, { 784, 316 }, { 472, 210 } }) do
+    local L = Z.layout(gr[1], gr[2])
+    local n = (hell and "hell " or "dunkel ") .. gr[1] .. "x" .. gr[2]
+    r.flug, r.wahl = nil, nil
+    S3.summe(r)
+    r.nZiele = 0
+    zaehle("paint Flüge GESAMT " .. n, 10000, S3.zeichne, r, L, Z)
+    r.wahl, r.nZiele = 40, 0
+    r.liste[40].ph = ph8
+    zaehle("Flug 40 vorbereiten (Antippen/wakeup) " .. n, 10000, S3.vorbereiten, r, Z, L)
+    zaehle("paint Flüge Flug 40 gewählt " .. n, 10000, S3.zeichne, r, L, Z)
+    r.flug = { t = 3725, art = 1, ak = 210, hmax = 455, vmax = 4.1, vmin = -3.2, mot = 31, rxmin = 4.9, ph = ph8 }
+    r.wahl, r.nZiele = 0, 0
+    zaehle("laufenden Flug vorbereiten " .. n, 10000, S3.vorbereiten, r, Z, L)
+    zaehle("paint Flüge laufender Flug gewählt " .. n, 10000, S3.zeichne, r, L, Z)
+    r.flug, r.wahl = nil, nil
+    zaehle("Seite Elektrik vorbereiten (wakeup) " .. n, 10000, S2.vorbereiten, e2, Z, L)
+    e2.nZiele = 0
+    zaehle("paint Elektrik 3 × 12 Zellen " .. n, 10000, S2.zeichne, e2, L, Z)
+  end
 end
 
 -- 7 configure (Ethos baut das Widget-Menü): volle Liste, DE und EN. Jedes form-Feld ist eine Attrappe.
@@ -140,7 +171,10 @@ local KOPF_FALL = {
   { "Phase Motor Zustand | Senderakku Balken Modell", { 2, 3, 1 }, { 5, 6, 9 } },
   { "Werk | Empfängerakku Uhrzeit Flugnummer", { 1, 2, 3 }, { 4, 8, 10 } },
 }
-for _, fall in ipairs(KOPF_FALL) do
+local FENSTER = { { 800, 480 }, { 784, 316 }, { 480, 272 }, { 472, 210 } }
+for fi, fall in ipairs(KOPF_FALL) do
+  local fw = FENSTER[(fi - 1) % #FENSTER + 1]                 -- jeder Kopf-Fall in einer anderen Fenstergrösse
+  rawset(lcd, "getWindowSize", function() return fw[1], fw[2] end)
   local k = K.neu()
   local c = k.cfg
   c.hoehe, c.vario, c.rssi, c.speed, c.a1, c.a2, c.vfr, c.rxvfr = q(312), q(1.4), q(88), q(54), q(4.95), q(23.1), q(97), q(95)
@@ -158,13 +192,27 @@ for _, fall in ipairs(KOPF_FALL) do
       k.phaseAnz = "THERMIK SEHR LANG"
       k.nAktiv, k.meldText, k.stufe, k.zustand = 1, "Empfang schwach 35 %", 2, "alarm"
       -- erstes Bild: Pillentexte noch nicht gekürzt gemerkt (kopf.lua sucht die Breiten einmal, 0.10.1)
-      zaehle("paint Seite " .. s .. " + Kopf erstes Bild " .. (hell and "hell " or "dunkel ") .. fall[1], 10000, K.zeichne, k)
+      local n = fw[1] .. "x" .. fw[2] .. " " .. (hell and "hell " or "dunkel ") .. fall[1]
+      zaehle("paint Seite " .. s .. " + Kopf erstes Bild " .. n, 10000, K.zeichne, k)
       uhr = uhr + 0.21 K.wecke(k)
-      zaehle("paint Seite " .. s .. " + Kopf " .. (hell and "hell " or "dunkel ") .. fall[1], 10000, K.zeichne, k)
+      zaehle("paint Seite " .. s .. " + Kopf " .. n, 10000, K.zeichne, k)
+      if s == 3 then                                         -- Linie: Flug gewählt (Werte links statt GESAMT)
+        k.wahl = 40
+        k.liste[40].ph = r.liste[40].ph
+        uhr = uhr + 0.21
+        zaehle("wakeup Seite 3 nach Wahl Flug 40 " .. n, 10000, K.wecke, k)
+        zaehle("paint Seite 3 Flug 40 gewählt " .. n, 10000, K.zeichne, k)
+        k.wahl = 0
+        uhr = uhr + 0.21
+        K.wecke(k)
+        zaehle("paint Seite 3 laufender Flug gewählt " .. n, 10000, K.zeichne, k)
+        k.wahl = nil
+      end
     end
   end
 end
 -- wakeup: Seite Flüge sichtbar, 40 Flüge werden in Häppchen gelesen
+rawset(lcd, "getWindowSize", function() return 800, 480 end)
 local k = K.neu()
 k.sdAuf, k.seite = false, 3
 local roh = {}

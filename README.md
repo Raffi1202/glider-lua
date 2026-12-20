@@ -36,11 +36,11 @@ height and thermals and announces them, and it keeps a list of all flights. Disp
 
 ## Quick start
 
-1. Download `Glider-0.10.1.zip` from the latest **release** (`Glider-0.10.1-share.zip` also contains the manuals).
+1. Download `Glider-0.11.0.zip` from the latest **release** (`Glider-0.11.0-share.zip` also contains the manuals).
 2. Connect the radio by USB, choose **Ethos Suite** on the radio and open the **FrSky Suite** on the computer.
 3. Suite › **Lua library** › **Install from local ZIP** › choose the ZIP. Then restart the radio.
 4. Model › Screens › **+** › layout **Full screen** (or one frame with bars) › tap the frame › widget **Glider**.
-5. Discover the sensors in Ethos, then widget menu › **Find sensors (empty only)** › **Search**, and check the result. If the model already has a data file (for example the widget was removed and added again) and all sensor fields are empty, the automatic search fills them by itself as soon as telemetry runs.
+5. Discover the sensors in Ethos, then widget menu › **Find sensors automatically** › **Search (empty only)**, and check the result. If the model already has a data file (for example the widget was removed and added again) and all sensor fields are empty, the automatic search fills them by itself as soon as telemetry runs.
 
 ## Documentation
 
@@ -82,7 +82,7 @@ One layout for all models: put `Standard.glider.lua` into `scripts/studio/` and 
 | 480 × 320, touch | X18, X18S, X18SE, Twin X Lite, Twin X Lite S |
 | 480 × 272, no touch | X10, X10S, X10 Express, X12S (with Ethos) |
 
-The pages Power and Flights exist in full screen only.
+The pages Power and Flights exist in full screen and (from 0.11.0) in the compact view.
 
 ## License
 

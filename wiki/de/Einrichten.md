@@ -3,7 +3,7 @@
 # Einrichten
 
 1. Zuerst in Ethos die Sensoren suchen: **Modell › Telemetrie › Sensoren suchen**.
-2. Widget-Menü öffnen (Vollbild: Taste **DISP**, dann Widget antippen) › **Sensoren suchen (nur leere)** › **Suchen**. Gefundene Sensoren kontrollieren; was du von Hand wählst, bleibt.
+2. Widget-Menü öffnen (Vollbild: Taste **DISP**, dann Widget antippen) › **Sensoren automatisch suchen** › **Suchen (nur leere)**. Gefundene Sensoren kontrollieren; was du von Hand wählst, bleibt.
 3. Modellart wählen: **Segler** oder **E-Segler** (zeigt Motorzustand und Antriebsakku).
 4. Akkus (Zellensensor oder nur Gesamtspannung, Zellenzahl), Grenzen und Schalter einstellen.
 

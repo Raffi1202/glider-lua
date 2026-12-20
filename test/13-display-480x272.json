@@ -130,16 +130,19 @@
   {
    "tipp": [
     371,
-    77
+    140
    ]
   },
   {
    "zustand": {
-    "dialog": "detail"
+    "dialog": "",
+    "extra": {
+     "wahl": 2
+    }
    }
   },
   {
-   "bild": "docs/bilder-simulator/Glider - Sim 480x272 17 Detail.png",
+   "bild": "docs/bilder-simulator/Glider - Sim 480x272 17 Flug gewaehlt.png",
    "schnitt": [
     480,
     272
@@ -147,8 +150,8 @@
   },
   {
    "tipp": [
-    372,
-    245
+    80,
+    253
    ]
   },
   {

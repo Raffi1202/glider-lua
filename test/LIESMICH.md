@@ -19,6 +19,7 @@ Aufruf: `cd src/glider && lua ../../test/<name>.lua`
 | `motoraus-faelle.lua` | «Alarm auch bei Motor aus», Grenzen, Empfangsalarm | nur Lua |
 | `gas-faelle.lua` | Gas umkehren, Motor läuft, Speicherreihenfolge | nur Lua |
 | `design-faelle.lua` | Hell/Dunkel-Design | nur Lua |
+| `wahl-faelle.lua` | Flugwahl auf Seite 3 (Linie, ab 0.11.0): nach dem Flug ist der beendete Flug gewählt, Löschen und Zurücksetzen passen die Wahl an, Knöpfe GESAMT / FLUG n LÖSCHEN, Drehrad, Seitenzahl antippen | nur Lua |
 | `studio-faelle.lua` | Lua-Studio-Datei (Format 1): Angriffsdateien, Grenzen, `.funke.lua`, Info-Datei, Befehle, Speicher | die Dateien in `test/format1-testdateien/` (liegen im Repo); mit der Umgebungsvariablen `GLIDER_FORMAT_TESTS=<Ordner>/` (mit `/` am Ende) lässt sich ein anderer Ordner nehmen |
 
 ## Update-Test

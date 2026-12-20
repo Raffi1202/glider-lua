@@ -3,7 +3,7 @@
 # Setup
 
 1. Discover the sensors in Ethos first: **Model › Telemetry › Discover new sensors**.
-2. Open the widget menu (full screen: press **DISP**, then tap the widget) › **Find sensors (empty only)** › **Search**. Check the sensors it found; what you choose by hand stays.
+2. Open the widget menu (full screen: press **DISP**, then tap the widget) › **Find sensors automatically** › **Search (empty only)**. Check the sensors it found; what you choose by hand stays.
 3. Choose the model type: **Glider** or **E-glider** (shows the motor state and the motor battery).
 4. Set the batteries (cell sensor or only pack voltage, cell count), the limits and the switches.
 

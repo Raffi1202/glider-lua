@@ -46,7 +46,7 @@
 </head>
 <body>
 <h1>Glider</h1>
-<div class="unter">Flight display for gliders and electric gliders · Manual · Version 0.10.1 · 30 Nov 2026</div>
+<div class="unter">Flight display for gliders and electric gliders · Manual · Version 0.11.0 · 20 Dec 2026</div>
 <div class="bild schmal"><img src="../bilder-simulator/Glider - Sim 800x480 12 Englisch.png" alt="Glider on the radio"></div>
 <p><b>Glider</b> is a display (a “widget”) for FrSky radios with Ethos and a colour screen. On a full screen it shows vario,
 altitude, flight time, batteries and link, detects launch, release height and thermals and announces them. Every flight
@@ -57,7 +57,7 @@ goes into a list with a summary, and you are warned when altitude, battery or li
 <li>A model with working telemetry and sensors already discovered (Model › Telemetry › Discover new sensors).</li>
 <li>A vario with altitude and climb. Without a vario there is no flight detection, release height or thermal.</li>
 <li>A computer with FrSky Suite and a USB cable.</li>
-<li>The file <code>Glider-0.10.1.zip</code>. It is inside <code>Glider-0.10.1-share.zip</code> next to this manual. Unpack only the outer ZIP, not the inner one.</li>
+<li>The file <code>Glider-0.11.0.zip</code>. It is inside <code>Glider-0.11.0-share.zip</code> next to this manual. Unpack only the outer ZIP, not the inner one.</li>
 </ul>
 
 <h2>2. Install</h2>
@@ -66,7 +66,7 @@ goes into a list with a summary, and you are warned when altitude, battery or li
 <li>The radio shows a choice. Select <b>Ethos Suite</b>.</li>
 <li>Open <b>FrSky Suite</b> on the computer. The radio appears at the top.</li>
 <li>Click <b>Lua-Bibliothek</b> (Lua library), then <b>Von lokaler ZIP installieren</b> (install from local ZIP).</li>
-<li>Select <code>Glider-0.10.1.zip</code>. The Suite copies everything into the folder <code>scripts/glider/</code> on the radio.</li>
+<li>Select <code>Glider-0.11.0.zip</code>. The Suite copies everything into the folder <code>scripts/glider/</code> on the radio.</li>
 <li>Unplug the cable and restart the radio.</li>
 </ol>
 <p class="klein">Without the Suite: connect the radio as “USB storage” and copy the folder <code>glider</code> from the ZIP into the
@@ -76,8 +76,8 @@ folder <code>scripts</code> on the radio. Overwrite an existing folder, do not d
 <p>The widget needs a whole screen. Two layouts fit; the widget detects by itself which one you chose:</p>
 <ul>
 <li><b>Full screen</b> (one single large frame without bars): three pages with all values (chapter 5).</li>
-<li><b>One frame with top and bottom bar</b>: the <b>compact view</b> with the key values at a glance; Ethos keeps showing
-model name and radio battery at the top (chapter 5, “Compact view”).</li>
+<li><b>One frame with top and bottom bar</b>: the <b>compact view</b> with the same three pages, page 1 with the key
+values at a glance; Ethos keeps showing model name and radio battery at the top (chapter 5, “Compact view”).</li>
 </ul>
 <p>In an even smaller frame it only shows “Area too small”.</p>
 <ol>
@@ -98,7 +98,7 @@ model name and radio battery at the top (chapter 5, “Compact view”).</li>
 “… sensors assigned automatically”. Check every line anyway:</p>
 <ol>
 <li>Power up the model so telemetry is running.</li>
-<li>Open the widget menu. At <b>Find sensors (empty only)</b> tap <b>Search</b>. The search runs within a few seconds after you close the menu; the result then appears in the orange bar at the top of the display. Only empty lines are searched.</li>
+<li>Open the widget menu. At <b>Find sensors automatically</b> tap <b>Search (empty only)</b>. The search runs within a few seconds after you close the menu; the result then appears in the orange bar at the top of the display. Only empty lines are searched.</li>
   <li>Below every sensor found you see <b>ID</b> (Physical ID) and <b>AppID</b>, so sensors with the same name can be told apart. If it says “n sensors match, chosen: … - please check”, the Lua picked one of several matching sensors (first one with a value, otherwise the lowest number). Check that it is the right one.</li>
 <li>Open the groups <b>Sensors</b>, <b>Batteries</b> and <b>Launch and release height</b> and check every line. Select anything empty or wrong by hand.</li>
 </ol>
@@ -133,27 +133,30 @@ and there is no cell warning for this battery.</p>
 LiPo 3.50 / 3.30 V, LiFe 3.10 / 2.90 V, NiMH 1.15 / 1.05 V (warning / alarm).</p>
 
 <h2 class="neu">5. The display</h2>
-<p>The display has three pages: <b>Flight</b>, <b>Power</b> and <b>Flights</b>. Swipe left or right or turn the rotary wheel to
-change page. “Start page” sets which page comes first.</p>
+<p>The display has three pages: <b>Flight</b>, <b>Power</b> and <b>Flights</b>. Swipe left or right, turn the rotary wheel or tap the
+page number at the top right (e.g. “1/3”, full screen only) to change page. On the page Flights the rotary wheel selects the
+flight; before the first flight TOTAL is shown again, one more step back brings page 2. “Start page” sets which page comes
+first. All Luas look the same: tiles with a coloured bar on the left (rings: stripe at the top). If a warning or alarm limit
+is set for the value, the bar shows its state (green, orange, red), otherwise the accent colour.</p>
 <h3>Page 1: Flight</h3>
 <div class="bild">
 <img src="../bilder-simulator/Glider - Sim 800x480 12 Englisch.png" alt="display with numbers">
-<span class="nr" style="left:2%;top:4%">1</span><span class="nr" style="left:16.5%;top:4%">2</span>
-<span class="nr" style="left:41%;top:4%">3</span><span class="nr" style="left:60%;top:4%">4</span>
-<span class="nr" style="left:3%;top:20%">5</span><span class="nr" style="left:40.5%;top:20%">6</span>
-<span class="nr" style="left:71.5%;top:20%">7</span><span class="nr" style="left:3%;top:62%">8</span>
-<span class="nr" style="left:3%;top:89%">9</span>
+<span class="nr" style="left:5%;top:9.5%">1</span><span class="nr" style="left:22%;top:9.5%">2</span>
+<span class="nr" style="left:50%;top:4%">3</span><span class="nr" style="left:86%;top:9.5%">4</span>
+<span class="nr" style="left:18%;top:18.5%">5</span><span class="nr" style="left:57%;top:18.5%">6</span>
+<span class="nr" style="left:92%;top:18.5%">7</span><span class="nr" style="left:35%;top:60.5%">8</span>
+<span class="nr" style="left:12%;top:89%">9</span>
 </div>
 <table><tr><th style="width:9mm">No.</th><th style="width:34mm">What you see</th><th>What it means</th></tr>
 <tr><td><span class="n">1</span></td><td>State</td><td><span class="gruen">OK</span> = all fine. <span class="orange">WARNING</span> = a value has passed the first limit. <span class="rot">ALARM</span> = a value has passed the second limit. Grey “NO DATA” = no telemetry. The bar below names the cause, here “ALTITUDE 152 m | MOTOR BATTERY 9 %”.</td></tr>
 <tr><td><span class="n">2</span></td><td>Flight mode</td><td>Name of the active flight mode of the model. Time per flight mode is in the flight list.</td></tr>
 <tr><td><span class="n">3</span></td><td>Motor</td><td>Only with model type “E-glider”. “MOTOR OFF” = switch “Motor off” is active. “MOTOR ON” = enabled, throttle below the threshold. “MOTOR RUN” = enabled and throttle at or above “Motor runs from throttle” (default 10 %).</td></tr>
 <tr><td><span class="n">4</span></td><td>Fields on the right, page</td><td>Up to three selectable fields, default VFR (link quality in %) and flight time. On the far right always the page, e.g. “1/3”. Choose what is shown top left and right in the menu under Display › Header bar.</td></tr>
-<tr><td><span class="n">5</span></td><td>Tile 1 (default VARIO)</td><td>Climb in m/s (green) or sink (red), bar on the left up to “Vario scale ±”. Below “Avg 20 s” and “Max”.</td></tr>
-<tr><td><span class="n">6</span></td><td>Tile 2 (default ALTITUDE)</td><td>Altitude from the vario in m. Below “Max” of this flight and “Release height” (chapter 7).</td></tr>
-<tr><td><span class="n">7</span></td><td>Tile 3 (default FLIGHT TIME)</td><td>Time since the detected launch in minutes:seconds, below the time in the current flight mode and the motor run time.</td></tr>
+<tr><td><span class="n">5</span></td><td>Tile 1 (default VARIO)</td><td>Climb in m/s (green) or sink, column on the right up to “Vario scale ±”. Below “Avg 20 s” and “MAX”.</td></tr>
+<tr><td><span class="n">6</span></td><td>Tile 2 (default ALTITUDE)</td><td>Altitude from the vario in m. Below “MAX” of this flight and “Release height” (chapter 7).</td></tr>
+<tr><td><span class="n">7</span></td><td>Tile 3 (default FLIGHT TIME)</td><td>Time since the detected launch in minutes:seconds, below the current flight mode with its time and the motor run time.</td></tr>
 <tr><td><span class="n">8</span></td><td>History</td><td>“VARIO HISTORY 2 MIN”: climb and sink of the last 2 minutes as a line (climb green, sink orange). The thin grey line is the “thermal threshold”. “History” selects vario, altitude or off.</td></tr>
-<tr><td><span class="n">9</span></td><td>Bottom bar</td><td>Three selectable fields, default Receiver (voltage), Motor batt. (% / voltage) and Link (%).</td></tr>
+<tr><td><span class="n">9</span></td><td>Bottom bar</td><td>Three selectable fields, default RX batt. (voltage), Motor batt. (% / voltage) and Link.</td></tr>
 </table>
 <p>A short grey dash instead of a number means: this value is not arriving or no sensor is assigned. An orange bar below the
 header reports an event, e.g. “THERMAL +2.4 m/s” or “RELEASE HEIGHT 285 m”.</p>
@@ -162,14 +165,15 @@ header reports an event, e.g. “THERMAL +2.4 m/s” or “RELEASE HEIGHT 285 m�
 <div class="t">Compact view in English (472 × 210, X18 and Twin X Lite). X20 and X18RS: 784 × 316, X14: 630 × 258.</div></div>
 <table>
 <tr><th style="width:34mm">Part</th><th>What it shows</th></tr>
-<tr><td>Top bar</td><td>Flight time, state (OK / WARNING / ALARM), motor (electric glider only), flight mode and the link on the right. A warning or note (e.g. “THERMAL +2.4 m/s”) replaces these.</td></tr>
-<tr><td>Ring vario</td><td>Climb green to the right, sink orange to the left, full at “Vario scale ±”.</td></tr>
+<tr><td>Top bar</td><td>Flight time, state (OK / WARNING / ALARM), motor (electric glider only), flight mode and the link on the right. A warning or note (e.g. “THERMAL +2.4 m/s”) replaces these. The bar is shown on all three pages.</td></tr>
+<tr><td>Ring vario</td><td>Zero at the top (white mark): climb green to the right, sink in the accent colour to the left, full at “Vario scale ±”.</td></tr>
 <tr><td>Ring altitude</td><td>Altitude; the ring is full at the altitude alarm, without one at the next hundred above the highest altitude.</td></tr>
 <tr><td>Ring motor battery</td><td>Battery in % and the voltage below. On a pure glider without motor battery it shows the link.</td></tr>
-<tr><td>Ring receiver battery</td><td>Voltage and % below.</td></tr>
+<tr><td>Ring RX battery</td><td>Voltage of the receiver battery, below the lowest value (MIN).</td></tr>
 <tr><td>8 fields</td><td>Flight mode with time, release height, max altitude, avg climb 20 s, speed, current, used and thermal gain (chapter 7).</td></tr>
 </table>
-<p>The pages Power and Flights exist in full screen only. All warnings and announcements work the same in both views.</p>
+<p>The pages Power and Flights also exist in the compact view: swipe left or right or turn the rotary wheel
+(the compact view has no page number). All warnings and announcements work the same in both views.</p>
 <h3>Theme: light or dark</h3>
 <div class="bild schmal"><img src="../bilder-simulator/Glider - Sim 800x480 40 Hell Seite 1.png" alt="Page 1 light"></div>
 <p>By default Glider follows the theme of the radio (System › General › Theme: Light or Dark). When you switch the radio,
@@ -180,16 +184,20 @@ there so they stay readable.</p>
 
 <h3>Page 2: Power</h3>
 <div class="bild schmal"><img src="../bilder-simulator/Glider - Sim 800x480 14 Elektrik.png" alt="Power"></div>
-<p>Left the motor battery: battery % large, next to it the total voltage, below one bar per cell with the cell voltage in V
-(cell sensor only). At the bottom used capacity and current; the last line tells where the % comes from (“% from ESC”,
-“% from used” or “% from voltage”). Top right the receiver battery with voltage and “Min”, bottom right the link in % with
-its lowest value. Each battery tile shows cell count and type at the top right, e.g. “3S LiPo”.</p>
+<p>At the top one column per battery, the motor battery first: top left name, cell count and type (e.g. “MOTOR BATTERY
+3S LiPo”), on the right the total voltage in large digits. Below one bar per cell with the cell voltage in V (cell sensor
+only; from 7 cells in two rows), otherwise one bar for the whole battery with “% · Ø cell”. Bottom left the cell difference
+“Δ”, on the right the lowest value “MIN”. The motor column also has a line with battery %, used capacity and current; a
+value without sensor is left out and the others move up. At the bottom the link per band (RX VFR, 2.4 GHz, 900 MHz, only
+lines with a sensor) with bars; the line with the displayed link value carries “MIN”, next to VFR the RSSI in small digits.</p>
 <h3>Page 3: Flights</h3>
 <div class="bild schmal"><img src="../bilder-simulator/Glider - Sim 800x480 16 Fluege.png" alt="Flights"></div>
-<p>Left “TOTAL”: number of flights, total time, max altitude, max release, max climb and sink, longest flight and motor
-total, all since the last reset. Right “FLIGHTS”: each flight with duration, launch type (Tow, E-launch, Hand/winch) and
-release height, below the average per flight. Up to 40 flights are kept; after that the oldest drops out. Tap a flight to
-see its values (chapter 7).</p>
+<p>Left “TOTAL”: number of flights, total time, max. altitude, max. release, max. climb and sink, longest flight and motor
+total, all since the last reset. Right “FLIGHTS” with a header line (No., Duration, Launch, Release): each flight with
+duration, launch type (Tow, E-launch, Hand) and release height, the current flight at the top with a coloured frame, below
+the average per flight and the arrows to scroll. Up to 40 flights are kept; after that the oldest drops out. Tap a flight:
+its values then replace TOTAL on the left (chapter 7). After a flight the flight just ended is selected. At the bottom the
+buttons <b>TOTAL</b>, <b>DELETE FLIGHT n</b> and <b>RESET SUMMARY</b>.</p>
 
 <h2 class="neu">6. Warnings and alarms</h2>
 <p>Each monitored value has two limits. You set them in chapter 8. A limit set to 0 is off.</p>
@@ -253,13 +261,13 @@ field to “Thermal gain”.</p>
 number. With “Announce alt. every” or “Announce time every” the call comes regularly.</p>
 <h3>View or delete a flight</h3>
 <ol>
-<li>Go to the page <b>Flights</b> and tap a flight. You see launch type, release height, max altitude, climb/sink, flight time, motor run time, lowest receiver voltage and time per flight mode.</li>
+<li>Go to the page <b>Flights</b> and tap a flight (or select it with the rotary wheel). Its values replace TOTAL on the left: duration, launch type and release height, motor, max. altitude, max. climb/sink, min. receiver batt. and below the “Time per phase”. A value without sensor is left out.</li>
 <li>Tap <b>DELETE FLIGHT 2</b>. “Delete flight 2?” appears.</li>
-<li>Tap <b>YES, DELETE</b>. Later flights move up one number. With <b>CANCEL</b> nothing changes. <b>CLOSE</b> returns to the list.</li>
+<li>Tap <b>YES, DELETE</b>. Later flights move up one number. With <b>CANCEL</b> nothing changes. <b>TOTAL</b> shows the totals on the left again.</li>
 </ol>
 <div class="halb">
-<div><img src="../bilder-simulator/Glider - Sim 800x480 17 Detail.png" alt="detail"><div class="t">Values of one flight (German picture)</div></div>
-<div><img src="../bilder-simulator/Glider - Sim 800x480 18 Detail Rueckfrage Flug loeschen.png" alt="question"><div class="t">Question before deleting</div></div>
+<div><img src="../bilder-simulator/Glider - Sim 800x480 17 Flug gewaehlt.png" alt="flight selected"><div class="t">Values of one flight instead of TOTAL (German picture)</div></div>
+<div><img src="../bilder-simulator/Glider - Sim 800x480 18 Rueckfrage Flug loeschen.png" alt="question"><div class="t">Question before deleting (German picture)</div></div>
 </div>
 <h3>Reset summary</h3>
 <ol>
@@ -268,7 +276,7 @@ number. With “Announce alt. every” or “Announce time every” the call com
 </ol>
 <div class="bild schmal"><img src="../bilder-simulator/Glider - Sim 800x480 13 Englisch Rueckfrage.png" alt="question"></div>
 <h3>Without touch (X14, X10, X12) and via the menu</h3>
-<p>Turn the rotary wheel to change pages. Everything that deletes data is also available as buttons at the top of the
+<p>Turn the rotary wheel to change pages; on the page Flights it selects the flight. Everything that deletes data is also available as buttons at the top of the
 widget menu; each button opens the same question as above:</p>
 <table><tr><th>Menu line</th><th>Button</th><th>What happens</th></tr>
 <tr><td>Delete flight (no.)</td><td>Delete</td><td>Choose the number, then “Delete flight …?” with YES, DELETE.</td></tr>
@@ -317,7 +325,7 @@ widget menu; each button opens the same question as above:</p>
 <tr><td rowspan="3">Thermal</td><td>Announce from climb</td><td>1.0 m/s</td><td>0.1 to 5.0 m/s. Also the thin line in the history.</td></tr>
 <tr><td>for</td><td>3 s</td><td>1 to 10 s.</td></tr>
 <tr><td>then quiet for</td><td>30 s</td><td>10 to 300 s, step 5.</td></tr>
-<tr><td rowspan="6">Limits (0 = off)</td><td>Altitude warning above</td><td>0 m</td><td>0 to 2000 m, step 10. Example: 300 m.</td></tr>
+<tr><td rowspan="8">Limits (0 = off)</td><td>Altitude warning above</td><td>0 m</td><td>0 to 2000 m, step 10. Example: 300 m.</td></tr>
 <tr><td>Altitude alarm above</td><td>0 m</td><td>0 to 2000 m, step 10. Example: 400 m.</td></tr>
 <tr><td>Motor % warning below</td><td>30 %</td><td>0 to 100 %.</td></tr>
 <tr><td>Motor % alarm below</td><td>20 %</td><td>0 to 100 %.</td></tr>
@@ -339,7 +347,7 @@ widget menu; each button opens the same question as above:</p>
 <tr><td>Battery 2 cell</td><td>on</td></tr>
 <tr><td>Battery 3 cell</td><td>on</td></tr>
 <tr><td>Cell difference</td><td>on</td></tr>
-<tr><td rowspan="3">Switches in status bar</td><td>Switch 1 / 2</td><td>–</td><td>Switch whose position is shown.</td></tr>
+<tr><td rowspan="3">Switches</td><td>Switch 1 / 2</td><td>–</td><td>Switch whose position is shown.</td></tr>
 <tr><td>Switch 1 / 2 name</td><td>empty</td><td>Text, up to 12 characters, e.g. “Flaps”.</td></tr>
 <tr><td>Switch 1 / 2 invert</td><td>off</td><td>On: display inverted.</td></tr>
 <tr><td rowspan="5">Announcements</td><td>Announce release height</td><td>on</td><td>“Release height” + number.</td></tr>
@@ -347,9 +355,7 @@ widget menu; each button opens the same question as above:</p>
 <tr><td>Announce alt. (switch)</td><td>– (searches SG)</td><td>When flipped: “Altitude” + number.</td></tr>
 <tr><td>Announce alt. every</td><td>0 s</td><td>0 to 600 s, step 10 (0 = off). Example: 60 s.</td></tr>
 <tr><td>Announce time every</td><td>0 min</td><td>0 to 30 min (0 = off). “Flight time” + minutes.</td></tr>
-<tr><td rowspan="14">Display</td><td>Sprache / Language</td><td>as the radio</td><td>as the radio, Deutsch, English. Applies to display, menu and announcements; the menu changes the next time it opens.</td></tr>
-<tr><td>Theme</td><td>Like radio</td><td>Like radio, Light, Dark. «Like radio» follows the theme of the radio (chapter 5).</td></tr>
-<tr><td>Start page</td><td>1</td><td>1, 2 or 3.</td></tr>
+<tr><td rowspan="10">Fields and scales</td><td>Start page</td><td>1</td><td>1, 2 or 3.</td></tr>
 <tr><td>Tile 1</td><td>Vario</td><td>Vario, Altitude, Flight time, Motor battery, Receiver battery, Link, Speed, Thermal gain.</td></tr>
 <tr><td>Tile 2</td><td>Altitude</td><td>Vario, Altitude, Flight time, Motor battery, Receiver battery, Link, Speed, Thermal gain.</td></tr>
 <tr><td>Tile 3</td><td>Flight time</td><td>Vario, Altitude, Flight time, Motor battery, Receiver battery, Link, Speed, Thermal gain.</td></tr>
@@ -359,7 +365,9 @@ widget menu; each button opens the same question as above:</p>
 <tr><td>Bottom bar field 2</td><td>Motor battery</td><td>empty or as for the tiles.</td></tr>
 <tr><td>Bottom bar field 3</td><td>Link</td><td>empty or as for the tiles.</td></tr>
 <tr><td>Vario scale ±</td><td>5 m/s</td><td>2 to 10 m/s. End value of the vario bar.</td></tr>
-<tr><td>Header pill 1 / 2 / 3</td><td>State / Flight mode / Motor</td><td>Pills top left: off, State, Flight mode, Motor (e-glider), Switch 1, Switch 2 (from “Switches in status bar”).</td></tr>
+<tr><td rowspan="4">Display</td><td>Sprache / Language</td><td>as the radio</td><td>as the radio, Deutsch, English. Applies to display, menu and announcements; the menu changes the next time it opens.</td></tr>
+<tr><td>Theme</td><td>Like radio</td><td>Like radio, Light, Dark. «Like radio» follows the theme of the radio (chapter 5).</td></tr>
+<tr><td>Header pill 1 / 2 / 3</td><td>State / Flight mode / Motor</td><td>Pills top left: off, State, Flight mode, Motor (e-glider), Switch 1, Switch 2 (from the group “Switches”).</td></tr>
 <tr><td>Header field 1 / 2 / 3</td><td>VFR / Flight time / off</td><td>Fields top right: off, VFR, RSSI, LQ, Receiver battery, Radio battery (icon), Signal bars (icon), Flight time, Clock, Model name, Flight number. Field 3 is next to the page number. A dash means no value.</td></tr>
 </table>
 <h2>9. Troubleshooting</h2>
@@ -411,8 +419,9 @@ top bar.</li>
 <li><b>Limits:</b> Warning and alarm apply per value for the whole model, no matter how or how often the value is shown. A
 limit missing in the file keeps the factory limit. Sensors and channels can have limits too; they report with a tone.</li>
 <li><b>Changes on the radio:</b> Changes in the widget menu go to a separate file <code>…glider.funke.lua</code>; the studio
-file stays unchanged. The menu shows “Studio file: loaded” at the top. <b>Back to studio state</b> discards the changes made
-on the radio. Without a studio file the button is <b>Back to default</b> and resets all settings to the factory values
+file stays unchanged. Below the version the menu shows “Studio file: loaded” with the button <b>Reset</b> next to it. After the question
+“Back to studio state?” it discards the changes made on the radio. Without a studio file the line reads “Studio file: none”;
+the button then asks “Back to default?” and resets all settings to the factory values
 (sensors and switches stay).</li>
 <li><b>For the studio</b> Glider writes an info file (<code>…glider.info.json</code>) after each model change with model,
 radio, window sizes and the sensor list.</li>
@@ -431,6 +440,6 @@ radio, window sizes and the sensor list.</li>
 <h3>One layout for all models</h3>
 <p>One layout for all models: put <code>Standard.glider.lua</code> into <code>scripts/studio/</code> and every model without its own file “id.glider.lua” (id = model name) and without a menu choice uses it. Order: menu choice, model file, <code>Standard.glider.lua</code>, built-in display. Changes on the radio stay per model. A model named “Standard” uses its own file. The menu entry is “Default (all models)”.</p>
 
-<p class="klein">Glider version 0.10.1 · 30 Nov 2026</p>
+<p class="klein">Glider version 0.11.0 · 20 Dec 2026</p>
 </body>
 </html>

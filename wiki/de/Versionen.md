@@ -4,7 +4,7 @@
 
 Ganze Liste: [CHANGELOG.md](../../CHANGELOG.md) (ab 0.4.0 englisch).
 
-- **Unveröffentlicht** – Schleppkupplung und «Höhe ansagen (Schalter)» behoben; Empfang als VFR in % (ohne VFR RSSI in dB); im Betrieb wechselt die Empfangsquelle nie; gelöschte Sensoren leeren das Feld und lösen keinen Alarm mehr aus; «Empfang Alarm unter» wirkt auch bei VFR; Info-Datei mit Sensorliste. Einzelheiten: [CHANGELOG.md](../../CHANGELOG.md).
+- **0.11.0** – einheitliche Linie aller Luas: Balken links in Zustands- oder Akzentfarbe, Seite 2 und 3 neu, gewählter Flug links statt GESAMT (kein Detailfenster), Seitenzahl antippen, Elektrik und Flüge auch kompakt, Menügruppe «Felder und Skalen»; dazu Schleppkupplung und «Höhe ansagen (Schalter)» behoben; Empfang als VFR in % (ohne VFR RSSI in dB); im Betrieb wechselt die Empfangsquelle nie; gelöschte Sensoren leeren das Feld und lösen keinen Alarm mehr aus; «Empfang Alarm unter» wirkt auch bei VFR; Info-Datei mit Sensorliste. Einzelheiten: [CHANGELOG.md](../../CHANGELOG.md).
 - **0.9.2** – volle Flugliste in Häppchen (Befehlsgrenze), sicheres Speichern.
 - **0.9.1** – Verlauf als durchgehende Linie, Thermik-Schwelle dünn.
 - **0.9.0** – Farben wie Ethos 26.2, «Max/Min», Tausender ab 10'000, gemeinsame Menüfolge.

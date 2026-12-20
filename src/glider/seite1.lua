@@ -1,13 +1,11 @@
--- Glider: Seite 1 «Flug». Oben drei Kacheln (im Menü wählbar: Vario, Höhe, Flugzeit, Antriebsakku, Empfängerakku,
--- Empfang, Geschwindigkeit), in der Mitte der Verlauf (Vario oder Höhe, 60 Säulen), unten eine Leiste mit bis zu
--- drei Werten. Zeichnet nur: Werte aus w.v, w.flug, w.ak, Texte aus w.T.
+-- Glider: Seite 1 «Flug» nach der Linie (eigene Aufteilung, Konzept Abschnitt 5 «Glider»). Oben drei Kacheln
+-- 38 / 31 / 31 % (im Menü wählbar: Vario, Höhe, Flugzeit, Antriebsakku, Empfängerakku, Empfang, Geschwindigkeit,
+-- Thermik-Gewinn), in der Mitte der Verlauf (Vario oder Höhe, im Menü abschaltbar), unten eine Leiste mit bis zu
+-- drei Werten. Kachel: Radius 8, Rand 1, Titel 14 links oben, Wert 42 (passt er nicht: 34) rechts, Balken links in
+-- der Zustandsfarbe (überwachter Wert) bzw. in Akzent (Entscheid 2 A), zwei Zusatzzeilen unten. Rand und Abstand 6,
+-- Inhalt ab y 82. Zeichnet nur: Werte aus w.v, w.flug, w.ak, w.ueb, Texte aus w.T.
 local S = {}
 local floor, max, min, abs = math.floor, math.max, math.min, math.abs
-
-local function farbe(Z, st)
-  if st == 2 then return Z.C.rot elseif st == 1 then return Z.C.orange end
-  return Z.C.text
-end
 
 -- Steigen als Text mit Vorzeichen, z. B. «+2,4»
 local function steig(Z, x)
@@ -38,92 +36,112 @@ local function phasenZeit(w)
   return nil
 end
 
+-- Kachelrahmen der Linie: Kachel (Alarm: roter Rahmen 3 px), Balken links, Titel 14 links oben
+local function rahmen(w, L, Z, x, y, b, h, titel, st, ueb)
+  local C, s = Z.C, L.s
+  local alarm = st == 2
+  Z.kachel(L, x, y, b, h, alarm and C.rot or nil)
+  Z.rechteck(x + 4 * s, y + 10 * s, max(2, floor(4 * s + 0.5)), h - 20 * s, Z.stufenFarbe(st, ueb and C.gruen or C.akzent))
+  Z.text(L, x + 16 * s, y + 19 * s, titel, 14, alarm and C.titelAlarm or C.titel, LEFT, b - 28 * s)
+end
+
+-- Wert im Grossfeld: Grösse 42, passt der Text nicht, Grösse 34 (darin schrumpft er weiter, wenn nötig)
+local function grosswert(L, Z, x, ym, t, farbe, maxB)
+  local gr = 42
+  if t and Z.breite(L, t, 42) > maxB then gr = 34 end
+  Z.wert(L, x, ym, t, gr, farbe, RIGHT, maxB, true)
+end
+
+-- Zusatzzeile unten in der Kachel: Beschriftung 12 grau links, Wert 14 rechts
+local function zeile(L, Z, x, ym, b, label, wert, lf)
+  local C, s = Z.C, L.s
+  local lb = 0
+  if label and label ~= "" then lb = Z.text(L, x + 16 * s, ym, label, 12, lf or C.titel, LEFT, b * 0.6) end
+  if wert ~= false then Z.wert(L, x + b - 12 * s, ym, wert, 14, C.weiss, RIGHT, max(20, b - lb - 36 * s)) end
+end
+
 local function kachel(w, L, Z, typ, x, y, b, h)
   local C, s, T, v, f = Z.C, L.s, w.T, w.v, w.flug
-  local st = v.st or {}
-  local gross = 46
-  local cx, cy = x + b / 2, y + h * 0.40
-  local z1, z2 = y + h - 46 * s, y + h - 20 * s
+  local st, ueb = v.st or {}, w.ueb or {}
+  local z1, z2 = y + h - 38 * s, y + h - 16 * s
+  local vy = y + (30 * s + h - 46 * s) / 2               -- Mitte zwischen Titel und Zusatzzeilen
+  local mb = b - 28 * s
   local kl = L.klein
-  if typ == 1 then                                         -- Vario mit Balken
-    Z.kasten(L, x, y, b, h, T.vario)
-    local bb = max(8, 16 * s)
-    local bx, by, bh = x + 14 * s, y + 32 * s, h - 46 * s
+  if typ == 1 then                                         -- Vario mit Säule rechts
+    rahmen(w, L, Z, x, y, b, h, T.vario, nil, false)
+    local bb = max(8, floor(16 * s))
+    local bx, by = x + b - 14 * s - bb, y + 14 * s
+    local bh = z1 - 14 * s - by
     local sk = (w.cfg.skala or 5)
     local mitte = by + bh / 2
-    Z.feld(bx, by, bb, bh, 3, C.rand, C.leer, 1)
+    Z.rund(bx, by, bb, bh, 3 * s, C.spur)
     if v.vs then
       local a = max(-1, min(1, v.vs / sk))
       local hh = abs(a) * (bh / 2 - 2)
-      if hh >= 1 then Z.rechteck(bx + 2, a >= 0 and mitte - hh or mitte, bb - 4, hh, a >= 0 and C.gruen or C.hblau) end
+      if hh >= 1 then Z.rechteck(bx + 2, a >= 0 and mitte - hh or mitte, bb - 4, hh, a >= 0 and C.gruen or C.akzent) end
     end
-    Z.rechteck(bx - 3 * s, mitte - 1, bb + 6 * s, 2, C.text)
-    local rx = bx + bb
-    local rb = b - (rx - x)
-    local vx = rx + rb / 2
-    local t = v.vs and (steig(Z, v.vs)) or nil
-    Z.wert(L, vx, cy, t, gross, (v.vs and v.vs > 0.2) and C.gruen or C.text, CENTERED, rb - 12 * s)
-    Z.text(L, vx, cy + 34 * s, "m/s", 15, C.dim, CENTERED)
-    Z.zeile(L, rx, z1, rb - 4 * s, kl and T.mittelK or T.mittel, w.vMittel and (steig(Z, w.vMittel) .. " m/s"))
-    Z.zeile(L, rx, z2, rb - 4 * s, T.hoechst, f and f.vmax and (steig(Z, f.vmax) .. " m/s"))
+    Z.rechteck(bx - 3 * s, mitte - 1, bb + 6 * s, 2, C.weiss)
+    local t = v.vs and (steig(Z, v.vs) .. " m/s") or nil
+    grosswert(L, Z, bx - 10 * s, vy, t, (v.vs and v.vs > 0.2) and C.sGruen or C.weiss, bx - x - 26 * s)
+    zeile(L, Z, x, z1, b, kl and T.mittelK or T.mittel, w.vMittel and (steig(Z, w.vMittel) .. " m/s"))
+    zeile(L, Z, x, z2, b, T.hoechst, f and f.vmax and (steig(Z, f.vmax) .. " m/s"))
   elseif typ == 2 then                                     -- Höhe
-    Z.kasten(L, x, y, b, h, T.hoehe, nil, st.h == 2 and C.rot or nil)
+    rahmen(w, L, Z, x, y, b, h, T.hoehe, st.h, ueb.h)
     local e = " " .. einh(w.eh.h, "m")
-    -- grosse Schrift: das Leerzeichen ist dort kaum sichtbar, darum zwei (Regel «Wert und Einheit mit Leerzeichen»)
-    Z.wert(L, cx, cy, v.h and (Z.tausend(v.h) .. " " .. e), gross, farbe(Z, st.h), CENTERED, b - 24 * s)
-    Z.zeile(L, x, z1, b, T.hoechst, f and f.hmax and (Z.tausend(f.hmax) .. e))
-    Z.zeile(L, x, z2, b, kl and T.ausklinkK or T.ausklink, f and f.ak and (Z.tausend(f.ak) .. e))
-  elseif typ == 3 then                                     -- Flugzeit
-    Z.kasten(L, x, y, b, h, T.flugzeit)
-    Z.text(L, cx, cy, Z.zeit(f and f.t or 0), gross, C.text, CENTERED, b - 24 * s)
+    grosswert(L, Z, x + b - 12 * s, vy, v.h and (Z.tausend(v.h) .. e), Z.stufenSchrift(st.h, C.weiss), mb)
+    zeile(L, Z, x, z1, b, T.hoechst, f and f.hmax and (Z.tausend(f.hmax) .. e))
+    zeile(L, Z, x, z2, b, kl and T.ausklinkK or T.ausklink, f and f.ak and (Z.tausend(f.ak) .. e))
+  elseif typ == 3 then                                     -- Flugzeit mit Flugphase
+    rahmen(w, L, Z, x, y, b, h, T.flugzeit, nil, false)
+    grosswert(L, Z, x + b - 12 * s, vy, Z.zeit(f and f.t or 0), C.weiss, mb)
     local pn = w.phaseName or w.phaseText
-    Z.zeile(L, x, z1, b, pn and (kl and Z.kurz(pn, 9) or (L.klasse == "M" and Z.kurz(pn, 13) or Z.kurz(pn, 20))) or T.phase, Z.zeit(phasenZeit(w)))
+    zeile(L, Z, x, z1, b, pn and (kl and Z.kurz(pn, 9) or (L.klasse == "M" and Z.kurz(pn, 13) or Z.kurz(pn, 20))) or T.phase,
+      Z.zeit(phasenZeit(w)), pn and (Z.sf()[C.akzent] or C.akzent) or nil)
     if w.cfg.modell == 2 then
-      Z.zeile(L, x, z2, b, T.motor, Z.zeit(f and f.mot or 0))
+      zeile(L, Z, x, z2, b, T.motor, Z.zeit(f and f.mot or 0))
     else
-      Z.zeile(L, x, z2, b, T.flugNr, tostring(#w.liste + 1))
+      zeile(L, Z, x, z2, b, T.flugNr, tostring(#w.liste + 1))
     end
   elseif typ == 4 then                                     -- Antriebsakku
     local i = v.antrieb
     local a = i and w.ak[i] or {}
     local sa = i and st["a" .. i]
-    Z.kasten(L, x, y, b, h, T.antrieb, nil, sa == 2 and C.rot or nil)
-    Z.wert(L, cx, cy, a.p and string.format("%.0f %%", a.p), gross, farbe(Z, sa), CENTERED, b - 24 * s)
-    Z.zeile(L, x, z1, b, "", a.summe and (Z.zahl(a.summe, 1) .. " V"))
-    Z.zeile(L, x, z2, b, T.zelleMittel, a.tief and (Z.zahl(a.tief, 2) .. " V"))
-  elseif typ == 5 then                                     -- Empfängerakku
+    rahmen(w, L, Z, x, y, b, h, T.antrieb, sa, i and ueb["a" .. i])
+    grosswert(L, Z, x + b - 12 * s, vy, a.p and string.format("%.0f %%", a.p), Z.stufenSchrift(sa, C.weiss), mb)
+    zeile(L, Z, x, z1, b, T.spannung, a.summe and (Z.zahl(a.summe, 1) .. " V"))
+    zeile(L, Z, x, z2, b, T.zelleMittel, a.tief and (Z.zahl(a.tief, 2) .. " V"))
+  elseif typ == 5 then                                     -- Empfängerakku (1 Nachkommastelle wie überall)
     local i = v.empf
     local a = i and w.ak[i] or {}
     local sa = i and st["a" .. i]
-    Z.kasten(L, x, y, b, h, T.empfAkku, nil, sa == 2 and C.rot or nil)
-    Z.wert(L, cx, cy, a.summe and (Z.zahl(a.summe, 2) .. " V"), gross, farbe(Z, sa), CENTERED, b - 24 * s)
-    Z.zeile(L, x, z1, b, "", a.p and string.format("%.0f %%", a.p))
-    Z.zeile(L, x, z2, b, T.tiefst, i and w.akMin[i] and (Z.zahl(w.akMin[i], 2) .. " V"))
+    rahmen(w, L, Z, x, y, b, h, T.empfAkku, sa, i and ueb["a" .. i])
+    grosswert(L, Z, x + b - 12 * s, vy, a.summe and (Z.zahl(a.summe, 1) .. " V"), Z.stufenSchrift(sa, C.weiss), mb)
+    zeile(L, Z, x, z1, b, T.akkuProz, a.p and string.format("%.0f %%", a.p))
+    zeile(L, Z, x, z2, b, T.tiefst, i and w.akMin[i] and (Z.zahl(w.akMin[i], 1) .. " V"))
   elseif typ == 6 then                                     -- Empfang
-    Z.kasten(L, x, y, b, h, T.link, nil, st.rssi == 2 and C.rot or nil)
-    Z.wert(L, cx, cy, Z.link(v.link, v.linkVfr), gross, farbe(Z, st.rssi), CENTERED, b - 24 * s)
+    rahmen(w, L, Z, x, y, b, h, T.link, st.rssi, ueb.rssi)
+    grosswert(L, Z, x + b - 12 * s, vy, Z.link(v.link, v.linkVfr), Z.stufenSchrift(st.rssi, C.weiss), mb)
     if v.zweiBand then                                     -- 0.7.2: beide Bänder (besseres Band gross)
       local b24, b9 = v.rssi24, v.rssi900
       if v.linkVfr then b24, b9 = v.vfr24, v.vfr900 end
-      Z.zeile(L, x, z1, b, T.zweiBand, (b24 and string.format("%.0f", b24) or "-") .. " / " ..
+      zeile(L, Z, x, z1, b, T.zweiBand, (b24 and string.format("%.0f", b24) or "-") .. " / " ..
         (b9 and string.format("%.0f", b9) or "-") .. (v.linkVfr and " %" or " dB"))
     end
-    Z.zeile(L, x, z2, b, T.tiefst, Z.link(w.rssiMin, v.linkVfr, false))
+    zeile(L, Z, x, z2, b, T.tiefst, Z.link(w.rssiMin, v.linkVfr, false))
   elseif typ == 8 then                                     -- Höhengewinn Thermik
     local th = w.th
-    Z.kasten(L, x, y, b, h, T.thermikT)
-    Z.wert(L, cx, cy, gewinn(w, Z), gross, (th and th.an) and C.gruen or C.text, CENTERED, b - 24 * s)
-    Z.zeile(L, x, z1, b, T.thDauer, th and th.dauer and Z.zeit(th.dauer))
-    Z.zeile(L, x, z2, b, th and (th.an and T.thJetzt or T.thLetzte) or "", "")
+    rahmen(w, L, Z, x, y, b, h, T.thermikT, nil, false)
+    grosswert(L, Z, x + b - 12 * s, vy, gewinn(w, Z), (th and th.an) and C.sGruen or C.weiss, mb)
+    zeile(L, Z, x, z1, b, T.thDauer, th and th.dauer and Z.zeit(th.dauer))
+    zeile(L, Z, x, z2, b, th and (th.an and T.thJetzt or T.thLetzte) or "", false)
   else                                                     -- Geschwindigkeit
-    Z.kasten(L, x, y, b, h, T.speed)
+    rahmen(w, L, Z, x, y, b, h, T.speed, nil, false)
     local e = " " .. einh(w.eh.speed, "km/h")
-    Z.wert(L, cx, cy, v.speed and (Z.tausend(v.speed) .. " " .. e), gross, C.text, CENTERED, b - 24 * s)
-    Z.zeile(L, x, z2, b, T.hoechst, w.speedMax and (Z.tausend(w.speedMax) .. e))
+    grosswert(L, Z, x + b - 12 * s, vy, v.speed and (Z.tausend(v.speed) .. e), C.weiss, mb)
+    zeile(L, Z, x, z2, b, T.hoechst, w.speedMax and (Z.tausend(w.speedMax) .. e))
   end
 end
 
--- Verlauf: 60 Säulen, Vario um die Nulllinie (grün steigen, blau sinken), Höhe ab 0 nach oben.
 -- Verlauf als durchgehende Linie, 2 px dick (zwei Linien übereinander). y(v) rechnet den Wert in die Bildzeile um.
 -- Mit Nulllinie pm: über null Farbe fo, darunter fu; ein Abschnitt, der die Null kreuzt, wird dort geteilt.
 -- false/fehlende Werte unterbrechen die Linie.
@@ -156,18 +174,19 @@ local function linie(vl, px, sw, y, pm, fo, fu)
   end
 end
 
+-- Verlauf: Kachel ohne Balken, Titel 14 links oben, rechts die Thermik-Schwelle (Vario)
 local function verlauf(w, L, Z, x, y, b, h)
   local C, s, T, c = Z.C, L.s, w.T, w.cfg
   local art = c.verlauf or 1
   local titel = string.format(art == 1 and T.verlaufV or T.verlaufH, tostring(c.verlaufMin or 2))
-  Z.feld(x, y, b, h, 10 * s, C.rand, C.panel, 1)
-  Z.text(L, x + 12 * s, y + 15 * s, titel, 14, C.dim, LEFT, b * 0.5)
+  Z.kachel(L, x, y, b, h)
+  Z.text(L, x + 16 * s, y + 19 * s, titel, 14, C.titel, LEFT, b * 0.5)
   local th = w.g.thAb or 1
   if art == 1 and not L.klein then
-    Z.text(L, x + b - 12 * s, y + 15 * s, string.format(T.thLinie, Z.zahl(th, 1)), 14, C.dim, RIGHT, b * 0.45)
+    Z.text(L, x + b - 12 * s, y + 19 * s, string.format(T.thLinie, Z.zahl(th, 1)), 12, C.titel, RIGHT, b * 0.45)
   end
-  local px, pw = x + 40 * s, b - 52 * s
-  local py, ph = y + 28 * s, h - 34 * s
+  local px, pw = x + 44 * s, b - 56 * s
+  local py, ph = y + 34 * s, h - 42 * s
   if ph < 10 then return end
   local vl = w.vl or {}
   local n = 60
@@ -177,23 +196,23 @@ local function verlauf(w, L, Z, x, y, b, h)
     local sk = c.skala or 5
     local pm = py + ph / 2
     local f = ph / 2 / sk
-    Z.text(L, px - 8 * s, py + 4, "+" .. sk, fl, C.dim, RIGHT)
-    Z.text(L, px - 8 * s, pm, "0", fl, C.dim, RIGHT)
-    Z.text(L, px - 8 * s, py + ph - 4, "-" .. sk, fl, C.dim, RIGHT)
+    Z.text(L, px - 8 * s, py + 4, "+" .. sk, fl, C.titel, RIGHT)
+    Z.text(L, px - 8 * s, pm, "0", fl, C.titel, RIGHT)
+    Z.text(L, px - 8 * s, py + ph - 4, "-" .. sk, fl, C.titel, RIGHT)
     Z.rechteck(px, pm, pw, 1, C.grau)
     -- Thermik-Schwelle: dünne durchgehende Linie in Nebentext-Farbe (0.9.1), unter der Kurve
-    if th < sk then Z.rechteck(px, floor(pm - th * f), pw, 1, C.dim) end
-    -- Verlauf als Linie (0.9.1): über null grün, darunter Sinkfarbe; am Nulldurchgang geteilt
-    linie(vl, px, sw, function(v) return pm - max(-sk, min(sk, v)) * f end, pm, C.gruen, C.hblau)
+    if th < sk then Z.rechteck(px, floor(pm - th * f), pw, 1, C.titel) end
+    -- Verlauf als Linie (0.9.1): über null grün, darunter Akzent; am Nulldurchgang geteilt
+    linie(vl, px, sw, function(v) return pm - max(-sk, min(sk, v)) * f end, pm, C.gruen, C.akzent)
   else
     local hm = 10
     for _, v in ipairs(vl) do if v and v > hm then hm = v end end
     hm = math.ceil(hm / 50) * 50
-    Z.text(L, px - 8 * s, py + 4, Z.tausend(hm), fl, C.dim, RIGHT)
-    Z.text(L, px - 8 * s, py + ph - 4, "0", fl, C.dim, RIGHT)
+    Z.text(L, px - 8 * s, py + 4, Z.tausend(hm), fl, C.titel, RIGHT)
+    Z.text(L, px - 8 * s, py + ph - 4, "0", fl, C.titel, RIGHT)
     Z.rechteck(px, py + ph, pw, 1, C.grau)
     local unten = py + ph
-    linie(vl, px, sw, function(v) return unten - max(0, v) / hm * ph end, nil, C.hblau, C.hblau)
+    linie(vl, px, sw, function(v) return unten - max(0, v) / hm * ph end, nil, C.akzent, C.akzent)
   end
   if #vl == 0 then Z.strich(L, px + pw / 2, py + ph / 2 - 14 * s, 30, C.grau, CENTERED) end
 end
@@ -210,13 +229,13 @@ local function leistenWert(w, L, Z, typ)
     if w.cfg.modell ~= 2 and not i then return nil end
     local a = i and w.ak[i] or {}
     local t = a.p and string.format("%.0f %%", a.p)
-    if t and a.summe and not L.klein then t = t .. " / " .. Z.zahl(a.summe, 1) .. " V" end
+    if t and a.summe and not L.klein then t = t .. " " .. Z.zahl(a.summe, 1) .. " V" end
     return T.lAntrieb, t, i and st["a" .. i]
   elseif typ == 5 then
     local i = v.empf
     local a = i and w.ak[i] or {}
     local t = a.summe and (Z.zahl(a.summe, 1) .. " V")
-    if t and a.p and w.cfg.modell ~= 2 and not L.klein then t = t .. " / " .. string.format("%.0f %%", a.p) end
+    if t and a.p and w.cfg.modell ~= 2 and not L.klein then t = t .. " " .. string.format("%.0f %%", a.p) end
     return T.lEmpf, t, i and st["a" .. i]
   elseif typ == 6 then return T.lLink, Z.link(v.link, v.linkVfr), st.rssi
   elseif typ == 7 then return T.lSpeed, v.speed and (Z.tausend(v.speed) .. " " .. einh(w.eh.speed, "km/h")), nil
@@ -225,12 +244,11 @@ local function leistenWert(w, L, Z, typ)
   return nil
 end
 
-
 function S.zeichne(w, L, Z)
   local C, W, H, gp, s = Z.C, L.W, L.H, L.gp, L.s
   local c = w.cfg
   local y0 = L.y0
-  local hu = max(52 * s, 30)
+  local hu = max(floor(52 * s), 30)
   local yu = H - gp - hu
   local mitV = (c.verlauf or 1) ~= 0
   local frei = yu - y0 - (mitV and 2 or 1) * gp
@@ -243,7 +261,7 @@ function S.zeichne(w, L, Z)
   kachel(w, L, Z, c.k3 or 3, 3 * gp + b1 + b2, y0, b2, ha)
   if mitV then verlauf(w, L, Z, gp, y0 + ha + gp, W - 2 * gp, hv) end
 
-  -- Leiste unten
+  -- Leiste unten: je Wert Beschriftung links (grau), Wert rechts, dünne Trennlinien
   local e = {}
   for i = 1, 3 do
     local typ = c["l" .. i]
@@ -252,14 +270,16 @@ function S.zeichne(w, L, Z)
       if l then e[#e + 1] = { l, t, st } end
     end
   end
-  Z.feld(gp, yu, W - 2 * gp, hu, 10 * s, C.rand, C.panel, 1)
+  local st0
+  for _, x in ipairs(e) do if x[3] == 2 then st0 = 2 end end
+  Z.kachel(L, gp, yu, W - 2 * gp, hu, st0 == 2 and C.rot or nil)
   if #e == 0 then return end
   local cb = (W - 2 * gp) / #e
   for i, x in ipairs(e) do
-    local cx = gp + cb * (i - 1) + cb / 2
-    if i > 1 then Z.rechteck(gp + cb * (i - 1), yu + 8 * s, 1, hu - 16 * s, C.rand) end
-    Z.text(L, cx, yu + hu * 0.27, x[1], 13, C.dim, CENTERED, cb - 8 * s)
-    Z.wert(L, cx, yu + hu * 0.66, x[2], 24, farbe(Z, x[3]), CENTERED, cb - 8 * s)
+    local x0 = gp + cb * (i - 1)
+    if i > 1 then Z.rechteck(x0, yu + 10 * s, 1, hu - 20 * s, C.linie) end
+    local lb = Z.text(L, x0 + 14 * s, yu + hu / 2, x[1], 13, C.titel, LEFT, cb * 0.45)
+    Z.wert(L, x0 + cb - 14 * s, yu + hu / 2, x[2], 24, Z.stufenSchrift(x[3], C.weiss), RIGHT, cb - lb - 36 * s, true)
   end
 end
 

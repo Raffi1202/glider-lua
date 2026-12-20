@@ -23,7 +23,7 @@ local KACHEL = { { "Vario", 1 }, { { "Höhe", "Altitude" }, 2 }, { { "Flugzeit",
 local LEISTE = { { { "leer", "empty" }, 0 } }
 for i, k in ipairs(KACHEL) do LEISTE[i + 1] = k end
 -- Kopfleiste (0.10.0): Codes wie in kopf.lua, in allen Luas gleich und nie umnummeriert. Glider hat keinen Turbinen-/
--- Governor-Status (Code 4); eigene Pillen 10/11 = Schalter 1/2 aus «Schalter in der Statusleiste».
+-- Governor-Status (Code 4); eigene Pillen 10/11 = Schalter 1/2 aus der Gruppe «Schalter».
 local KOPF_P = { { { "aus", "off" }, 0 }, { { "Zustand", "State" }, 1 }, { { "Flugphase", "Flight mode" }, 2 },
   { { "Motor (E-Segler)", "Motor (e-glider)" }, 3 }, { { "Schalter 1", "Switch 1" }, 10 },
   { { "Schalter 2", "Switch 2" }, 11 } }
@@ -37,8 +37,9 @@ local KOPF_F = { { { "aus", "off" }, 0 }, { "VFR", 1 }, { "RSSI", 2 }, { "LQ", 3
 M.ART_GRENZE = { { 350, 330, 330, 420 }, { 310, 290, 280, 360 }, { 115, 105, 100, 145 } }
 
 M.gruppen = {
-  -- Gruppenfolge wie in allen Luas (30.11.2026): Sensoren › eigene › Grenzwerte › Warnungen › Alarm auch bei … aus ›
-  -- Schalter › Ansagen › Anzeige. Nur die Menüfolge; die Speicherfolge steht in M.folge und bleibt.
+  -- Gruppenfolge wie in allen Luas (30.11.2026, Linie 20.12.2026): Sensoren › eigene › Grenzwerte › Warnungen ›
+  -- Alarm auch bei … aus › Schalter › Ansagen › Felder und Skalen › Anzeige. Nur die Menüfolge; die Speicherfolge steht
+  -- in M.folge und bleibt.
   { { "Sensoren", "Sensors" }, {
     { "hoehe", "q", { "Höhe", "Altitude" } },
     { "vario", "q", "Vario" },
@@ -135,7 +136,7 @@ M.gruppen = {
     { "z3Mot", "b", { "Akku 3 Zelle", "Battery 3 cell" }, true },
     { "dMot", "b", { "Zellenunterschied", "Cell difference" }, true },
   } },
-  { { "Schalter in der Statusleiste", "Switches in status bar" }, {
+  { { "Schalter", "Switches" }, {
     { "sw1", "q", { "Schalter 1", "Switch 1" } },
     { "sw1Name", "t", { "Schalter 1 Name", "Switch 1 name" }, "" },
     { "sw1Inv", "b", { "Schalter 1 umkehren", "Switch 1 invert" }, false },
@@ -150,11 +151,8 @@ M.gruppen = {
     { "hoeheAlle", "z", { "Höhe ansagen alle", "Announce alt. every" }, 0, 0, 600, 0, " s", 10 },
     { "zeitAlle", "z", { "Flugzeit ansagen alle", "Announce time every" }, 0, 0, 30, 0, " min" },
   } },
-  { { "Anzeige", "Display" }, {
-    { "sprache", "w", "Sprache / Language", 0,
-      { { { "wie der Sender", "as the radio" }, 0 }, { "Deutsch", 1 }, { "English", 2 } } },
-    { "design", "w", { "Design", "Theme" }, 0,
-      { { { "Wie Funke", "Like radio" }, 0 }, { { "Hell", "Light" }, 1 }, { { "Dunkel", "Dark" }, 2 } } },
+  -- Linie (Konzept Abschnitt 6): Startseite, Kacheln, Verlauf, Leiste unten und Vario-Skala in eigener Gruppe vor Anzeige
+  { { "Felder und Skalen", "Fields and scales" }, {
     { "startSeite", "w", { "Startseite", "Start page" }, 1, { { "1", 1 }, { "2", 2 }, { "3", 3 } } },
     { "k1", "w", { "Kachel 1", "Tile 1" }, 1, KACHEL },
     { "k2", "w", { "Kachel 2", "Tile 2" }, 2, KACHEL },
@@ -167,6 +165,12 @@ M.gruppen = {
     { "l2", "w", { "Leiste unten Feld 2", "Bottom bar field 2" }, 4, LEISTE },
     { "l3", "w", { "Leiste unten Feld 3", "Bottom bar field 3" }, 6, LEISTE },
     { "skala", "z", { "Vario-Skala ±", "Vario scale ±" }, 5, 2, 10, 0, " m/s" },
+  } },
+  { { "Anzeige", "Display" }, {
+    { "sprache", "w", "Sprache / Language", 0,
+      { { { "wie der Sender", "as the radio" }, 0 }, { "Deutsch", 1 }, { "English", 2 } } },
+    { "design", "w", { "Design", "Theme" }, 0,
+      { { { "Wie Funke", "Like radio" }, 0 }, { { "Hell", "Light" }, 1 }, { { "Dunkel", "Dark" }, 2 } } },
     -- Kopfleiste (0.10.0): links bis 3 Pillen, rechts bis 3 Felder, Seitenzähler immer (kopf.lua)
     { "kp1", "w", { "Kopfleiste Pille 1", "Header pill 1" }, 1, KOPF_P },
     { "kp2", "w", { "Kopfleiste Pille 2", "Header pill 2" }, 2, KOPF_P },
