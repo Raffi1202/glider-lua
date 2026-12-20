@@ -1723,6 +1723,11 @@ function K.menue(w)
       local flug, liste, dauer, roh = w.flug, w.liste, w.dauer, w.listeRoh   -- Flüge und Zähler bleiben unverändert
       local a1, a2 = w.autoR1, w.autoR2                -- die Datei enthält noch die alte Wahl und die Merker
       pcall(F.lies, w, true)
+      -- F.lies(w, true) beginnt mit Werkwerten: Sensoren, Kanäle und Schalter von vorher zurück (sonst wären die
+      -- Sensoren nach der Wahl leer und kämen beim nächsten Speichern leer in den Widget-Speicher)
+      for _, g in ipairs(F.gruppen) do
+        for _, f in ipairs(g[2]) do if f[2] == "q" then w.cfg[f[1]] = werk[f[1]] end end
+      end
       w.flug, w.liste, w.dauer, w.listeRoh = flug, liste, dauer, roh
       w.studioWahl, w.autoR1, w.autoR2 = p, a1, a2
       w.dateiOffen = true
