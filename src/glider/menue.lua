@@ -49,9 +49,10 @@ return function(w, F, A)
   -- Studio-Layout wählen (R2): alle *.glider.lua der drei Orte ohne .funke.lua, nur beim Öffnen des Menüs gesucht.
   -- Zeigt SCRIPTS: auf denselben Ordner wie SD: oder RADIO: (gleiche Dateiliste), erscheint der Ort nur einmal.
   if form.addChoiceField and A.studioWahl then
-    -- «automatisch» zeigt in Klammern, was gerade gilt: Modellname oder Standard (alle Modelle)
-    local gilt = (w.sd and w.sd.wahl == "standard") and (T.mStandardKurz or "Standard") or (T.mModellname or "model name")
-    local wahl, pfade, gesehen = { { (T.mAutoKurz or "auto") .. " (" .. gilt .. ")", 0 } }, {}, {}
+    -- «automatisch», bei geltendem Standard (alle Modelle) mit «(Standard)» in Klammern
+    local auto = T.mAutoKurz or "auto"
+    if w.sd and w.sd.wahl == "standard" then auto = auto .. " (" .. (T.mStandardKurz or "Standard") .. ")" end
+    local wahl, pfade, gesehen = { { auto, 0 } }, {}, {}
     for _, o in ipairs({ { "SCRIPTS:/studio/", "SCRIPTS" }, { "SD:/scripts/studio/", "SD" }, { "RADIO:/scripts/studio/", "RADIO" } }) do
       local ok, l = pcall(system.listFiles, o[1])
       if ok and type(l) == "table" then
