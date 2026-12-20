@@ -34,6 +34,10 @@ The top section appears in the FrSky Suite as version note. From 0.4.0 on in Eng
 - Deutsch: Fehler behoben: Ausklinken per Schleppkupplung und «Höhe ansagen (Schalter)» wurden nie erkannt (aus wurde `nil` statt `false`). Empfang: «VFR 97 %», ohne VFR «RSSI 80 dB», überall gleich (Kachel, Seite 2, Kompaktansicht, Leiste, Kopfleiste, Ansage); beim Einrichten und bei «Suchen» nimmt das Lua VFR statt eines von der Suche gesetzten RSSI (gespeichert); im Betrieb wechselt die Quelle nie; von Hand gewählte Quellen bleiben. Gelöschter Telemetriesensor: das Lua leert das Feld (Strich, Menü «---»); die Suche füllt es wieder; Telemetrieverlust leert nie. Info-Datei mit Sensorliste nach der Suche. Phasenname nicht mehr abgeschnitten. Handbuch: Menüreihenfolge wie am Sender, Empfangsregel, Hinweis zur Thermik-Ansage beim Schleppen.
 - Widget menu «Studio layout»: the first entry is now just «automatic» (or «automatic (default)» when `Standard.<lua>.lua` applies), without «(model name)». In Lua-Studio a layout gets any name and is chosen here once per model.
 - **Fix:** choosing a file in the widget menu «Studio layout» no longer empties the sensors, channels and switches (bug of earlier versions; they were then saved empty with the model). Test `test/studiowahl-test.lua`.
+- Free Studio places with a bar view (bar wide / bar small) now have the frame like the preset bars: the grey track is the frame, the fill sits 2 px inside (before, the fill was as big as the track, so there was no frame).
+- Deutsch: Frei gesetzte Studio-Felder mit Balken (Balken breit / klein) haben jetzt den Rahmen wie die Preset-Balken: die graue Spur ist der Rahmen, die Füllung sitzt 2 px innen (vorher war die Füllung so gross wie die Spur, also ohne Rahmen).
+- Saving: if writing the model file fails when Ethos saves, the Lua tries again in wakeup (like DLG).
+- Deutsch: Speichern: schlägt das Schreiben der Modelldatei beim Speichern durch Ethos fehl, versucht das Lua es im wakeup nochmals (wie DLG).
 
 ## 0.10.1 (30 Nov 2026, stable release)
 

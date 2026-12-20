@@ -1782,7 +1782,7 @@ function K.schreibe(w)
     w.schreibS, w.schreibF, w.schreibT, w.schreibZ = nil, nil, nil, nil
     w.dateiOffen, w.dateiJetzt = false, false
     local ok, gut = pcall(F.schreibeDatei, w)
-    if ok and gut then w.speicherAlt = nil end
+    if ok and gut then w.speicherAlt = nil else w.dateiOffen = true end   -- sonst im wakeup nochmals (wie DLG)
   end
   F.schreibe(w)
 end

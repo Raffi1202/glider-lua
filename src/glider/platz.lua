@@ -159,7 +159,7 @@ function VORB.balken_w(o, w, L, Z, p, x, st, C)
   local bh = max(6, p.y + p.h - by - 8)
   rechteck(o, p.x + l, by, p.b - l - 8, bh, C.spur)
   local a = anteil(p, x)
-  if a > 0 then rechteck(o, p.x + l, by, (p.b - l - 8) * a, bh, fb) end
+  if a > 0 then rechteck(o, p.x + l + 2, by + 2, max(2, (p.b - l - 12) * a), bh - 4, fb) end   -- Spur als Rahmen
 end
 
 function VORB.balken_s(o, w, L, Z, p, x, st, C)
@@ -174,7 +174,7 @@ function VORB.balken_s(o, w, L, Z, p, x, st, C)
   local bx = p.x + (p.b - bb) / 2
   rechteck(o, bx, by, bb, bh, C.spur)
   local a = anteil(p, x)
-  if a > 0 then rechteck(o, bx, by + bh * (1 - a), bb, bh * a, fb) end
+  if a > 0 then rechteck(o, bx + 2, by + 2 + (bh - 4) * (1 - a), bb - 4, max(2, (bh - 4) * a), fb) end   -- Spur als Rahmen
   tx(o, L, Z, p.x + p.b / 2, p.y + p.h - vt * 0.6 - 2, text(Z, p, x), vt, st and fb or C.weiss, CENTERED, p.b - 6)
 end
 
