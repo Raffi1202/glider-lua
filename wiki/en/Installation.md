@@ -35,7 +35,7 @@ Install the new ZIP the same way. Settings and the flight list stay. Memory form
 - **Sensors** are in the model's widget storage (only the telemetry sensors, safely below the Ethos limit).
 - **Channels, switches, numbers**, the "Studio layout" choice and the flight list are in the model file `scripts/glider/daten/<model>.txt`.
 - From 0.11.0: channels and switches move from the widget storage into the file on the first save, without loss. Going back to an older version: assign the sensors again (menu button "Search"), set channels, switches and Studio layout again.
-- When a model is copied in Ethos, the sensors come along, but numbers, channels and switches do not (the model file belongs to the original).
+- If a model is copied in Ethos, the sensors come along, numbers, channels and switches do not (the model file belongs to the original).
 
 ---
 [← Home](../Home.md) | Previous | [Next →](Setup.md)

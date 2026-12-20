@@ -159,6 +159,11 @@ end
 -- 3 erstes Speichern der aktuellen Fassung (Datei und Widget-Speicher neu), dann wieder lesen: alles gleich
 band = {}
 assert(N.schreibeText(N.zeilen(r)), "aktuell: Datei nicht geschrieben")
+-- wie der Kern: erst nach sicher geschriebener Datei gilt das neue FORMAT (Update-Absicherung, w.speicherAlt)
+if (N.FORMAT or 0) >= 6 and tonumber(r.fmtGelesen) and r.fmtGelesen < N.FORMAT and r.speicherAlt ~= true then
+  melde("Update-Absicherung nach altem Format nicht aktiv")
+end
+r.speicherAlt = nil
 N.schreibe(r)
 print(string.format("aktuell FORMAT %s: Widget-Speicher %d Werte", tostring(N.FORMAT), #band))
 local datei = io.open(TMP .. "/daten/Upd.txt"):read("a")

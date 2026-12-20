@@ -1166,6 +1166,11 @@ local function schreibeDatei(w, now)
     w.dateiFehler = nil                            -- wieder gespeichert: rote Fehlerzeile weg (0.9.2)
     if w.fehler == "Datei schreiben" then w.fehler = nil end
   end
+  -- Update-Absicherung: Datei im neuen Aufbau sicher geschrieben, ab jetzt Widget-Speicher im neuen FORMAT
+  if okS and erfolg and w.speicherAlt then
+    w.speicherAlt = nil
+    if model and model.dirty then pcall(model.dirty) end
+  end
 end
 
 -- Gelöschter Sensor (Korrektur 3, gemessen im Ethos-Simulator 26.2.0): eine gemerkte Quelle, deren Sensor gelöscht
@@ -1770,11 +1775,14 @@ end
 function K.schreibe(w)
   local F = lade("felder.lua")
   -- Ethos speichert das Modell (Menü zu, Modellwechsel, Ausschalten): offenes Schreiben der Datei jetzt abschliessen,
-  -- zuerst die Datei (Kanäle, Schalter, Zahlen), dann der Widget-Speicher (nur Sensoren)
-  if w.dateiOffen or w.schreibS then
+  -- zuerst die Datei (Kanäle, Schalter, Zahlen), dann der Widget-Speicher. Nach einem Update (w.speicherAlt) bleibt
+  -- der Widget-Speicher im alten Format mit allem, bis die Datei sicher geschrieben ist (sonst ginge beim Ausschalten
+  -- oder bei einem Schreibfehler alles verloren, was nur noch in der Datei stehen soll)
+  if w.dateiOffen or w.schreibS or w.speicherAlt then
     w.schreibS, w.schreibF, w.schreibT, w.schreibZ = nil, nil, nil, nil
     w.dateiOffen, w.dateiJetzt = false, false
-    pcall(F.schreibeDatei, w)
+    local ok, gut = pcall(F.schreibeDatei, w)
+    if ok and gut then w.speicherAlt = nil end
   end
   F.schreibe(w)
 end

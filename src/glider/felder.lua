@@ -429,6 +429,7 @@ function M.lies(w, nurDatei)
   local c = M.standard()
   w.cfg = c
   local gefunden = false
+  local altSp = false                               -- älteres Format im Widget-Speicher: es gilt vor der Datei
   if not nurDatei and storage and storage.read then
     local function hol(name)
       local ok, v = pcall(storage.read, name)
@@ -446,7 +447,11 @@ function M.lies(w, nurDatei)
         gefunden = true
         for i, name in ipairs(q) do c[name] = istQuelle(werte[i]) and werte[i] or nil end
         w.fmtGelesen = fmt                        -- Test: Speicherformat der Vorversion (Update-Beweis)
+        -- Update-Absicherung (Nachtrag 1 A): bis die Datei im neuen Aufbau sicher geschrieben ist, schreibt
+        -- M.schreibe weiter FORMAT 5 mit allen Quellen, Studio-Wahl und Merker (w.speicherAlt)
+        w.speicherAlt = fmt <= 5 or nil
         if fmt <= 5 then
+          altSp = true
           local wahl = fmt >= 3 and hol("studio") or nil
           w.studioWahl = (type(wahl) == "string" and #wahl < 128) and wahl or ""
           -- Merker «RSSI automatisch eingetragen» (ab FORMAT 5, nach «studio»); ältere Formate: gesetzt
@@ -498,8 +503,11 @@ function M.lies(w, nurDatei)
         elseif k:sub(1, 2) == "d_" then
           local x = tonumber(v)
           if x and x == x and x > -1e7 and x < 1e7 then dauer[k:sub(3)] = x end
+        elseif altSp then
+          -- älteres Format im Widget-Speicher (Nachtrag 1 B): dessen Kanäle, Schalter, Studio-Wahl und Merker gelten,
+          -- q_/studio/auto der Datei nicht (nach einem Rückweg können sie veraltet sein)
         elseif k:sub(1, 2) == "q_" then
-          -- Kanal-/Schalterfeld (ab FORMAT 6); steht die Zeile da, gilt sie vor einem älteren Widget-Speicher
+          -- Kanal-/Schalterfeld (ab FORMAT 6)
           local name = k:sub(3)
           if Q_DATEI[name] then c[name] = quelleLies(v) end
         elseif k == "studio" then
@@ -518,16 +526,24 @@ function M.lies(w, nurDatei)
 end
 
 -- Sensorfelder in den Widget-Speicher (Ethos ruft das beim Speichern des Modells auf). Sonst nichts (FORMAT 6).
+-- Nach dem Lesen eines älteren Formats (w.speicherAlt), bis die Datei im neuen Aufbau sicher geschrieben ist,
+-- weiter FORMAT 5 wie bisher: alle 21 Quellen, ende, Studio-Wahl, Merker (Update ohne Verlust, Nachtrag 1 A).
 function M.schreibe(w)
   if not (storage and storage.write) then return end
   local c = w.cfg
-  local q = quellen()
-  pcall(storage.write, "fmt", M.FORMAT)
+  local alt = w.speicherAlt == true
+  local q = quellen(alt)
+  local f = alt and 5 or M.FORMAT
+  pcall(storage.write, "fmt", f)
   for i, name in ipairs(q) do
     local v = c[name]
     pcall(storage.write, "q" .. i, istQuelle(v) and v or 0)
   end
-  pcall(storage.write, "ende", M.FORMAT)
+  pcall(storage.write, "ende", f)
+  if alt then
+    pcall(storage.write, "studio", type(w.studioWahl) == "string" and w.studioWahl or "")
+    pcall(storage.write, "auto", (w.autoR1 and 1 or 0) + (w.autoR2 and 2 or 0))
+  end
 end
 
 -- Zahlen, Texte, dauerhafte Werte, Flugliste und laufender Flug in die Datei. Gibt true zurück, wenn geschrieben.

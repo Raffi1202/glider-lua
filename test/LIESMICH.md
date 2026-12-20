@@ -20,6 +20,7 @@ Aufruf: `cd src/glider && lua ../../test/<name>.lua`
 | `gas-faelle.lua` | Gas umkehren, Motor läuft, Speicherreihenfolge | nur Lua |
 | `design-faelle.lua` | Hell/Dunkel-Design | nur Lua |
 | `wahl-faelle.lua` | Flugwahl auf Seite 3 (Linie, ab 0.11.0): nach dem Flug ist der beendete Flug gewählt, Löschen und Zurücksetzen passen die Wahl an, Knöpfe GESAMT / FLUG n LÖSCHEN, Drehrad, Seitenzahl antippen | nur Lua |
+| `update-kern-test.lua` | Update-Absicherung über den Kern (K.lies, K.wecke, K.schreibe): Speichern vor dem Schreiben der Datei, Datei nicht schreibbar (Widget-Speicher bleibt im alten Format mit allem), alter Widget-Speicher gilt vor den `q_`-Zeilen der Datei | nur Lua |
 | `studio-faelle.lua` | Lua-Studio-Datei (Format 1): Angriffsdateien, Grenzen, `.funke.lua`, Info-Datei, Befehle, Speicher | die Dateien in `test/format1-testdateien/` (liegen im Repo); mit der Umgebungsvariablen `GLIDER_FORMAT_TESTS=<Ordner>/` (mit `/` am Ende) lässt sich ein anderer Ordner nehmen |
 | `studiowahl-test.lua` | Wahl im Widget-Menü «Studio-Layout»: danach sind alle Sensoren, Kanäle und Schalter noch belegt (Fehler bis 0.10.1) | nur Lua |
 

@@ -156,6 +156,7 @@ do
   fall("j1) FORMAT 1 (0.3.x): alle 17 Quellen gelesen, die " .. (#q - 17) .. " neuen leer", gef and alle)
   fall("j2) neue Haken nach Update EIN", wu.cfg.hMot == true and wu.cfg.pMot == true and wu.cfg.rMot == true
     and wu.cfg.z1Mot == true and wu.cfg.z2Mot == true and wu.cfg.z3Mot == true and wu.cfg.dMot == true)
+  wu.speicherAlt = nil                                  -- wie der Kern nach sicher geschriebener Datei (Update-Absicherung)
   F.schreibe(wu)
   fall("j3) danach als FORMAT " .. F.FORMAT .. " geschrieben und wieder gelesen", mem.fmt == F.FORMAT and mem.ende == F.FORMAT and F.lies(wu) and wu.cfg[q[1]] == quelle)
   -- ab FORMAT 6 (Speicher-Linie): Studio-Wahl nicht mehr im Widget-Speicher, sondern in der Datei des Modells
