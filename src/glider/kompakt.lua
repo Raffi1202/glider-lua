@@ -12,6 +12,35 @@ local floor, max, min, abs = math.floor, math.max, math.min, math.abs
 -- oder ein Hinweis ersetzt die Pillen durch eine breite Pille mit dem Grund; w.sdLeiste (Studio-Hinweis) ebenso, wenn
 -- nichts anderes ansteht. w.sdAusruf: «!» links neben dem Empfang. Kein Seitenzähler (Wischen und Drehrad).
 local ZUSTAND_FARBE = { ok = "gruen", warnung = "orange", alarm = "rot" }
+-- Feldtitel: passt er nicht in die Feldbreite b, die Kurzform (gemerkt je Fenster)
+local function titelPasst(L, Z, t, kurz, b)
+  local c = L.kpT
+  if not c then c = {} L.kpT = c end
+  local r = c[t]
+  if not r then
+    r = (Z.breite(L, t, 12) > b - 24 * L.s) and kurz or t
+    c[t] = r
+  end
+  return r
+end
+
+-- Name der Flugphase so kürzen, dass «Name 00:00» in Wertgrösse in das Feld passt (gemerkt je Fenster und Name)
+local function phasenName(L, Z, pn, b)
+  local c = L.kpN
+  if not c then c = {} L.kpN = c end
+  local r = c[pn]
+  if not r then
+    local m, rz, n = b - 22 * L.s, Z.breite(L, " 00:00", 22), #pn
+    r = pn
+    while n > 4 and Z.breite(L, r, 22) + rz > m do
+      n = n - 1
+      r = Z.kurz(pn, n)
+    end
+    c[pn] = r
+  end
+  return r
+end
+
 function K.leiste(w, L, Z)
   local C, s, W, T, v, fl = Z.C, L.s, L.W, w.T, w.v, w.flug
   local sb = L.kh
@@ -164,14 +193,16 @@ function K.zeichne(w, L, Z)
   local pz = phasenZeit(w)
   local th = w.th
   local felder = {
-    { titel = pn and Z.kurz(pn, L.klasse == "L" and 14 or 9) or T.phase, wert = pz and Z.zeit(pz), akzent = pn and C.akzent },
+    -- Titel «PHASE», Wert «<Name> <Zeit>» wie in der Skizze («Thermik 1:40»); der Name wird nötigenfalls gekürzt
+    { titel = T.kPhase, wert = pz and ((pn and (phasenName(L, Z, pn, b) .. " ") or "") .. Z.zeit(pz))
+      or (pn and phasenName(L, Z, pn, b)), akzent = pn and C.akzent },
     { titel = T.kAusklink, wert = f and f.ak and (Z.tausend(f.ak) .. " " .. eh) },
     { titel = T.kHoechst, wert = f and f.hmax and (Z.tausend(f.hmax) .. " " .. eh) },
     { titel = T.kMittel, wert = w.vMittel and (steig(Z, w.vMittel) .. " m/s"), farbe = w.vMittel and w.vMittel > 0.2 and C.sGruen or nil },
-    { titel = T.kSpeed, wert = v.speed and (Z.tausend(v.speed) .. " " .. einh(w.eh.speed, "km/h")) },
+    { titel = titelPasst(L, Z, T.kSpeed, T.kSpeedK, b), wert = v.speed and (Z.tausend(v.speed) .. " " .. einh(w.eh.speed, "km/h")) },
     { titel = T.kStrom, wert = v.strom and (Z.zahl(v.strom, 1) .. " A") },
     { titel = T.kMah, wert = v.mah and (Z.tausend(v.mah) .. " mAh") },
-    { titel = T.kThermik, wert = th and th.gew and ((th.gew >= 0 and "+" or "-") .. Z.tausend(abs(th.gew)) .. " " .. eh),
+    { titel = titelPasst(L, Z, T.kThermik, T.kThermikK, b), wert = th and th.gew and ((th.gew >= 0 and "+" or "-") .. Z.tausend(abs(th.gew)) .. " " .. eh),
       zusatz = th and th.dauer and Z.zeit(th.dauer), farbe = th and th.an and C.sGruen or nil },
   }
   for i, k in ipairs(felder) do

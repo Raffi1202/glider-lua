@@ -7,51 +7,15 @@
  ],
  "reserviert": [
   {
-   "breite": 784,
-   "hoehe": 316,
-   "x": 0,
-   "y": 0,
-   "b": 784,
-   "h": 36,
-   "name": {
-    "de": "Statusleiste",
-    "en": "Status bar"
-   }
-  },
-  {
-   "breite": 630,
-   "hoehe": 258,
-   "x": 0,
-   "y": 0,
-   "b": 630,
-   "h": 28,
-   "name": {
-    "de": "Statusleiste",
-    "en": "Status bar"
-   }
-  },
-  {
-   "breite": 472,
-   "hoehe": 210,
-   "x": 0,
-   "y": 0,
-   "b": 472,
-   "h": 21,
-   "name": {
-    "de": "Statusleiste",
-    "en": "Status bar"
-   }
-  },
-  {
    "breite": 800,
    "hoehe": 480,
    "x": 0,
    "y": 0,
    "b": 800,
    "h": 76,
-   "name": {
-    "de": "Statusleiste und Meldezeile",
-    "en": "Status bar and message line"
+   "was": {
+    "de": "Kopfleiste und Meldezeile",
+    "en": "Top bar and message line"
    }
   },
   {
@@ -61,9 +25,9 @@
    "y": 0,
    "b": 640,
    "h": 56,
-   "name": {
-    "de": "Statusleiste und Meldezeile",
-    "en": "Status bar and message line"
+   "was": {
+    "de": "Kopfleiste und Meldezeile",
+    "en": "Top bar and message line"
    }
   },
   {
@@ -72,10 +36,10 @@
    "x": 0,
    "y": 0,
    "b": 480,
-   "h": 44,
-   "name": {
-    "de": "Statusleiste und Meldezeile",
-    "en": "Status bar and message line"
+   "h": 45,
+   "was": {
+    "de": "Kopfleiste und Meldezeile",
+    "en": "Top bar and message line"
    }
   },
   {
@@ -84,10 +48,46 @@
    "x": 0,
    "y": 0,
    "b": 480,
-   "h": 41,
-   "name": {
-    "de": "Statusleiste und Meldezeile",
-    "en": "Status bar and message line"
+   "h": 42,
+   "was": {
+    "de": "Kopfleiste und Meldezeile",
+    "en": "Top bar and message line"
+   }
+  },
+  {
+   "breite": 784,
+   "hoehe": 316,
+   "x": 0,
+   "y": 0,
+   "b": 784,
+   "h": 36,
+   "was": {
+    "de": "Leiste",
+    "en": "Bar"
+   }
+  },
+  {
+   "breite": 630,
+   "hoehe": 258,
+   "x": 0,
+   "y": 0,
+   "b": 630,
+   "h": 28,
+   "was": {
+    "de": "Leiste",
+    "en": "Bar"
+   }
+  },
+  {
+   "breite": 472,
+   "hoehe": 210,
+   "x": 0,
+   "y": 0,
+   "b": 472,
+   "h": 21,
+   "was": {
+    "de": "Leiste",
+    "en": "Bar"
    }
   }
  ],
@@ -653,6 +653,10 @@
   {
    "s": "modell",
    "art": "w",
+   "gruppe": {
+    "de": "Modell",
+    "en": "Model"
+   },
    "name": {
     "de": "Modellart",
     "en": "Model type"
@@ -678,6 +682,10 @@
   {
    "s": "a1_rolle",
    "art": "w",
+   "gruppe": {
+    "de": "Akkus",
+    "en": "Batteries"
+   },
    "name": {
     "de": "Akku 1 ist",
     "en": "Battery 1 is"
@@ -710,6 +718,10 @@
   {
    "s": "a1_s",
    "art": "w",
+   "gruppe": {
+    "de": "Akkus",
+    "en": "Batteries"
+   },
    "name": {
     "de": "Akku 1 Zellen",
     "en": "Battery 1 cells"
@@ -812,6 +824,10 @@
   {
    "s": "a1_typ",
    "art": "w",
+   "gruppe": {
+    "de": "Akkus",
+    "en": "Batteries"
+   },
    "name": {
     "de": "Akku 1 Art",
     "en": "Battery 1 type"
@@ -844,6 +860,10 @@
   {
    "s": "a2_rolle",
    "art": "w",
+   "gruppe": {
+    "de": "Akkus",
+    "en": "Batteries"
+   },
    "name": {
     "de": "Akku 2 ist",
     "en": "Battery 2 is"
@@ -876,6 +896,10 @@
   {
    "s": "a2_s",
    "art": "w",
+   "gruppe": {
+    "de": "Akkus",
+    "en": "Batteries"
+   },
    "name": {
     "de": "Akku 2 Zellen",
     "en": "Battery 2 cells"
@@ -978,6 +1002,10 @@
   {
    "s": "a2_typ",
    "art": "w",
+   "gruppe": {
+    "de": "Akkus",
+    "en": "Batteries"
+   },
    "name": {
     "de": "Akku 2 Art",
     "en": "Battery 2 type"
@@ -1010,6 +1038,10 @@
   {
    "s": "a3_rolle",
    "art": "w",
+   "gruppe": {
+    "de": "Akkus",
+    "en": "Batteries"
+   },
    "name": {
     "de": "Akku 3 ist",
     "en": "Battery 3 is"
@@ -1042,6 +1074,10 @@
   {
    "s": "a3_s",
    "art": "w",
+   "gruppe": {
+    "de": "Akkus",
+    "en": "Batteries"
+   },
    "name": {
     "de": "Akku 3 Zellen",
     "en": "Battery 3 cells"
@@ -1144,6 +1180,10 @@
   {
    "s": "a3_typ",
    "art": "w",
+   "gruppe": {
+    "de": "Akkus",
+    "en": "Batteries"
+   },
    "name": {
     "de": "Akku 3 Art",
     "en": "Battery 3 type"
@@ -1176,19 +1216,27 @@
   {
    "s": "z_diff",
    "art": "z",
+   "gruppe": {
+    "de": "Akkus",
+    "en": "Batteries"
+   },
    "name": {
     "de": "Zellenunterschied über",
     "en": "Cell difference above"
    },
    "werk": 0.15,
-   "min": 0.0,
-   "max": 1.0,
+   "min": 0,
+   "max": 1,
    "stellen": 2,
    "einheit": "V"
   },
   {
    "s": "p_quelle",
    "art": "w",
+   "gruppe": {
+    "de": "Akkus",
+    "en": "Batteries"
+   },
    "name": {
     "de": "Antrieb: Akku-% aus",
     "en": "Motor: battery % from"
@@ -1221,6 +1269,10 @@
   {
    "s": "kap",
    "art": "z",
+   "gruppe": {
+    "de": "Akkus",
+    "en": "Batteries"
+   },
    "name": {
     "de": "Antrieb: Kapazität",
     "en": "Motor: capacity"
@@ -1233,6 +1285,10 @@
   {
    "s": "ak_quelle",
    "art": "w",
+   "gruppe": {
+    "de": "Startart und Ausklinkhöhe",
+    "en": "Launch and release height"
+   },
    "name": {
     "de": "Ausklinkhöhe aus",
     "en": "Release height from"
@@ -1272,6 +1328,10 @@
   {
    "s": "schlepp_pos",
    "art": "w",
+   "gruppe": {
+    "de": "Startart und Ausklinkhöhe",
+    "en": "Launch and release height"
+   },
    "name": {
     "de": "Ausgeklinkt bei",
     "en": "Released at"
@@ -1304,6 +1364,10 @@
   {
    "s": "motor_pos",
    "art": "w",
+   "gruppe": {
+    "de": "Startart und Ausklinkhöhe",
+    "en": "Launch and release height"
+   },
    "name": {
     "de": "Motor aus bei",
     "en": "Motor off at"
@@ -1336,6 +1400,10 @@
   {
    "s": "gas_inv",
    "art": "b",
+   "gruppe": {
+    "de": "Startart und Ausklinkhöhe",
+    "en": "Launch and release height"
+   },
    "name": {
     "de": "Gas umkehren",
     "en": "Reverse throttle"
@@ -1345,6 +1413,10 @@
   {
    "s": "gas_ab",
    "art": "z",
+   "gruppe": {
+    "de": "Startart und Ausklinkhöhe",
+    "en": "Launch and release height"
+   },
    "name": {
     "de": "Motor läuft ab Gas",
     "en": "Motor runs from throttle"
@@ -1357,6 +1429,10 @@
   {
    "s": "sink_s",
    "art": "z",
+   "gruppe": {
+    "de": "Startart und Ausklinkhöhe",
+    "en": "Launch and release height"
+   },
    "name": {
     "de": "Höchster Punkt nach Sinken",
     "en": "Highest point after sink"
@@ -1369,6 +1445,10 @@
   {
    "s": "start_h",
    "art": "z",
+   "gruppe": {
+    "de": "Flug erkennen",
+    "en": "Flight detection"
+   },
    "name": {
     "de": "Flug beginnt ab Höhe",
     "en": "Flight starts above"
@@ -1381,6 +1461,10 @@
   {
    "s": "end_h",
    "art": "z",
+   "gruppe": {
+    "de": "Flug erkennen",
+    "en": "Flight detection"
+   },
    "name": {
     "de": "Flug endet unter Höhe",
     "en": "Flight ends below"
@@ -1393,6 +1477,10 @@
   {
    "s": "ruhig_s",
    "art": "z",
+   "gruppe": {
+    "de": "Flug erkennen",
+    "en": "Flight detection"
+   },
    "name": {
     "de": "und ruhig während",
     "en": "and calm for"
@@ -1405,6 +1493,10 @@
   {
    "s": "min_s",
    "art": "z",
+   "gruppe": {
+    "de": "Flug erkennen",
+    "en": "Flight detection"
+   },
    "name": {
     "de": "Kürzere Flüge weglassen",
     "en": "Skip flights shorter"
@@ -1417,19 +1509,27 @@
   {
    "s": "th_ab",
    "art": "z",
+   "gruppe": {
+    "de": "Thermik",
+    "en": "Thermal"
+   },
    "name": {
     "de": "Ansage ab Steigen",
     "en": "Announce from climb"
    },
-   "werk": 1.0,
+   "werk": 1,
    "min": 0.1,
-   "max": 5.0,
+   "max": 5,
    "stellen": 1,
    "einheit": "m/s"
   },
   {
    "s": "th_s",
    "art": "z",
+   "gruppe": {
+    "de": "Thermik",
+    "en": "Thermal"
+   },
    "name": {
     "de": "während",
     "en": "for"
@@ -1442,6 +1542,10 @@
   {
    "s": "th_ruhe",
    "art": "z",
+   "gruppe": {
+    "de": "Thermik",
+    "en": "Thermal"
+   },
    "name": {
     "de": "danach Ruhe",
     "en": "then quiet for"
@@ -1454,6 +1558,10 @@
   {
    "s": "sw1_name",
    "art": "t",
+   "gruppe": {
+    "de": "Schalter",
+    "en": "Switches"
+   },
    "name": {
     "de": "Schalter 1 Name",
     "en": "Switch 1 name"
@@ -1464,6 +1572,10 @@
   {
    "s": "sw1_inv",
    "art": "b",
+   "gruppe": {
+    "de": "Schalter",
+    "en": "Switches"
+   },
    "name": {
     "de": "Schalter 1 umkehren",
     "en": "Switch 1 invert"
@@ -1473,6 +1585,10 @@
   {
    "s": "sw2_name",
    "art": "t",
+   "gruppe": {
+    "de": "Schalter",
+    "en": "Switches"
+   },
    "name": {
     "de": "Schalter 2 Name",
     "en": "Switch 2 name"
@@ -1483,6 +1599,10 @@
   {
    "s": "sw2_inv",
    "art": "b",
+   "gruppe": {
+    "de": "Schalter",
+    "en": "Switches"
+   },
    "name": {
     "de": "Schalter 2 umkehren",
     "en": "Switch 2 invert"
@@ -1492,6 +1612,10 @@
   {
    "s": "ans_ak",
    "art": "b",
+   "gruppe": {
+    "de": "Ansagen",
+    "en": "Announcements"
+   },
    "name": {
     "de": "Ausklinkhöhe ansagen",
     "en": "Announce release height"
@@ -1501,6 +1625,10 @@
   {
    "s": "ans_th",
    "art": "b",
+   "gruppe": {
+    "de": "Ansagen",
+    "en": "Announcements"
+   },
    "name": {
     "de": "Thermik ansagen",
     "en": "Announce thermal"
@@ -1510,6 +1638,10 @@
   {
    "s": "hoehe_alle",
    "art": "z",
+   "gruppe": {
+    "de": "Ansagen",
+    "en": "Announcements"
+   },
    "name": {
     "de": "Höhe ansagen alle",
     "en": "Announce alt. every"
@@ -1522,6 +1654,10 @@
   {
    "s": "zeit_alle",
    "art": "z",
+   "gruppe": {
+    "de": "Ansagen",
+    "en": "Announcements"
+   },
    "name": {
     "de": "Flugzeit ansagen alle",
     "en": "Announce time every"
@@ -1534,6 +1670,10 @@
   {
    "s": "ansage",
    "art": "b",
+   "gruppe": {
+    "de": "Warnungen",
+    "en": "Warnings"
+   },
    "name": {
     "de": "Ton und Ansage bei Alarm",
     "en": "Sound and voice on alarm"
@@ -1543,6 +1683,10 @@
   {
    "s": "d_mot",
    "art": "b",
+   "gruppe": {
+    "de": "Alarm auch bei Motor aus",
+    "en": "Alarm also with motor off"
+   },
    "name": {
     "de": "Zellenunterschied auch bei Motor aus",
     "en": "Cell difference also with motor off"
@@ -1552,6 +1696,10 @@
   {
    "s": "warn_ansage",
    "art": "b",
+   "gruppe": {
+    "de": "Warnungen",
+    "en": "Warnings"
+   },
    "name": {
     "de": "Warnung auch ansagen",
     "en": "Announce warnings too"
@@ -1561,6 +1709,10 @@
   {
    "s": "zahl",
    "art": "b",
+   "gruppe": {
+    "de": "Warnungen",
+    "en": "Warnings"
+   },
    "name": {
     "de": "Wert mit ansagen",
     "en": "Announce value"
@@ -1570,6 +1722,10 @@
   {
    "s": "vibration",
    "art": "b",
+   "gruppe": {
+    "de": "Warnungen",
+    "en": "Warnings"
+   },
    "name": {
     "de": "Vibration bei Alarm",
     "en": "Vibration on alarm"
@@ -1579,6 +1735,10 @@
   {
    "s": "pause",
    "art": "z",
+   "gruppe": {
+    "de": "Warnungen",
+    "en": "Warnings"
+   },
    "name": {
     "de": "Wiederholung alle",
     "en": "Repeat every"
@@ -1591,6 +1751,10 @@
   {
    "s": "sperre",
    "art": "z",
+   "gruppe": {
+    "de": "Warnungen",
+    "en": "Warnings"
+   },
    "name": {
     "de": "Startsperre",
     "en": "Start delay"
@@ -1603,6 +1767,10 @@
   {
    "s": "sprache",
    "art": "w",
+   "gruppe": {
+    "de": "Anzeige",
+    "en": "Display"
+   },
    "name": {
     "de": "Sprache / Language",
     "en": "Sprache / Language"
@@ -1635,6 +1803,10 @@
   {
    "s": "start_seite",
    "art": "w",
+   "gruppe": {
+    "de": "Felder und Skalen",
+    "en": "Fields and scales"
+   },
    "name": {
     "de": "Startseite",
     "en": "Start page"
@@ -1667,6 +1839,10 @@
   {
    "s": "verlauf",
    "art": "w",
+   "gruppe": {
+    "de": "Felder und Skalen",
+    "en": "Fields and scales"
+   },
    "name": {
     "de": "Verlauf",
     "en": "History"
@@ -1699,6 +1875,10 @@
   {
    "s": "verlauf_min",
    "art": "w",
+   "gruppe": {
+    "de": "Felder und Skalen",
+    "en": "Fields and scales"
+   },
    "name": {
     "de": "Verlauf Dauer",
     "en": "History length"
@@ -1731,6 +1911,10 @@
   {
    "s": "skala",
    "art": "z",
+   "gruppe": {
+    "de": "Felder und Skalen",
+    "en": "Fields and scales"
+   },
    "name": {
     "de": "Vario-Skala ±",
     "en": "Vario scale ±"
@@ -1743,6 +1927,10 @@
   {
    "s": "vfr_w",
    "art": "z",
+   "gruppe": {
+    "de": "Grenzwerte (0 = aus)",
+    "en": "Limits (0 = off)"
+   },
    "name": {
     "de": "VFR Warnung unter (je Band)",
     "en": "VFR warning below (per band)"
@@ -1755,6 +1943,10 @@
   {
    "s": "vfr_a",
    "art": "z",
+   "gruppe": {
+    "de": "Grenzwerte (0 = aus)",
+    "en": "Limits (0 = off)"
+   },
    "name": {
     "de": "RX VFR Alarm unter",
     "en": "RX VFR alarm below"
@@ -1767,6 +1959,10 @@
   {
    "s": "design",
    "art": "w",
+   "gruppe": {
+    "de": "Anzeige",
+    "en": "Display"
+   },
    "name": {
     "de": "Design",
     "en": "Theme"
@@ -1807,97 +2003,178 @@
       "x": 5,
       "y": 41,
       "b": 189,
-      "h": 135,
+      "h": 144,
       "w": "lua:vario",
-      "darstellung": "ring"
+      "darstellung": "ring",
+      "zusatz": "keine"
      },
      {
       "x": 199,
       "y": 41,
       "b": 189,
-      "h": 135,
+      "h": 144,
       "w": "lua:hoehe",
-      "darstellung": "ring"
+      "darstellung": "ring",
+      "zusatz": "max"
      },
      {
-      "x": 393,
+      "x": 394,
       "y": 41,
       "b": 189,
-      "h": 135,
+      "h": 144,
       "w": "lua:antrieb_proz",
-      "darstellung": "ring"
+      "darstellung": "ring",
+      "zusatz": "keine"
      },
      {
-      "x": 587,
+      "x": 589,
       "y": 41,
       "b": 189,
-      "h": 135,
+      "h": 144,
       "w": "lua:empf_u",
-      "darstellung": "ring"
+      "darstellung": "ring",
+      "zusatz": "min"
      },
      {
       "x": 5,
-      "y": 181,
+      "y": 190,
       "b": 189,
-      "h": 62,
+      "h": 58,
       "w": "lua:phase_zeit",
-      "darstellung": "zahl"
+      "darstellung": "zahl",
+      "zusatz": "keine"
      },
      {
       "x": 199,
-      "y": 181,
+      "y": 190,
       "b": 189,
-      "h": 62,
+      "h": 58,
       "w": "lua:ausklinkhoehe",
-      "darstellung": "zahl"
+      "darstellung": "zahl",
+      "zusatz": "keine"
      },
      {
-      "x": 393,
-      "y": 181,
+      "x": 394,
+      "y": 190,
       "b": 189,
-      "h": 62,
+      "h": 58,
       "w": "lua:hoehe_max",
-      "darstellung": "zahl"
+      "darstellung": "zahl",
+      "zusatz": "keine"
      },
      {
-      "x": 587,
-      "y": 181,
+      "x": 589,
+      "y": 190,
       "b": 189,
-      "h": 62,
+      "h": 58,
       "w": "lua:vario_mittel",
-      "darstellung": "zahl"
+      "darstellung": "zahl",
+      "zusatz": "keine"
      },
      {
       "x": 5,
-      "y": 248,
+      "y": 253,
       "b": 189,
-      "h": 62,
+      "h": 58,
       "w": "lua:speed",
-      "darstellung": "zahl"
+      "darstellung": "zahl",
+      "zusatz": "max"
      },
      {
       "x": 199,
-      "y": 248,
+      "y": 253,
       "b": 189,
-      "h": 62,
+      "h": 58,
       "w": "lua:strom",
-      "darstellung": "zahl"
+      "darstellung": "zahl",
+      "zusatz": "keine"
      },
      {
-      "x": 393,
-      "y": 248,
+      "x": 394,
+      "y": 253,
       "b": 189,
-      "h": 62,
+      "h": 58,
       "w": "lua:verbrauch",
-      "darstellung": "zahl"
+      "darstellung": "zahl",
+      "zusatz": "keine"
      },
      {
-      "x": 587,
-      "y": 248,
+      "x": 589,
+      "y": 253,
       "b": 189,
-      "h": 62,
+      "h": 58,
       "w": "lua:thermik_gewinn",
-      "darstellung": "zahl"
+      "darstellung": "zahl",
+      "zusatz": "keine"
+     }
+    ]
+   },
+   {
+    "breite": 800,
+    "hoehe": 480,
+    "plaetze": [
+     {
+      "x": 6,
+      "y": 82,
+      "b": 294,
+      "h": 196,
+      "w": "lua:vario",
+      "darstellung": "zahl",
+      "zusatz": "keine"
+     },
+     {
+      "x": 306,
+      "y": 82,
+      "b": 240,
+      "h": 196,
+      "w": "lua:hoehe",
+      "darstellung": "zahl",
+      "zusatz": "max"
+     },
+     {
+      "x": 553,
+      "y": 82,
+      "b": 240,
+      "h": 196,
+      "w": "lua:flugzeit",
+      "darstellung": "zahl",
+      "zusatz": "keine"
+     },
+     {
+      "x": 6,
+      "y": 284,
+      "b": 788,
+      "h": 132,
+      "w": "lua:vario",
+      "darstellung": "kurve",
+      "zusatz": "keine"
+     },
+     {
+      "x": 6,
+      "y": 422,
+      "b": 258,
+      "h": 52,
+      "w": "lua:empf_u",
+      "darstellung": "zahl",
+      "zusatz": "min"
+     },
+     {
+      "x": 270,
+      "y": 422,
+      "b": 258,
+      "h": 52,
+      "w": "lua:antrieb_proz",
+      "darstellung": "zahl",
+      "zusatz": "keine"
+     },
+     {
+      "x": 535,
+      "y": 422,
+      "b": 258,
+      "h": 52,
+      "w": "lua:empfang",
+      "darstellung": "zahl",
+      "zusatz": "min"
      }
     ]
    }
