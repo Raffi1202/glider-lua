@@ -33,9 +33,11 @@ Braucht einen **vollen Git-Clone mit Tags**. Aufruf im Repo-Ordner:
 ```
 mkdir -p /tmp/glider-alt && git archive v0.10.1 src | tar -x -C /tmp/glider-alt
 lua test/update-test.lua /tmp/glider-alt/src/glider src/glider
+mkdir -p /tmp/glider-main && git archive main src | tar -x -C /tmp/glider-main
+lua test/update-test.lua /tmp/glider-main/src/glider src/glider
 ```
 
-(`v0.10.1` ist der letzte veröffentlichte Stand.) Geprüft werden alle Einstellungen, Sensoren, Kanäle und Schalter (auch Schalterstellung SF oben = member 15 und ein Sensor in einem Schalterfeld), Studio-Wahl, Merker und Flugliste; ab Speicherformat 6 stehen Kanäle und Schalter als `q_<name>=…` in der Datei. Dazu leere Felder, Fehlgriffe (Quelle «---») und der Rückweg: Die Vorversion liest, was die aktuelle schrieb, ohne Absturz; der Test nennt, was dabei verloren geht (bei älterem Speicherformat die Quellen).
+(`v0.10.1` ist das letzte Release mit Speicherformat 4; `main` hat Speicherformat 5. Beide Aufrufe gehören dazu.) Geprüft werden alle Einstellungen, Sensoren, Kanäle und Schalter (auch Schalterstellung SF oben = member 15 und ein Sensor in einem Schalterfeld), Studio-Wahl, Merker und Flugliste; ab Speicherformat 6 stehen Kanäle und Schalter als `q_<name>=…` in der Datei. Dazu leere Felder, Fehlgriffe (Quelle «---») und der Rückweg: Die Vorversion liest, was die aktuelle schrieb, ohne Absturz; der Test nennt, was dabei verloren geht (bei älterem Speicherformat die Quellen).
 
 ## Simulator-Abläufe `test/*.json` (Bilder der Doku)
 
