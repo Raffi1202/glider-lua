@@ -6,7 +6,7 @@ Dieses Projekt ist Open Source und kostenlos. Wenn es dir gefällt, kannst du es
 
 <a href="https://paypal.me/RaphaelHunziker"><img src=".github/paypal-spenden.png" alt="Spenden mit PayPal" width="200"></a>
 
-> **Am PC einrichten mit [Lua-Studio](https://github.com/Raffi1202/lua-studio)**: Bildschirm einteilen, Werte, Alarme und Symbole wählen, auf die Funke übertragen.
+> **Archiviert. Der Nachfolger ist [Lua Studio](https://github.com/Raffi1202/lua-studio)**: ein Programm für Windows und Mac und ein Widget für Electric, Heli, Jet, Glider, DLG und Gas Engine. Download: [neuester Release](https://github.com/Raffi1202/lua-studio/releases/latest). Die letzte Version dieses Widgets bleibt zum Herunterladen da und läuft weiter, wird aber nicht mehr weiterentwickelt. Das frühere PC-Programm «Lua-Studio» (bis 0.18), das in dieser Dokumentation vorkommt, gibt es nicht mehr. Seine Layouts laufen mit diesem Widget weiter, das neue Lua Studio kann sie nicht öffnen.
 
 **Glider** ist ein Ethos-Widget (Vollbild oder Kompaktansicht mit den Ethos-Leisten) für Segler und E-Segler auf
 FrSky-Sendern mit Farbdisplay. Es zeigt Vario, Höhe, Flugzeit, Akkus und Empfang. Start, Ausklinkhöhe und Thermik
@@ -110,4 +110,4 @@ GPL-3.0, siehe [LICENSE](LICENSE).
 | [Heli](https://github.com/Raffi1202/heli-lua) | Ethos-Widget für Helis mit Telemetrie (jedes Flybarless-System) |
 | [Jet](https://github.com/Raffi1202/jet-lua) | Ethos-Widget für Turbinen (mehrere ECU-Hersteller) |
 | [Gas Engine ECU / Carb](https://github.com/Raffi1202/gas-engine-lua) | Ethos-Widgets für Verbrennungsmotoren |
-| [Lua-Studio](https://github.com/Raffi1202/lua-studio) | PC-Programm zum Einrichten der Widgets (Mac/Windows) |
+| [Lua Studio](https://github.com/Raffi1202/lua-studio) | Nachfolger dieses Widgets (Windows/Mac) |

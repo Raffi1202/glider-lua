@@ -2,7 +2,7 @@
 
 # Lua-Studio
 
-> **Am PC einrichten mit [Lua-Studio](https://github.com/Raffi1202/lua-studio)**: Bildschirm einteilen, Werte, Alarme und Symbole wählen, auf die Funke übertragen.
+> **Archiviert. Der Nachfolger ist [Lua Studio](https://github.com/Raffi1202/lua-studio)**: ein Programm für Windows und Mac und ein Widget für Electric, Heli, Jet, Glider, DLG und Gas Engine. Download: [neuester Release](https://github.com/Raffi1202/lua-studio/releases/latest). Die letzte Version dieses Widgets bleibt zum Herunterladen da und läuft weiter, wird aber nicht mehr weiterentwickelt. Das frühere PC-Programm «Lua-Studio» (bis 0.18), das in dieser Dokumentation vorkommt, gibt es nicht mehr. Seine Layouts laufen mit diesem Widget weiter, das neue Lua Studio kann sie nicht öffnen.
 
 Mit dem PC-Programm Lua-Studio gestaltest du die Anzeige je Modell: Wert, Darstellung (Zahl, Ring, Balken, Kurve, Zustand), Farben, Grenzen und Einstellungen. Lua-Studio legt `scripts/studio/<Kennung>.glider.lua` auf den Sender; ohne diese Datei arbeitet Glider wie bisher.
 Änderungen im Widget-Menü kommen in die `.funke.lua` daneben. Was Glider kann, steht in `studio/beschreibung.json`; eine Beispiel-Datei ist `studio/beispiel.glider.lua`.

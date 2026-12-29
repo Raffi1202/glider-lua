@@ -2,7 +2,7 @@
 
 🇬🇧 English · 🇩🇪 Deutsch
 
-> **Configure on your PC with [Lua-Studio](https://github.com/Raffi1202/lua-studio)** – arrange the screen, choose values, alarms and symbols, then transfer to the radio. Download: [latest release](https://github.com/Raffi1202/lua-studio/releases/latest) · [Wiki](https://github.com/Raffi1202/lua-studio/tree/main/wiki)
+> **Archived. The successor is [Lua Studio](https://github.com/Raffi1202/lua-studio)**: one program for Windows and Mac and one widget for Electric, Heli, Jet, Glider, DLG and Gas Engine. Download: [latest release](https://github.com/Raffi1202/lua-studio/releases/latest). The last version of this widget stays available for download and keeps working, but it is no longer developed. The former PC app “Lua-Studio” (up to 0.18) mentioned in this documentation is no longer offered. Its layouts keep working with this widget, the new Lua Studio cannot open them.
 
 ## English
 **Glider** (called **Segler** up to 0.4.0, see [Upgrading](en/Installation.md#upgrading-from-segler-040-and-older)) is a flight display (a "widget") for gliders and electric gliders on FrSky radios running Ethos. It shows vario, altitude, flight time, batteries and link, detects launch, release height and thermals, announces them and keeps a list of your flights.
@@ -36,4 +36,4 @@
 | [Heli](https://github.com/Raffi1202/heli-lua) | Ethos widget for helicopters with telemetry (any flybarless system) |
 | [Jet](https://github.com/Raffi1202/jet-lua) | Ethos widget for turbines (several ECU brands) |
 | [Gas Engine ECU / Carb](https://github.com/Raffi1202/gas-engine-lua) | Ethos widgets for gas engines |
-| [Lua-Studio](https://github.com/Raffi1202/lua-studio) | PC app to set up the widgets (Mac/Windows) |
+| [Lua Studio](https://github.com/Raffi1202/lua-studio) | successor of this widget (Windows/Mac) |

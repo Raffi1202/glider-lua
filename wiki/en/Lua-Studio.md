@@ -2,7 +2,7 @@
 
 # Lua-Studio
 
-> **Configure on your PC with [Lua-Studio](https://github.com/Raffi1202/lua-studio)** – arrange the screen, choose values, alarms and symbols, then transfer to the radio. Download: [latest release](https://github.com/Raffi1202/lua-studio/releases/latest) · [Wiki](https://github.com/Raffi1202/lua-studio/tree/main/wiki)
+> **Archived. The successor is [Lua Studio](https://github.com/Raffi1202/lua-studio)**: one program for Windows and Mac and one widget for Electric, Heli, Jet, Glider, DLG and Gas Engine. Download: [latest release](https://github.com/Raffi1202/lua-studio/releases/latest). The last version of this widget stays available for download and keeps working, but it is no longer developed. The former PC app “Lua-Studio” (up to 0.18) mentioned in this documentation is no longer offered. Its layouts keep working with this widget, the new Lua Studio cannot open them.
 
 With the PC program Lua-Studio you design the display per model: value, look (number, ring, bar, graph, status), colours, limits and settings. Lua-Studio writes `scripts/studio/<id>.glider.lua` to the radio; without this file Glider works as before.
 Changes made in the widget menu go into `.funke.lua` next to it. What Glider can do is described in `studio/beschreibung.json`; an example file is `studio/beispiel.glider.lua`.
